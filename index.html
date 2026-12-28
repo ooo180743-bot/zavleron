@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAVLERON</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="apple-nav">
+        <div class="nav-inner">
+            <div class="nav-brand">ZAVLERON</div>
+            <nav class="nav-links">
+                <button class="nav-btn active" data-tab="shop">Магазин</button>
+                <button class="nav-btn" data-tab="market">Market</button>
+                <button class="nav-btn" data-tab="cart">Корзина <span id="cartBadge"></span></button>
+                <button class="nav-btn" data-tab="card">Карта</button>
+                <button class="nav-btn" data-tab="profile">Профиль</button>
+            </nav>
+            <button class="theme-switch" id="themeBtn">Темная</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="tab-shop" class="tab-content active">
+            <div class="apple-hero-dark">
+                <div class="hero-inner">
+                    <div class="hero-left">
+                        <div class="hero-kicker">ZAVLERON</div>
+                        <h1 class="hero-headline">Чистый обмен.<br>Без лишнего.</h1>
+                        <p class="hero-desc">Официальный магазин Telegram Stars с мгновенной отправкой.</p>
+                        <a href="#shopCatalog" class="hero-cta">Выбрать пакет</a>
+                    </div>
+                    <div class="hero-right">
+                        <svg class="hero-svg" viewBox="0 0 260 180" fill="none" xmlns="http://w3.org">
+                            <path d="M85 25H175L95 115H185" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="135" cy="70" r="38" stroke="#ffffff" stroke-width="6"/>
+                            <text x="135" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-wrap">
+                <div class="section-head">
+                    <h2>Официальный прайс-лист</h2>
+                    <p>Выберите нужное количество звезд</p>
+                </div>
+                <div class="grid" id="shopCatalog"></div>
+            </div>
+        </section>
+
+        <section id="tab-market" class="tab-content">
+            <div class="content-wrap">
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">Market</h1>
+                        <p class="page-sub">Проверенные предложения пользователей</p>
+                    </div>
+                    <button class="apple-btn" id="toggleSellFormBtn">Разместить</button>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" id="searchInput" placeholder="Поиск по названию...">
+                    <input type="number" id="maxPriceInput" placeholder="Макс. цена (₽)">
+                </div>
+
+                <div class="apple-panel" id="sellFormBox" style="display: none;">
+                    <div class="panel-title">Новое объявление</div>
+                    <select id="pCat">
+                        <option value="">Выберите категорию...</option>
+                        <option value="Telegram Stars">Telegram Stars</option>
+                        <option value="Игровая валюта">Игровая валюта</option>
+                    </select>
+                    <input type="text" id="pTitle" placeholder="Название (например: 100 Stars)">
+                    <input type="text" id="pDesc" placeholder="Описание (нормальным текстом)">
+                    <input type="number" id="pPrice" placeholder="Цена от 50 до 50 000 ₽">
+                    <div class="btn-row">
+                        <button class="apple-btn" id="publishBtn">Опубликовать</button>
+                        <button class="apple-btn-outline" id="cancelSellBtn">Отмена</button>
+                    </div>
+                </div>
+
+                <div class="grid" id="marketCatalog"></div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab-content">
+            <div class="content-wrap">
+                <div class="page-head">
+                    <h1 class="page-title">Корзина</h1>
+                </div>
+                <div id="cartList"></div>
+                <div class="apple-panel" id="cartSummary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Итого к оплате</span>
+                        <span class="summary-total" id="cartTotal">0 ₽</span>
+                    </div>
+                    <button class="apple-btn full-width" id="checkoutBtn">Оплатить картой Zavli</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-card" class="tab-content">
+            <div class="content-wrap">
+                <div class="page-head">
+                    <h1 class="page-title">Карта</h1>
+                </div>
+                <div class="zavli-card">
+                    <div class="zavli-top">
+                        <span class="zavli-logo">ZAVLI</span>
+                        <span class="zavli-chip"></span>
+                    </div>
+                    <div class="zavli-balance" id="balanceText">0 ₽</div>
+                    <div class="zavli-bottom">
+                        <span>5536 •••• •••• 8840</span>
+                        <span>ZAVLERON PAY</span>
+                    </div>
+                </div>
+                <div class="apple-panel">
+                    <div class="panel-title">Пополнение через СБП</div>
+                    <p class="panel-desc">Введите сумму от 10 до 100 000 ₽ для формирования счета на оплату.</p>
+                    <input type="number" id="customAmountInput" placeholder="Сумма пополнения (₽)">
+                    <button class="apple-btn full-width" id="addFundsBtn">Перейти к оплате СБП</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-profile" class="tab-content">
+            <div class="content-wrap">
+                <div class="page-head">
+                    <h1 class="page-title">Профиль</h1>
+                </div>
+                <div class="apple-panel" id="loginView">
+                    <div class="panel-title">Авторизация</div>
+                    <p class="panel-desc">Откройте сайт через бота в Telegram для автоматического входа или введите свой @username:</p>
+                    <input type="text" id="userNameInput" placeholder="Ваш @username в Telegram">
+                    <button class="apple-btn full-width" id="loginBtn">Войти</button>
+                </div>
+                <div class="apple-panel" id="userView" style="display: none;">
+                    <div class="panel-title" id="displayUser">@user</div>
+                    <p class="panel-desc">Статус: Верифицированный аккаунт • Данные в облаке</p>
+                    <button class="apple-btn-outline full-width" id="logoutBtn">Выйти</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://telegram.org"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="app.js"></script>
+</body>
+</html>
