@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAVLERON</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,41 +11,57 @@
     <header class="apple-nav">
         <div class="nav-inner">
             <div class="nav-brand">ZAVLERON</div>
-            <nav class="nav-links">
-                <button class="nav-btn active" data-tab="shop">Магазин</button>
-                <button class="nav-btn" data-tab="market">Market</button>
-                <button class="nav-btn" data-tab="cart">Корзина <span id="cartBadge"></span></button>
-                <button class="nav-btn" data-tab="card">Карта</button>
-                <button class="nav-btn" data-tab="profile">Профиль</button>
+            <nav class="nav-pills" id="navPills">
+                <button class="pill-btn active" data-tab="shop">Магазин</button>
+                <button class="pill-btn" data-tab="market">Market</button>
+                <button class="pill-btn" data-tab="games">Игры</button>
+                <button class="pill-btn" data-tab="cart">Корзина <span id="cartBadge"></span></button>
+                <button class="pill-btn" data-tab="card">Карта</button>
+                <button class="pill-btn" data-tab="profile">Профиль</button>
+                <button class="pill-btn theme-pill" id="themeBtn">Тема: Светлая</button>
             </nav>
-            <button class="theme-switch" id="themeBtn">Темная</button>
         </div>
     </header>
 
     <main>
         <section id="tab-shop" class="tab-content active">
-            <div class="apple-hero-dark">
-                <div class="hero-inner">
-                    <div class="hero-left">
-                        <div class="hero-kicker">ZAVLERON</div>
-                        <h1 class="hero-headline">Чистый обмен.<br>Без лишнего.</h1>
-                        <p class="hero-desc">Официальный магазин Telegram Stars с мгновенной отправкой.</p>
-                        <a href="#shopCatalog" class="hero-cta">Выбрать пакет</a>
-                    </div>
-                    <div class="hero-right">
-                        <svg class="hero-svg" viewBox="0 0 260 180" fill="none" xmlns="http://w3.org">
-                            <path d="M85 25H175L95 115H185" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="135" cy="70" r="38" stroke="#ffffff" stroke-width="6"/>
-                            <text x="135" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
-                        </svg>
+            <div class="content-wrap">
+                <div class="apple-hero-dark">
+                    <div class="hero-inner">
+                        <div class="hero-left">
+                            <div class="hero-kicker">ZAVLERON</div>
+                            <h1 class="hero-headline">Чистый обмен.<br>Без лишнего.</h1>
+                            <p class="hero-desc">Официальный магазин Telegram Stars и игровых ценностей с мгновенной отправкой.</p>
+                            <a href="#shopCatalog" class="hero-cta">Выбрать пакет</a>
+                        </div>
+                        <div class="hero-right">
+                            <svg class="hero-svg" viewBox="0 0 260 180" fill="none" xmlns="http://w3.org">
+                                <path d="M85 25H175L95 115H185" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="135" cy="70" r="38" stroke="#ffffff" stroke-width="6"/>
+                                <text x="135" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
+                            </svg>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="content-wrap">
+                <div class="promo-banners">
+                    <div class="promo-card promo-blue" data-jump="games">
+                        <div class="promo-tag">НОВЫЙ РАЗДЕЛ</div>
+                        <h3>Игры и донат</h3>
+                        <p>Robux, Brawl Stars и внутриигровая валюта без задержек.</p>
+                        <span class="promo-link">Перейти в Игры →</span>
+                    </div>
+                    <div class="promo-card promo-purple" data-jump="card">
+                        <div class="promo-tag">ZAVLI PAY</div>
+                        <h3>Карта Zavli</h3>
+                        <p>Пополнение по СБП и оплата в один клик без комиссий.</p>
+                        <span class="promo-link">Открыть карту →</span>
+                    </div>
+                </div>
+
                 <div class="section-head">
                     <h2>Официальный прайс-лист</h2>
-                    <p>Выберите нужное количество звезд</p>
+                    <p>Выберите нужное количество Telegram Stars</p>
                 </div>
                 <div class="grid" id="shopCatalog"></div>
             </div>
@@ -83,6 +99,17 @@
                 </div>
 
                 <div class="grid" id="marketCatalog"></div>
+            </div>
+        </section>
+
+        <section id="tab-games" class="tab-content">
+            <div class="content-wrap">
+                <div class="apple-hero-games">
+                    <div class="hero-kicker">ZAVLERON GAMING</div>
+                    <h1 class="hero-headline">Игры. Быстро и честно.</h1>
+                    <p class="hero-desc">Пополнение популярных игр по логину или ID.</p>
+                </div>
+                <div class="grid" id="gamesCatalog"></div>
             </div>
         </section>
 
@@ -134,13 +161,13 @@
                 </div>
                 <div class="apple-panel" id="loginView">
                     <div class="panel-title">Авторизация</div>
-                    <p class="panel-desc">Откройте сайт через бота в Telegram для автоматического входа или введите свой @username:</p>
+                    <p class="panel-desc">Введите ваш Telegram @username для входа в систему:</p>
                     <input type="text" id="userNameInput" placeholder="Ваш @username в Telegram">
                     <button class="apple-btn full-width" id="loginBtn">Войти</button>
                 </div>
                 <div class="apple-panel" id="userView" style="display: none;">
                     <div class="panel-title" id="displayUser">@user</div>
-                    <p class="panel-desc">Статус: Верифицированный аккаунт • Данные в облаке</p>
+                    <p class="panel-desc">Статус: Верифицированный аккаунт</p>
                     <button class="apple-btn-outline full-width" id="logoutBtn">Выйти</button>
                 </div>
             </div>
