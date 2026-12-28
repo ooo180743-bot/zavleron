@@ -1,6 +1,22 @@
-const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_URL = 'https://' + 'egnirsatlslljejuljcr.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_fmW8gZKNFdPAJjULg7JIMQ_konzZ_aI';
-const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+async function sbFetch(path, options = {}) {
+    const headers = {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation',
+        ...(options.headers || {})
+    };
+    const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
+    if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err);
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+}
 
 const officialShopItems = [
     { id: 's1', title: '50 Telegram Stars', cat: 'Официально', desc: 'Мгновенная отправка по юзернейму.', price: 78 },
@@ -26,20 +42,18 @@ function isValidText(str) {
 }
 
 async function loginOrRegisterUser(tgId, username, firstName) {
-    if (!db) return { tg_id: tgId, username: username, first_name: firstName, balance: 0 };
+    try {
+        const existing = await sbFetch(`users?tg_id=eq.${tgId}&select=*`);
+        if (existing && existing.length > 0) return existing[0];
 
-    const { data, error } = await db
-        .from('users')
-        .upsert({
-            tg_id: tgId,
-            username: username,
-            first_name: firstName
-        }, { onConflict: 'tg_id' })
-        .select()
-        .single();
-
-    if (!error && data) return data;
-    return { tg_id: tgId, username: username, first_name: firstName, balance: 0 };
+        const created = await sbFetch('users', {
+            method: 'POST',
+            body: JSON.stringify({ tg_id: tgId, username, first_name: firstName, balance: 0 })
+        });
+        return created && created[0] ? created[0] : { tg_id: tgId, username, first_name: firstName, balance: 0 };
+    } catch (e) {
+        return { tg_id: tgId, username, first_name: firstName, balance: 0 };
+    }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -51,32 +65,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('themeBtn').textContent = 'Темная';
     }
 
-    // 1. Автоматический вход, если сайт открыт внутри Telegram Mini App
-    const tgApp = window.Telegram && window.Telegram.WebApp;
-    if (tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user) {
-        tgApp.ready();
-        tgApp.expand();
-        const tgUser = tgApp.initDataUnsafe.user;
-        currentUser = await loginOrRegisterUser(
-            tgUser.id,
-            tgUser.username || ('id' + tgUser.id),
-            tgUser.first_name || 'Пользователь'
-        );
-        localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
-    } else if (currentUser && db) {
-        // Обновляем актуальный баланс из облака
-        const { data } = await db.from('users').select('*').eq('tg_id', currentUser.tg_id).single();
-        if (data) {
-            currentUser = data;
-            localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
-        }
-    }
-
     if (currentUser) {
+        try {
+            const fresh = await sbFetch(`users?tg_id=eq.${currentUser.tg_id}&select=*`);
+            if (fresh && fresh.length > 0) {
+                currentUser = fresh[0];
+                localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+            }
+        } catch (e) {}
         showProfile(currentUser);
     }
     updateBalanceUI();
-
     await loadMarketFromCloud();
     document.getElementById('themeBtn').addEventListener('click', () => {
         document.body.classList.toggle('light');
@@ -127,34 +126,28 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert('Цена должна быть от 50 до 50 000 ₽');
         }
 
-        if (db) {
-            const { error } = await db.from('market_items').insert({
-                seller_id: currentUser.tg_id,
-                seller_name: currentUser.username,
-                category: cat,
-                title: title,
-                description: desc,
-                price: price
+        try {
+            await sbFetch('market_items', {
+                method: 'POST',
+                body: JSON.stringify({
+                    seller_id: currentUser.tg_id,
+                    seller_name: currentUser.username,
+                    category: cat,
+                    title: title,
+                    description: desc,
+                    price: price
+                })
             });
-            if (error) return alert('Ошибка публикации: ' + error.message);
             await loadMarketFromCloud();
-        } else {
-            marketItems.unshift({
-                title: title,
-                category: cat,
-                description: desc,
-                price: price,
-                seller_name: currentUser.username
-            });
-            renderMarket();
+            document.getElementById('pCat').value = '';
+            document.getElementById('pTitle').value = '';
+            document.getElementById('pDesc').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('sellFormBox').style.display = 'none';
+            alert('Объявление опубликовано в облачном Market!');
+        } catch (e) {
+            alert('Ошибка сохранения в базу: ' + e.message);
         }
-
-        document.getElementById('pCat').value = '';
-        document.getElementById('pTitle').value = '';
-        document.getElementById('pDesc').value = '';
-        document.getElementById('pPrice').value = '';
-        document.getElementById('sellFormBox').style.display = 'none';
-        alert('Объявление опубликовано в Market!');
     });
 
     document.getElementById('addFundsBtn').addEventListener('click', () => {
@@ -176,19 +169,42 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert(`Недостаточно средств на карте Zavli. Пополните счет через СБП на ${(total - bal).toLocaleString('ru-RU')} ₽`);
         }
 
-        const newBal = bal - total;
-        if (db) {
-            const { error } = await db.from('users').update({ balance: newBal }).eq('tg_id', currentUser.tg_id);
-            if (error) return alert('Ошибка оплаты: ' + error.message);
+        const recipient = prompt('Введите Telegram @username получателя звезд:', '@' + currentUser.username);
+        if (!recipient || recipient.trim().length < 3) {
+            return alert('Оплата отменена: не указан получатель.');
         }
 
-        currentUser.balance = newBal;
-        localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
-        cart = [];
-        localStorage.setItem('zav_cart_v3', JSON.stringify(cart));
-        updateBalanceUI();
-        updateCartUI();
-        alert('Заказ успешно оплачен с карты Zavli!');
+        const cleanRecipient = recipient.trim().replace(/^@/, '');
+        const itemsText = cart.map(i => i.title).join(', ');
+        const newBal = bal - total;
+
+        try {
+            await sbFetch(`users?tg_id=eq.${currentUser.tg_id}`, {
+                method: 'PATCH',
+                body: JSON.stringify({ balance: newBal })
+            });
+
+            await sbFetch('orders', {
+                method: 'POST',
+                body: JSON.stringify({
+                    buyer_id: currentUser.tg_id,
+                    buyer_username: currentUser.username,
+                    recipient_username: cleanRecipient,
+                    items: itemsText,
+                    total_price: total
+                })
+            });
+
+            currentUser.balance = newBal;
+            localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+            cart = [];
+            localStorage.setItem('zav_cart_v3', JSON.stringify(cart));
+            updateBalanceUI();
+            updateCartUI();
+            alert(`Заказ оплачен! Звезды скоро поступят на @${cleanRecipient}.`);
+        } catch (e) {
+            alert('Ошибка при оформлении заказа: ' + e.message);
+        }
     });
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -197,14 +213,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert('Введите корректный Telegram @username (от 3 символов, без случайного набора букв)');
         }
 
-        const regCount = Number(localStorage.getItem('zav_reg_count')) || 0;
-        if (regCount >= 2) {
-            return alert('Достигнут лимит смены аккаунтов в браузере. Откройте сайт через бота в Telegram.');
-        }
-
         const fakeId = Math.abs(rawNick.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
         currentUser = await loginOrRegisterUser(fakeId, rawNick, rawNick);
-        localStorage.setItem('zav_reg_count', regCount + 1);
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         showProfile(currentUser);
         updateBalanceUI();
@@ -220,14 +230,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 async function loadMarketFromCloud() {
-    if (!db) {
-        renderMarket();
-        return;
-    }
-    const { data, error } = await db.from('market_items').select('*').order('created_at', { ascending: false });
-    if (!error && data) {
-        marketItems = data;
-    }
+    try {
+        const data = await sbFetch('market_items?select=*&order=created_at.desc');
+        if (data) marketItems = data;
+    } catch (e) {}
     renderMarket();
 }
 
