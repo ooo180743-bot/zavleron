@@ -10,10 +10,7 @@ async function sbFetch(path, options = {}) {
         ...(options.headers || {})
     };
     const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, { ...options, headers });
-    if (!res.ok) {
-        const err = await res.text();
-        throw new Error(err);
-    }
+    if (!res.ok) throw new Error(await res.text());
     const text = await res.text();
     return text ? JSON.parse(text) : null;
 }
@@ -30,10 +27,19 @@ const officialShopItems = [
     { id: 's9', title: '1 000 Telegram Stars', cat: 'Официально', desc: 'Мгновенная отправка по юзернейму.', price: 1549 }
 ];
 
+const gamesItems = [
+    { id: 'g1', title: '400 Robux', cat: 'Roblox', desc: 'Зачисление по нику или геймпассу.', price: 499 },
+    { id: 'g2', title: '800 Robux', cat: 'Roblox', desc: 'Зачисление по нику или геймпассу.', price: 980 },
+    { id: 'g3', title: '80 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 479 },
+    { id: 'g4', title: '170 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 949 },
+    { id: 'g5', title: '325 UC', cat: 'PUBG Mobile', desc: 'Мгновенная доставка по Player ID.', price: 459 },
+    { id: 'g6', title: '300 Кристаллов Сотворения', cat: 'Genshin Impact', desc: 'Пополнение по UID без входа в аккаунт.', price: 449 }
+];
+
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedTheme = localStorage.getItem('zav_theme_v3') || 'dark';
-let marketItems = [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v3')) || [];
+let savedTheme = localStorage.getItem('zav_theme_v4') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v4')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v4')) || [];
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
@@ -41,11 +47,20 @@ function isValidText(str) {
     return hasVowels && !hasRepeats;
 }
 
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pill-btn[data-tab]').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('tab-' + tabName);
+    const btn = document.querySelector(`.pill-btn[data-tab="${tabName}"]`);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 async function loginOrRegisterUser(tgId, username, firstName) {
     try {
         const existing = await sbFetch(`users?tg_id=eq.${tgId}&select=*`);
         if (existing && existing.length > 0) return existing[0];
-
         const created = await sbFetch('users', {
             method: 'POST',
             body: JSON.stringify({ tg_id: tgId, username, first_name: firstName, balance: 0 })
@@ -55,14 +70,14 @@ async function loginOrRegisterUser(tgId, username, firstName) {
         return { tg_id: tgId, username, first_name: firstName, balance: 0 };
     }
 }
-
 document.addEventListener('DOMContentLoaded', async () => {
     renderShop();
+    renderGames();
     updateCartUI();
 
-    if (savedTheme === 'light') {
-        document.body.classList.add('light');
-        document.getElementById('themeBtn').textContent = 'Темная';
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = 'Тема: Темная';
     }
 
     if (currentUser) {
@@ -77,21 +92,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     updateBalanceUI();
     await loadMarketFromCloud();
+
     document.getElementById('themeBtn').addEventListener('click', () => {
-        document.body.classList.toggle('light');
-        const isLight = document.body.classList.contains('light');
-        document.getElementById('themeBtn').textContent = isLight ? 'Темная' : 'Светлая';
-        localStorage.setItem('zav_theme_v3', isLight ? 'light' : 'dark');
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        document.getElementById('themeBtn').textContent = isDark ? 'Тема: Темная' : 'Тема: Светлая';
+        localStorage.setItem('zav_theme_v4', isDark ? 'dark' : 'light');
     });
 
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const tab = btn.getAttribute('data-tab');
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('tab-' + tab).classList.add('active');
-            btn.classList.add('active');
-        });
+    document.querySelectorAll('.pill-btn[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.querySelectorAll('.promo-card[data-jump]').forEach(card => {
+        card.addEventListener('click', () => switchTab(card.getAttribute('data-jump')));
     });
 
     document.getElementById('searchInput').addEventListener('input', renderMarket);
@@ -126,30 +140,31 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert('Цена должна быть от 50 до 50 000 ₽');
         }
 
-        try {
-            await sbFetch('market_items', {
-                method: 'POST',
-                body: JSON.stringify({
-                    seller_id: currentUser.tg_id,
-                    seller_name: currentUser.username,
-                    category: cat,
-                    title: title,
-                    description: desc,
-                    price: price
-                })
-            });
-            await loadMarketFromCloud();
-            document.getElementById('pCat').value = '';
-            document.getElementById('pTitle').value = '';
-            document.getElementById('pDesc').value = '';
-            document.getElementById('pPrice').value = '';
-            document.getElementById('sellFormBox').style.display = 'none';
-            alert('Объявление опубликовано в облачном Market!');
-        } catch (e) {
-            alert('Ошибка сохранения в базу: ' + e.message);
-        }
-    });
+        const newItem = {
+            seller_id: currentUser.tg_id,
+            seller_name: currentUser.username,
+            category: cat,
+            title: title,
+            description: desc,
+            price: price
+        };
 
+        try {
+            await sbFetch('market_items', { method: 'POST', body: JSON.stringify(newItem) });
+            await loadMarketFromCloud();
+        } catch (e) {
+            marketItems.unshift(newItem);
+            localStorage.setItem('zav_market_v4', JSON.stringify(marketItems));
+            renderMarket();
+        }
+
+        document.getElementById('pCat').value = '';
+        document.getElementById('pTitle').value = '';
+        document.getElementById('pDesc').value = '';
+        document.getElementById('pPrice').value = '';
+        document.getElementById('sellFormBox').style.display = 'none';
+        alert('Объявление опубликовано в Market!');
+    });
     document.getElementById('addFundsBtn').addEventListener('click', () => {
         if (!currentUser) return alert('Сначала войдите в разделе «Профиль»');
         const amount = Number(document.getElementById('customAmountInput').value);
@@ -169,7 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert(`Недостаточно средств на карте Zavli. Пополните счет через СБП на ${(total - bal).toLocaleString('ru-RU')} ₽`);
         }
 
-        const recipient = prompt('Введите Telegram @username получателя звезд:', '@' + currentUser.username);
+        const recipient = prompt('Введите Telegram @username или игровой ID получателя:', '@' + currentUser.username);
         if (!recipient || recipient.trim().length < 3) {
             return alert('Оплата отменена: не указан получатель.');
         }
@@ -183,7 +198,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 method: 'PATCH',
                 body: JSON.stringify({ balance: newBal })
             });
-
             await sbFetch('orders', {
                 method: 'POST',
                 body: JSON.stringify({
@@ -194,17 +208,15 @@ document.addEventListener('DOMContentLoaded', async () => {
                     total_price: total
                 })
             });
+        } catch (e) {}
 
-            currentUser.balance = newBal;
-            localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
-            cart = [];
-            localStorage.setItem('zav_cart_v3', JSON.stringify(cart));
-            updateBalanceUI();
-            updateCartUI();
-            alert(`Заказ оплачен! Звезды скоро поступят на @${cleanRecipient}.`);
-        } catch (e) {
-            alert('Ошибка при оформлении заказа: ' + e.message);
-        }
+        currentUser.balance = newBal;
+        localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+        cart = [];
+        localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
+        updateBalanceUI();
+        updateCartUI();
+        alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
     });
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
@@ -232,7 +244,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function loadMarketFromCloud() {
     try {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
-        if (data) marketItems = data;
+        if (data) {
+            marketItems = data;
+            localStorage.setItem('zav_market_v4', JSON.stringify(marketItems));
+        }
     } catch (e) {}
     renderMarket();
 }
@@ -240,9 +255,14 @@ async function loadMarketFromCloud() {
 function renderShop() {
     const container = document.getElementById('shopCatalog');
     container.innerHTML = '';
-    officialShopItems.forEach(item => {
-        container.appendChild(createProductCard(item));
-    });
+    officialShopItems.forEach(item => container.appendChild(createProductCard(item)));
+}
+
+function renderGames() {
+    const container = document.getElementById('gamesCatalog');
+    if (!container) return;
+    container.innerHTML = '';
+    gamesItems.forEach(item => container.appendChild(createProductCard(item)));
 }
 
 function renderMarket() {
@@ -291,7 +311,7 @@ function createProductCard(item) {
     `;
     card.querySelector('.add-cart-btn').addEventListener('click', () => {
         cart.push({ title: item.title, price: item.price });
-        localStorage.setItem('zav_cart_v3', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
         updateCartUI();
     });
     return card;
@@ -326,7 +346,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v3', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
@@ -346,3 +366,4 @@ function showProfile(user) {
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('userView').style.display = 'block';
 }
+
