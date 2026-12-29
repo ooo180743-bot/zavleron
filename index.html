@@ -4,19 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAVLERON</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --glass: rgba(255, 255, 255, 0.72);
+            --glass-elevated: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(255, 255, 255, 0.94);
+            --glass-outline: rgba(0, 0, 0, 0.08);
+            --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+            --text: #1d1d1f;
+            --subtext: #6e6e73;
+            --accent: #007aff;
+            --danger: #ff3b30;
+            --dock-bg: rgba(255, 255, 255, 0.78);
+            --dock-pill: rgba(0, 122, 255, 0.12);
+        }
+        body.dark {
+            --bg: #000000;
+            --glass: rgba(28, 28, 30, 0.78);
+            --glass-elevated: rgba(44, 44, 46, 0.92);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-outline: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            --text: #ffffff;
+            --subtext: #a1a1a6;
+            --dock-bg: rgba(28, 28, 30, 0.84);
+            --dock-pill: rgba(255, 255, 255, 0.14);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+        input, textarea, select { user-select: text; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background 0.25s, color 0.25s; }
+        button, .eco-card, .tg-set-row, .swatch-btn { transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.18s; }
+        button:active, .eco-card:active, .tg-set-row:active, .swatch-btn:active { transform: scale(0.96); }
+
+        .glass-top-bar { position: sticky; top: 0; z-index: 90; padding: 14px 20px; }
+        .top-bar-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .top-brand { font-weight: 700; font-size: 1rem; letter-spacing: 0.16em; }
+        .top-actions { display: flex; gap: 8px; }
+        .glass-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--glass-elevated); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); color: var(--text); padding: 8px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+        .pill-count { background: var(--accent); color: #fff; padding: 1px 7px; border-radius: 999px; font-size: 0.72rem; }
+        .content-wrap { max-width: 1140px; margin: 0 auto; padding: 10px 20px 130px; }
+        .tab-content { display: none; animation: fadeIn 0.25s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Обои iOS для 4 баннеров */
+        .apple-hero-showcase { border-radius: 32px; overflow: hidden; margin-bottom: 22px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16); background-size: cover; background-position: center; }
+        .bg-wave-1 { background-image: url('bg-store.jpg'), url('https://unsplash.com'); }
+        .bg-wave-2 { background-image: url('bg-news.jpg'), url('https://unsplash.com'); }
+        .bg-wave-3 { background-image: url('bg-market.jpg'), url('https://unsplash.com'); }
+        .bg-wave-4 { background-image: url('bg-games.jpg'), url('https://unsplash.com'); }
+        .hero-glass-overlay { background: rgba(10, 14, 22, 0.36); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); padding: 36px 32px; color: #fff; }
+        .apple-eyebrow { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; opacity: 0.9; margin-bottom: 8px; }
+        .apple-display-title { font-size: clamp(1.75rem, 4vw, 2.85rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 10px; }
+        .apple-hero-sub { font-size: 0.96rem; opacity: 0.92; max-width: 520px; margin-bottom: 22px; }
+        .hero-btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .apple-btn-white { background: #fff; color: #1d1d1f; text-decoration: none; border: none; padding: 11px 22px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; display: inline-block; }
+        .apple-btn-glass { background: rgba(255, 255, 255, 0.22); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); backdrop-filter: blur(16px); padding: 11px 22px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+        .ecosystem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+        .eco-card { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(32px) saturate(180%); -webkit-backdrop-filter: blur(32px) saturate(180%); border-radius: 22px; padding: 18px; cursor: pointer; }
+        .eco-badge { font-size: 0.98rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+        .eco-desc { font-size: 0.82rem; color: var(--subtext); line-height: 1.4; }
+
+        .apple-section-header { margin-bottom: 20px; }
+        .apple-section-header h2 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.025em; }
+        .apple-section-header p { color: var(--subtext); font-size: 0.94rem; }
+        .page-head { margin-bottom: 20px; }
+        .page-title { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; }
+
+        .apple-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .product, .glass-panel-large, .cart-item { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(36px) saturate(180%); -webkit-backdrop-filter: blur(36px) saturate(180%); border-radius: 26px; padding: 24px; }
+        .product { display: flex; flex-direction: column; justify-content: space-between; }
+        .tag { font-size: 0.74rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .title { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .desc { font-size: 0.88rem; color: var(--subtext); margin-bottom: 18px; line-height: 1.45; }
+
+        .seller-meta-row { display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; color: var(--subtext); margin-bottom: 14px; }
+        .rating-pill { background: var(--glass-elevated); border: 1px solid var(--glass-outline); padding: 4px 10px; border-radius: 999px; font-weight: 600; color: var(--text); cursor: pointer; }
+        .bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--glass-outline); }
+        .price { font-size: 1.18rem; font-weight: 700; }
+
+        .apple-btn { background: var(--accent); color: #fff; border: none; padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+        .full-width { width: 100%; padding: 13px; font-size: 0.95rem; }
+        .apple-btn-outline { background: var(--glass-elevated); color: var(--text); border: 1px solid var(--glass-border); padding: 9px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 500; cursor: pointer; }
+        .danger-btn { background: rgba(255, 59, 48, 0.14); color: var(--danger); border: 1px solid rgba(255, 59, 48, 0.3); padding: 8px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+
+        .glass-panel-large { margin-bottom: 18px; }
+        .panel-title-lg { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .panel-desc { font-size: 0.88rem; color: var(--subtext); margin-bottom: 16px; }
+        input, select, textarea { width: 100%; padding: 13px 15px; margin-bottom: 12px; border-radius: 16px; border: 1px solid var(--glass-outline); background: var(--glass-elevated); color: var(--text); font-family: inherit; font-size: 0.94rem; outline: none; }
+        input::placeholder, textarea::placeholder { color: var(--subtext); opacity: 1; }
+        body.dark select option { background: #1c1c1e; color: #fff; }
+        .filter-bar-large, .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .filter-bar-large { grid-template-columns: 2fr 1fr; margin-bottom: 20px; }
+        .btn-row { display: flex; gap: 10px; }
+
+        .news-feed-large { display: flex; flex-direction: column; gap: 16px; }
+        .news-post-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .news-post-author { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+        .news-post-date { font-size: 0.78rem; color: var(--subtext); }
+        .news-post-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+        .news-post-text { font-size: 0.94rem; color: var(--subtext); line-height: 1.55; margin-bottom: 16px; }
+        .news-reactions-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--glass-outline); }
+        .react-chip { background: var(--glass-elevated); border: 1px solid var(--glass-outline); padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .react-chip.reacted { background: var(--accent); color: #fff; border-color: transparent; }
+
+        .game-cats-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 18px; scrollbar-width: none; }
+        .game-cats-bar::-webkit-scrollbar { display: none; }
+        .cat-chip { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); color: var(--text); padding: 8px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .cat-chip.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+        .cart-item { padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .summary-total { font-size: 1.45rem; font-weight: 700; }
+
+        .zavli-card-large { background: linear-gradient(135deg, #1d1d1f 0%, #000000 100%); color: #fff; border-radius: 28px; padding: 30px; max-width: 420px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22); }
+        .zavli-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+        .zav-pay-badge { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: #000; padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; }
+        .zavli-chip { width: 36px; height: 24px; border-radius: 6px; background: rgba(255, 255, 255, 0.22); }
+        .zavli-balance { font-size: 2.3rem; font-weight: 700; margin-bottom: 26px; }
+        .zavli-bottom { display: flex; justify-content: space-between; font-size: 0.82rem; color: #a1a1a6; letter-spacing: 0.08em; }
+
+        .look-swatches { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .swatch-btn { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--glass-border); cursor: pointer; }
+        .tg-profile-hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 0 24px; }
+        .tg-avatar-wrap { position: relative; width: 100px; height: 100px; border-radius: 50%; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 2.4rem; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+        .tg-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .tg-cam-badge { position: absolute; right: 0; bottom: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
+        .tg-profile-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 4px; }
+        .tg-profile-sub { font-size: 0.86rem; color: var(--subtext); margin-bottom: 20px; }
+        .tg-action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 400px; }
+        .tg-action-tile { background: var(--glass-elevated); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); border-radius: 20px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+        .tile-svg { width: 20px; height: 20px; }
+
+        .tg-settings-group { padding: 8px; }
+        .tg-set-row { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 18px; cursor: pointer; }
+        .tg-set-row:hover { background: var(--dock-pill); }
+        .set-badge { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+        .bg-blue { background: #007aff; } .bg-orange { background: #ff9500; } .bg-green { background: #34c759; }
+        .set-texts { flex: 1; }
+        .set-title { font-size: 0.98rem; font-weight: 600; }
+        .set-sub { font-size: 0.8rem; color: var(--subtext); }
+        .set-arrow { font-size: 1.4rem; color: var(--subtext); }
+
+        .glass-modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .glass-modal-box { width: 100%; max-width: 460px; max-height: 85vh; display: flex; flex-direction: column; margin-bottom: 0; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .reviews-list { overflow-y: auto; max-height: 260px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .review-item { background: var(--glass-elevated); border: 1px solid var(--glass-outline); border-radius: 16px; padding: 12px 14px; font-size: 0.86rem; }
+        .review-item-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 4px; }
+        .reply-link { background: none; border: none; color: var(--accent); font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-top: 6px; padding: 0; }
+
+        /* Прозрачные иконки на панели как в Telegram iOS */
+        .liquid-dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 540px; background: var(--dock-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); border-radius: 999px; padding: 6px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; z-index: 100; }
+        .dock-item { background: transparent; border: none; color: var(--subtext); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 2px; border-radius: 999px; cursor: pointer; }
+        .dock-item.active { background: var(--dock-pill); color: var(--accent); }
+        .dock-svg { width: 22px; height: 22px; margin-bottom: 3px; }
+        .dock-label { font-size: 0.64rem; font-weight: 600; }
+
+        @media (max-width: 820px) { .ecosystem-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .filter-bar-large, .two-cols { grid-template-columns: 1fr; } .hero-glass-overlay { padding: 24px 20px; } }
+    </style>
 </head>
 <body>
-
     <header class="glass-top-bar">
         <div class="top-bar-inner">
             <div class="top-brand">ZAVLERON</div>
             <div class="top-actions">
                 <button class="glass-pill" id="langBtn">RU</button>
-                <button class="glass-pill" data-tab="cart">
-                    <span data-i18n="cart">Корзина</span> 
-                    <span class="pill-count" id="cartBadge">0</span>
-                </button>
+                <button class="glass-pill" data-tab="cart"><span data-i18n="cart">Корзина</span> <span class="pill-count" id="cartBadge">0</span></button>
                 <button class="glass-pill" id="themeBtn" aria-label="Theme">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
@@ -25,138 +181,84 @@
     </header>
 
     <main>
-        <!-- МАГАЗИН: Обои №1 (Синие волны iOS) -->
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
                 <div class="apple-hero-showcase bg-wave-1">
                     <div class="hero-glass-overlay">
-                        <div class="hero-text-block">
-                            <span class="apple-eyebrow">ZAVLERON STORE</span>
-                            <h1 class="apple-display-title" data-i18n="heroTitle">Чистый обмен.<br>Без лишнего.</h1>
-                            <p class="apple-hero-sub" data-i18n="heroSub">Официальный магазин Telegram Stars и цифровых активов с мгновенной доставкой.</p>
-                            <div class="hero-btn-group">
-                                <a href="#shopCatalog" class="apple-btn-white" data-i18n="choosePack">Выбрать пакет</a>
-                                <button class="apple-btn-glass" data-tab="market" data-i18n="goMarket">Открыть Market</button>
-                            </div>
+                        <span class="apple-eyebrow">ZAVLERON STORE</span>
+                        <h1 class="apple-display-title" data-i18n="heroTitle">Чистый обмен.<br>Без лишнего.</h1>
+                        <p class="apple-hero-sub" data-i18n="heroSub">Официальный магазин Telegram Stars и цифровых активов с мгновенной доставкой.</p>
+                        <div class="hero-btn-group">
+                            <a href="#shopCatalog" class="apple-btn-white" data-i18n="choosePack">Выбрать пакет</a>
+                            <button class="apple-btn-glass" data-tab="market" data-i18n="goMarket">Открыть Market</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="ecosystem-grid">
-                    <div class="eco-card" data-tab="news">
-                        <div class="eco-badge">See Live.</div>
-                        <div class="eco-desc" data-i18n="featLive">Живая лента новостей, реакций и ответов</div>
-                    </div>
-                    <div class="eco-card" data-tab="profile">
-                        <div class="eco-badge">Look!</div>
-                        <div class="eco-desc" data-i18n="featLook">Персонализация тем и оттенков в один клик</div>
-                    </div>
-                    <div class="eco-card" data-tab="profile">
-                        <div class="eco-badge">Safe ID.</div>
-                        <div class="eco-desc" data-i18n="featSafe">Защищенный вход без лишних разрешений</div>
-                    </div>
-                    <div class="eco-card" id="helloLangCard">
-                        <div class="eco-badge">Hello, world!</div>
-                        <div class="eco-desc" data-i18n="featLang">Мгновенный перевод RU / EN для всех</div>
-                    </div>
+                    <div class="eco-card" data-tab="news"><div class="eco-badge">See Live.</div><div class="eco-desc" data-i18n="featLive">Живая лента новостей, реакций и ответов</div></div>
+                    <div class="eco-card" data-tab="profile"><div class="eco-badge">Look!</div><div class="eco-desc" data-i18n="featLook">Персонализация тем и оттенков в один клик</div></div>
+                    <div class="eco-card" data-tab="profile"><div class="eco-badge">Safe ID.</div><div class="eco-desc" data-i18n="featSafe">Защищенный вход без лишних разрешений</div></div>
+                    <div class="eco-card" id="helloLangCard"><div class="eco-badge">Hello, world!</div><div class="eco-desc" data-i18n="featLang">Мгновенный перевод RU / EN для всех</div></div>
                 </div>
 
-                <div class="apple-section-header">
-                    <h2>Telegram Stars</h2>
-                    <p data-i18n="starsSub">Выберите номинал для моментального пополнения</p>
-                </div>
+                <div class="apple-section-header"><h2>Telegram Stars</h2><p data-i18n="starsSub">Выберите номинал для моментального пополнения</p></div>
                 <div class="apple-product-grid" id="shopCatalog"></div>
             </div>
         </section>
 
-        <!-- НОВОСТИ: Обои №2 (Глубокие волны) -->
         <section id="tab-news" class="tab-content">
             <div class="content-wrap">
                 <div class="apple-hero-showcase bg-wave-2">
                     <div class="hero-glass-overlay">
-                        <div class="hero-text-block">
-                            <span class="apple-eyebrow">SEE LIVE</span>
-                            <h1 class="apple-display-title" data-i18n="newsTitle">Живая лента</h1>
-                            <p class="apple-hero-sub" data-i18n="newsSub">Новости платформы, анонсы и открытые обсуждения с реакциями и ответами.</p>
-                            <button class="apple-btn-white" id="togglePostFormBtn" data-i18n="newPostBtn">Создать публикацию</button>
-                        </div>
+                        <span class="apple-eyebrow">SEE LIVE</span>
+                        <h1 class="apple-display-title" data-i18n="newsTitle">Живая лента</h1>
+                        <p class="apple-hero-sub" data-i18n="newsSub">Новости платформы, анонсы и открытые обсуждения с реакциями и ответами.</p>
+                        <button class="apple-btn-white" id="togglePostFormBtn" data-i18n="newPostBtn">Создать публикацию</button>
                     </div>
                 </div>
-
                 <div class="glass-panel-large" id="newPostBox" style="display: none;">
                     <div class="panel-title-lg" data-i18n="pubNewsTitle">Новая запись в See Live</div>
                     <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок новости">
                     <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Поделитесь новостью с сообществом..."></textarea>
-                    <div class="btn-row">
-                        <button class="apple-btn" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button>
-                        <button class="apple-btn-outline" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button>
-                    </div>
+                    <div class="btn-row"><button class="apple-btn" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button class="apple-btn-outline" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
                 </div>
-
                 <div class="news-feed-large" id="newsFeedList"></div>
             </div>
         </section>
-        <!-- MARKET: Обои №3 (Темная 3D-лента iPad) -->
+
         <section id="tab-market" class="tab-content">
             <div class="content-wrap">
                 <div class="apple-hero-showcase bg-wave-3">
                     <div class="hero-glass-overlay">
-                        <div class="hero-text-block">
-                            <span class="apple-eyebrow">P2P MARKET</span>
-                            <h1 class="apple-display-title" data-i18n="marketTitle">Свободный обмен</h1>
-                            <p class="apple-hero-sub" data-i18n="marketSub">Проверенные лоты, реальные отзывы покупателей и защита каждой сделки.</p>
-                            <button class="apple-btn-white" id="toggleSellFormBtn" data-i18n="placeBtn">Разместить лот</button>
-                        </div>
+                        <span class="apple-eyebrow">P2P MARKET</span>
+                        <h1 class="apple-display-title" data-i18n="marketTitle">Свободный обмен</h1>
+                        <p class="apple-hero-sub" data-i18n="marketSub">Проверенные лоты, реальные отзывы покупателей и защита каждой сделки.</p>
+                        <button class="apple-btn-white" id="toggleSellFormBtn" data-i18n="placeBtn">Разместить лот</button>
                     </div>
                 </div>
-
-                <div class="filter-bar-large">
-                    <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="Поиск по названию или игре...">
-                    <input type="number" id="maxPriceInput" data-i18n-ph="maxPricePh" placeholder="Макс. цена (₽)">
-                </div>
-
+                <div class="filter-bar-large"><input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="Поиск по названию или игре..."><input type="number" id="maxPriceInput" data-i18n-ph="maxPricePh" placeholder="Макс. цена (₽)"></div>
                 <div class="glass-panel-large" id="sellFormBox" style="display: none;">
                     <div class="panel-title-lg" data-i18n="newLotTitle">Новое объявление</div>
-                    <p class="panel-desc" data-i18n="antiSpamNote">Выберите категорию и официальную позицию (до 3 активных лотов на аккаунт).</p>
-                    <select id="pCat">
-                        <option value="" data-i18n="selCat">1. Выберите категорию...</option>
-                        <option value="Telegram Stars">Telegram Stars</option>
-                        <option value="Roblox">Roblox</option>
-                        <option value="Minecraft">Minecraft</option>
-                        <option value="Brawl Stars">Brawl Stars</option>
-                        <option value="PUBG Mobile">PUBG Mobile</option>
-                    </select>
-                    <select id="pPresetItem" disabled>
-                        <option value="" data-i18n="selItemFirst">2. Сначала выберите категорию выше...</option>
-                    </select>
+                    <p class="panel-desc" data-i18n="antiSpamNote">Выберите категорию и официальную позицию (до 3 активных лотов).</p>
+                    <select id="pCat"><option value="" data-i18n="selCat">1. Выберите категорию...</option><option value="Telegram Stars">Telegram Stars</option><option value="Roblox">Roblox</option><option value="Minecraft">Minecraft</option><option value="Brawl Stars">Brawl Stars</option><option value="PUBG Mobile">PUBG Mobile</option></select>
+                    <select id="pPresetItem" disabled><option value="" data-i18n="selItemFirst">2. Сначала выберите категорию выше...</option></select>
                     <input type="text" id="pDesc" data-i18n-ph="descPh" placeholder="Условия передачи (например: Быстро по ID)">
-                    <div class="two-cols">
-                        <input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)" min="1" max="100">
-                        <input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)">
-                    </div>
-                    <div class="btn-row">
-                        <button class="apple-btn" id="publishBtn" data-i18n="confirmPubBtn">Проверить и разместить</button>
-                        <button class="apple-btn-outline" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button>
-                    </div>
+                    <div class="two-cols"><input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)" min="1" max="100"><input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)"></div>
+                    <div class="btn-row"><button class="apple-btn" id="publishBtn" data-i18n="confirmPubBtn">Проверить и разместить</button><button class="apple-btn-outline" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button></div>
                 </div>
-
                 <div class="apple-product-grid" id="marketCatalog"></div>
             </div>
         </section>
-
-        <!-- ИГРЫ: Обои №4 (Объемные круги) -->
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
                 <div class="apple-hero-showcase bg-wave-4">
                     <div class="hero-glass-overlay">
-                        <div class="hero-text-block">
-                            <span class="apple-eyebrow">ZAVLERON GAMING</span>
-                            <h1 class="apple-display-title" data-i18n="gamesTitle">Игровые миры</h1>
-                            <p class="apple-hero-sub" data-i18n="gamesSub">Robux, Minecraft, Brawl Stars и PUBG Mobile с мгновенным зачислением.</p>
-                        </div>
+                        <span class="apple-eyebrow">ZAVLERON GAMING</span>
+                        <h1 class="apple-display-title" data-i18n="gamesTitle">Игровые миры</h1>
+                        <p class="apple-hero-sub" data-i18n="gamesSub">Robux, Minecraft, Brawl Stars и PUBG Mobile с мгновенным зачислением.</p>
                     </div>
                 </div>
-
                 <div class="game-cats-bar" id="gameCatsBar">
                     <button class="cat-chip active" data-game="all" data-i18n="catAll">Все</button>
                     <button class="cat-chip" data-game="Roblox">Roblox</button>
@@ -164,46 +266,31 @@
                     <button class="cat-chip" data-game="Brawl Stars">Brawl Stars</button>
                     <button class="cat-chip" data-game="PUBG Mobile">PUBG Mobile</button>
                 </div>
-
                 <div class="apple-product-grid" id="gamesCatalog"></div>
             </div>
         </section>
 
-        <!-- КОРЗИНА -->
         <section id="tab-cart" class="tab-content">
             <div class="content-wrap">
-                <div class="page-head">
-                    <h1 class="page-title" data-i18n="cart">Корзина</h1>
-                </div>
+                <div class="page-head"><h1 class="page-title" data-i18n="cart">Корзина</h1></div>
                 <div id="cartList"></div>
                 <div class="glass-panel-large" id="cartSummary" style="display: none;">
-                    <div class="summary-row">
-                        <span data-i18n="totalPay">Итого к оплате</span>
-                        <span class="summary-total" id="cartTotal">0 ₽</span>
-                    </div>
+                    <div class="summary-row"><span data-i18n="totalPay">Итого к оплате</span><span class="summary-total" id="cartTotal">0 ₽</span></div>
                     <button class="apple-btn full-width" id="checkoutBtn" data-i18n="payBtn">Оплатить картой</button>
                 </div>
             </div>
         </section>
-        <!-- КАРТА: ZAVLERON Pay -->
+
         <section id="tab-card" class="tab-content">
             <div class="content-wrap">
-                <div class="page-head">
-                    <h1 class="page-title" data-i18n="card">Карта</h1>
-                </div>
+                <div class="page-head"><h1 class="page-title" data-i18n="card">Карта</h1></div>
                 <div class="zavli-card-large">
                     <div class="zavli-top">
-                        <div class="zav-pay-badge">
-                            <svg width="20" height="16" viewBox="0 0 260 180" fill="none"><path d="M75 20H185L85 130H195" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="135" cy="75" r="46" stroke="currentColor" stroke-width="16"/></svg>
-                            <span>Pay</span>
-                        </div>
+                        <div class="zav-pay-badge"><svg width="20" height="16" viewBox="0 0 260 180" fill="none"><path d="M75 20H185L85 130H195" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="135" cy="75" r="46" stroke="currentColor" stroke-width="16"/></svg><span>Pay</span></div>
                         <span class="zavli-chip"></span>
                     </div>
                     <div class="zavli-balance" id="balanceText">0 ₽</div>
-                    <div class="zavli-bottom">
-                        <span id="cardNumberText">5536 •••• •••• 0000</span>
-                        <span id="cardHolderText">ГОСТЬ</span>
-                    </div>
+                    <div class="zavli-bottom"><span id="cardNumberText">5536 •••• •••• 0000</span><span id="cardHolderText">ГОСТЬ</span></div>
                 </div>
                 <div class="glass-panel-large">
                     <div class="panel-title-lg" data-i18n="sbpTitle">Пополнение через СБП</div>
@@ -214,7 +301,6 @@
             </div>
         </section>
 
-        <!-- ПРОФИЛЬ: SAFE ID + LOOK! -->
         <section id="tab-profile" class="tab-content">
             <div class="content-wrap">
                 <div class="glass-panel-large" id="loginView">
@@ -230,29 +316,18 @@
                         <div class="tg-avatar-wrap" id="avatarClickBox">
                             <img id="userAvatarImg" src="" alt="Avatar" style="display: none;">
                             <span id="userAvatarLetter">Z</span>
-                            <div class="tg-cam-badge">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            </div>
+                            <div class="tg-cam-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
                         </div>
                         <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
                         <h2 class="tg-profile-name" id="displayUser">@user</h2>
                         <div class="tg-profile-sub" id="displayRating">★ 5.0 • 0 отзывов • Safe ID</div>
-
                         <div class="tg-action-row">
-                            <button type="button" class="tg-action-tile" id="changeAvatarBtn">
-                                <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                                <span data-i18n="actPhoto">Фото</span>
-                            </button>
-                            <button type="button" class="tg-action-tile" id="togglePassBoxBtn">
-                                <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                <span data-i18n="actPass">Пароль</span>
-                            </button>
-                            <button type="button" class="tg-action-tile" id="logoutBtn">
-                                <svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                                <span data-i18n="actExit">Выйти</span>
-                            </button>
+                            <button type="button" class="tg-action-tile" id="changeAvatarBtn"><svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n="actPhoto">Фото</span></button>
+                            <button type="button" class="tg-action-tile" id="togglePassBoxBtn"><svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="actPass">Пароль</span></button>
+                            <button type="button" class="tg-action-tile" id="logoutBtn"><svg class="tile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span data-i18n="actExit">Выйти</span></button>
                         </div>
                     </div>
+
                     <div class="glass-panel-large" id="passChangeBox" style="display: none;">
                         <div class="panel-title-lg" data-i18n="changePassTitle">Смена пароля Safe ID</div>
                         <input type="password" id="oldPassInput" data-i18n-ph="oldPassPh" placeholder="Текущий пароль">
@@ -264,40 +339,19 @@
                         <div class="panel-title-lg">Look!</div>
                         <p class="panel-desc" data-i18n="lookDesc">Настройка тем и акцентных цветов под себя в один клик:</p>
                         <div class="look-swatches">
-                            <button type="button" class="swatch-btn" data-accent="#0071e3" style="background:#0071e3;"></button>
-                            <button type="button" class="swatch-btn" data-accent="#3a3a3c" style="background:#3a3a3c;"></button>
+                            <button type="button" class="swatch-btn" data-accent="#007aff" style="background:#007aff;"></button>
+                            <button type="button" class="swatch-btn" data-accent="#5e5ce6" style="background:#5e5ce6;"></button>
                             <button type="button" class="swatch-btn" data-accent="#34c759" style="background:#34c759;"></button>
                             <button type="button" class="swatch-btn" data-accent="#ff9500" style="background:#ff9500;"></button>
-                            <button type="button" class="swatch-btn" data-accent="#af52de" style="background:#af52de;"></button>
+                            <button type="button" class="swatch-btn" data-accent="#ff2d55" style="background:#ff2d55;"></button>
                             <button type="button" class="apple-btn-outline" id="lookModeBtn" style="margin-left:auto;" data-i18n="modeBtn">Светлая / Темная</button>
                         </div>
                     </div>
 
                     <div class="glass-panel-large tg-settings-group">
-                        <div class="tg-set-row" data-tab="card">
-                            <span class="set-badge bg-blue">💳</span>
-                            <div class="set-texts">
-                                <div class="set-title">ZAVLERON Pay</div>
-                                <div class="set-sub" id="profCardSub">Баланс и реквизиты карты</div>
-                            </div>
-                            <span class="set-arrow">›</span>
-                        </div>
-                        <div class="tg-set-row" data-tab="market">
-                            <span class="set-badge bg-orange">🏷️</span>
-                            <div class="set-texts">
-                                <div class="set-title" data-i18n="myLotsTitle">Мои объявления</div>
-                                <div class="set-sub" data-i18n="myLotsSub">Управление лотами в Market</div>
-                            </div>
-                            <span class="set-arrow">›</span>
-                        </div>
-                        <div class="tg-set-row" id="openMyReviewsBtn">
-                            <span class="set-badge bg-green">★</span>
-                            <div class="set-texts">
-                                <div class="set-title" data-i18n="revTitle">Отзывы и рейтинг</div>
-                                <div class="set-sub" data-i18n="revSub">Комментарии покупателей</div>
-                            </div>
-                            <span class="set-arrow">›</span>
-                        </div>
+                        <div class="tg-set-row" data-tab="card"><span class="set-badge bg-blue">💳</span><div class="set-texts"><div class="set-title">ZAVLERON Pay</div><div class="set-sub" id="profCardSub">Баланс и реквизиты карты</div></div><span class="set-arrow">›</span></div>
+                        <div class="tg-set-row" data-tab="market"><span class="set-badge bg-orange">🏷️</span><div class="set-texts"><div class="set-title" data-i18n="myLotsTitle">Мои объявления</div><div class="set-sub" data-i18n="myLotsSub">Управление лотами в Market</div></div><span class="set-arrow">›</span></div>
+                        <div class="tg-set-row" id="openMyReviewsBtn"><span class="set-badge bg-green">★</span><div class="set-texts"><div class="set-title" data-i18n="revTitle">Отзывы и рейтинг</div><div class="set-sub" data-i18n="revSub">Комментарии покупателей</div></div><span class="set-arrow">›</span></div>
                     </div>
                 </div>
             </div>
@@ -306,53 +360,556 @@
 
     <div class="glass-modal-overlay" id="reviewsModal" style="display: none;">
         <div class="glass-panel-large glass-modal-box">
-            <div class="modal-head">
-                <h3 id="modalSellerTitle">Комментарии</h3>
-                <button type="button" class="glass-pill" id="closeReviewsBtn">✕</button>
-            </div>
+            <div class="modal-head"><h3 id="modalSellerTitle">Комментарии</h3><button type="button" class="glass-pill" id="closeReviewsBtn">✕</button></div>
             <div class="reviews-list" id="reviewsList"></div>
             <div class="review-form" id="reviewFormBlock">
-                <select id="reviewStars">
-                    <option value="5">★★★★★ (5)</option>
-                    <option value="4">★★★★☆ (4)</option>
-                    <option value="3">★★★☆☆ (3)</option>
-                    <option value="2">★★☆☆☆ (2)</option>
-                    <option value="1">★☆☆☆☆ (1)</option>
-                </select>
+                <select id="reviewStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
                 <input type="text" id="reviewTextInput" data-i18n-ph="commPh" placeholder="Напишите комментарий...">
                 <button type="button" class="apple-btn full-width" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button>
+            </div>
             </div>
         </div>
     </div>
 
-    <!-- НИЖНЯЯ ПАНЕЛЬ С ТВОИМИ ФИРМЕННЫМИ ИКОНКАМИ iOS -->
     <nav class="liquid-dock">
         <button class="dock-item active" data-tab="shop">
-            <span class="dock-app-ico ico-blue"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 7h12l1 12H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span class="dock-label" data-i18n="navShop">Магазин</span>
         </button>
         <button class="dock-item" data-tab="news">
-            <span class="dock-app-ico ico-red"><svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="white"/><path d="M5 9V5h4l10 10v4h-4L5 9z" fill="#FA2D48"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg>
             <span class="dock-label" data-i18n="navNews">Новости</span>
         </button>
         <button class="dock-item" data-tab="market">
-            <span class="dock-app-ico ico-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11h11l2-8H6"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             <span class="dock-label">Market</span>
         </button>
         <button class="dock-item" data-tab="games">
-            <span class="dock-app-ico ico-dark"><svg viewBox="0 0 24 24" fill="none"><path d="M16 4c-4 0-8 3-9.5 7L4 13.5 10.5 20l2.5-2.5c4-1.5 7-5.5 7-9.5L16 4z" fill="#FF3B30"/><circle cx="14" cy="10" r="1.5" fill="#1C1C1E"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
             <span class="dock-label" data-i18n="navGames">Игры</span>
         </button>
         <button class="dock-item" data-tab="card">
-            <span class="dock-app-ico ico-black"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             <span class="dock-label" data-i18n="navCard">Карта</span>
         </button>
         <button class="dock-item" data-tab="profile">
-            <span class="dock-app-ico ico-contacts"><svg viewBox="0 0 24 24" fill="none"><rect width="19" height="24" rx="5" fill="#E5E5EA"/><rect x="19" y="2" width="5" height="6" rx="1" fill="#32ADE6"/><rect x="19" y="9" width="5" height="6" rx="1" fill="#FF9500"/><rect x="19" y="16" width="5" height="6" rx="1" fill="#34C759"/><circle cx="9.5" cy="9" r="3.5" fill="#8E8E93"/><path d="M4.5 18c0-3 2.2-4.5 5-4.5s5 1.5 5 4.5" fill="#8E8E93"/></svg></span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span class="dock-label" data-i18n="navProf">Профиль</span>
         </button>
     </nav>
 
-    <script src="app.js"></script>
+    <script>
+const i18nDict = {
+    ru: {
+        cart: 'Корзина', heroTitle: 'Чистый обмен. Без лишнего.',
+        heroSub: 'Официальный магазин Telegram Stars и цифровых активов с мгновенной доставкой.',
+        choosePack: 'Выбрать пакет', goMarket: 'Открыть Market',
+        featLive: 'Живая лента новостей, реакций и ответов', featLook: 'Персонализация тем и оттенков в один клик',
+        featSafe: 'Защищенный вход без лишних разрешений', featLang: 'Мгновенный перевод RU / EN для всех',
+        starsSub: 'Выберите номинал для моментального пополнения', newsTitle: 'Живая лента',
+        newsSub: 'Новости платформы, анонсы и открытые обсуждения с реакциями и ответами.',
+        newPostBtn: 'Создать публикацию', pubNewsTitle: 'Новая запись в See Live',
+        postTitlePh: 'Заголовок новости', postTextPh: 'Поделитесь новостью с сообществом...',
+        pubBtn: 'Опубликовать', cancelBtn: 'Отмена', marketTitle: 'Свободный обмен',
+        marketSub: 'Проверенные лоты, реальные отзывы покупателей и защита каждой сделки.',
+        placeBtn: 'Разместить лот', searchPh: 'Поиск по названию или игре...', maxPricePh: 'Макс. цена (₽)',
+        newLotTitle: 'Новое объявление', antiSpamNote: 'Выберите категорию и официальную позицию (до 3 лотов).',
+        selCat: '1. Выберите категорию...', selItemFirst: '2. Сначала выберите категорию выше...',
+        descPh: 'Условия передачи (например: Быстро по ID)', qtyPh: 'Количество (шт.)', pricePh: 'Цена за 1 шт. (₽)',
+        confirmPubBtn: 'Проверить и разместить', gamesTitle: 'Игровые миры',
+        gamesSub: 'Robux, Minecraft, Brawl Stars и PUBG Mobile с мгновенным зачислением.',
+        catAll: 'Все', totalPay: 'Итого к оплате', payBtn: 'Оплатить картой', card: 'Карта',
+        sbpTitle: 'Пополнение через СБП', sbpDesc: 'Введите сумму от 10 до 100 000 ₽ для формирования счета.',
+        sbpPh: 'Сумма пополнения (₽)', sbpBtn: 'Перейти к оплате СБП',
+        safeDesc: 'Чистый и безопасный вход без лишних разрешений и посредников.',
+        passPh: 'Пароль (минимум 6 символов)', loginBtn: 'Войти через Safe ID',
+        actPhoto: 'Фото', actPass: 'Пароль', actExit: 'Выйти',
+        changePassTitle: 'Смена пароля Safe ID', oldPassPh: 'Текущий пароль', newPassPh: 'Новый пароль (от 6 символов)',
+        savePassBtn: 'Сохранить пароль', lookDesc: 'Настройка тем и акцентных цветов под себя в один клик:',
+        modeBtn: 'Светлая / Темная', myLotsTitle: 'Мои объявления', myLotsSub: 'Управление лотами в Market',
+        revTitle: 'Отзывы и рейтинг', revSub: 'Комментарии покупателей',
+        commPh: 'Напишите комментарий...', sendBtn: 'Отправить',
+        navShop: 'Магазин', navNews: 'Новости', navGames: 'Игры', navCard: 'Карта', navProf: 'Профиль',
+        addCart: 'В корзину', removeLot: 'Снять', removeItem: 'Удалить', replyBtn: 'Ответить',
+        officialTag: 'Официально', instantDesc: 'Мгновенная отправка по юзернейму.', emptyCart: 'Ваша корзина пуста.',
+        emptyMarket: 'В Market пока нет активных объявлений.'
+    },
+    en: {
+        cart: 'Cart', heroTitle: 'Pure Exchange. Nothing Extra.',
+        heroSub: 'Official Telegram Stars and digital assets store with instant delivery.',
+        choosePack: 'Choose Package', goMarket: 'Open Market',
+        featLive: 'Live feed of news, reactions and replies', featLook: 'One-click theme and color customization',
+        featSafe: 'Secure sign-in without extra permissions', featLang: 'Instant RU / EN translation for everyone',
+        starsSub: 'Select an amount for instant top-up', newsTitle: 'Live Feed',
+        newsSub: 'Platform news, announcements and open discussions with reactions and replies.',
+        newPostBtn: 'Create Post', pubNewsTitle: 'New Post in See Live',
+        postTitlePh: 'News headline', postTextPh: 'Share an update with the community...',
+        pubBtn: 'Publish', cancelBtn: 'Cancel', marketTitle: 'Free P2P Exchange',
+        marketSub: 'Verified listings, real buyer reviews and protection for every deal.',
+        placeBtn: 'List Item', searchPh: 'Search by title or game...', maxPricePh: 'Max price (₽)',
+        newLotTitle: 'New Listing', antiSpamNote: 'Select a category and an official item (up to 3 active listings).',
+        selCat: '1. Select category...', selItemFirst: '2. Select a category above first...',
+        descPh: 'Delivery terms (e.g. Fast via Player ID)', qtyPh: 'Quantity (pcs)', pricePh: 'Price per 1 pc (₽)',
+        confirmPubBtn: 'Review & Publish', gamesTitle: 'Gaming Worlds',
+        gamesSub: 'Robux, Minecraft, Brawl Stars and PUBG Mobile with instant top-up.',
+        catAll: 'All', totalPay: 'Total to pay', payBtn: 'Pay with Card', card: 'Card',
+        sbpTitle: 'Top Up via SBP', sbpDesc: 'Enter an amount from 10 to 100,000 ₽ to generate an invoice.',
+        sbpPh: 'Top-up amount (₽)', sbpBtn: 'Proceed to SBP Payment',
+        safeDesc: 'Clean and secure sign-in without extra permissions or middlemen.',
+        passPh: 'Password (at least 6 characters)', loginBtn: 'Sign in with Safe ID',
+        actPhoto: 'Photo', actPass: 'Password', actExit: 'Sign Out',
+        changePassTitle: 'Change Safe ID Password', oldPassPh: 'Current password', newPassPh: 'New password (min 6 chars)',
+        savePassBtn: 'Save Password', lookDesc: 'Customize themes and accent colors in one click:',
+        modeBtn: 'Light / Dark', myLotsTitle: 'My Listings', myLotsSub: 'Manage your Market items',
+        revTitle: 'Reviews & Rating', revSub: 'Buyer comments',
+        commPh: 'Write a comment...', sendBtn: 'Send',
+        navShop: 'Store', navNews: 'News', navGames: 'Games', navCard: 'Card', navProf: 'Profile',
+        addCart: 'Add to Cart', removeLot: 'Remove', removeItem: 'Delete', replyBtn: 'Reply',
+        officialTag: 'Official', instantDesc: 'Instant delivery by username.', emptyCart: 'Your cart is empty.',
+        emptyMarket: 'No active listings in Market yet.'
+    }
+};
+const presetCatalogByCategory = {
+    'Telegram Stars': ['50 Telegram Stars', '100 Telegram Stars', '250 Telegram Stars', '500 Telegram Stars', '1 000 Telegram Stars'],
+    'Roblox': ['400 Robux', '800 Robux', '1 700 Robux', 'Roblox Premium 450'],
+    'Minecraft': ['Minecraft Java & Bedrock Edition', '1 720 Minecoins', '3 500 Minecoins'],
+    'Brawl Stars': ['80 Гемов / Gems', '170 Гемов / Gems', '360 Гемов / Gems', 'Brawl Pass Plus'],
+    'PUBG Mobile': ['325 UC', '660 UC', '1 800 UC', 'Royale Pass Pack']
+};
+
+const officialShopItems = [
+    { id: 's1', title: '50 Telegram Stars', price: 78 }, { id: 's2', title: '75 Telegram Stars', price: 117 },
+    { id: 's3', title: '100 Telegram Stars', price: 155 }, { id: 's4', title: '150 Telegram Stars', price: 232 },
+    { id: 's5', title: '250 Telegram Stars', price: 387 }, { id: 's6', title: '350 Telegram Stars', price: 549 },
+    { id: 's7', title: '500 Telegram Stars', price: 779 }, { id: 's8', title: '750 Telegram Stars', price: 1159 },
+    { id: 's9', title: '1 000 Telegram Stars', price: 1549 }
+];
+
+const gamesItems = [
+    { id: 'g1', title: '400 Robux', cat: 'Roblox', descRu: 'Зачисление по нику или геймпассу.', descEn: 'Top-up by username or gamepass.', price: 499 },
+    { id: 'g2', title: '800 Robux', cat: 'Roblox', descRu: 'Зачисление по нику или геймпассу.', descEn: 'Top-up by username or gamepass.', price: 980 },
+    { id: 'g3', title: 'Minecraft Java & Bedrock', cat: 'Minecraft', descRu: 'Лицензионный ключ активации.', descEn: 'Official license activation key.', price: 1890 },
+    { id: 'g4', title: '1720 Minecoins', cat: 'Minecraft', descRu: 'Код пополнения для Minecraft Marketplace.', descEn: 'Redeem code for Minecraft Marketplace.', price: 790 },
+    { id: 'g5', title: '80 Гемов / Gems', cat: 'Brawl Stars', descRu: 'Официальное пополнение по Supercell ID.', descEn: 'Official top-up via Supercell ID.', price: 479 },
+    { id: 'g6', title: '170 Гемов / Gems', cat: 'Brawl Stars', descRu: 'Официальное пополнение по Supercell ID.', descEn: 'Official top-up via Supercell ID.', price: 949 },
+    { id: 'g7', title: '325 UC', cat: 'PUBG Mobile', descRu: 'Мгновенная доставка по Player ID.', descEn: 'Instant delivery via Player ID.', price: 459 },
+    { id: 'g8', title: '660 UC', cat: 'PUBG Mobile', descRu: 'Мгновенная доставка по Player ID.', descEn: 'Instant delivery via Player ID.', price: 899 }
+];
+
+let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
+let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v8')) || {};
+let savedTheme = localStorage.getItem('zav_theme_v14') || 'light';
+let savedAccent = localStorage.getItem('zav_accent_v3') || '#007aff';
+let savedLang = localStorage.getItem('zav_lang_v3') || 'ru';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v14')) || [];
+let sellerReviews = JSON.parse(localStorage.getItem('zav_reviews_v5')) || {};
+let userPostReactions = JSON.parse(localStorage.getItem('zav_user_reacts_v2')) || {};
+let cart = JSON.parse(localStorage.getItem('zav_cart_v14')) || [];
+let lastPostTimestamp = Number(localStorage.getItem('zav_last_lot_ts')) || 0;
+
+let newsPosts = JSON.parse(localStorage.getItem('zav_news_v3')) || [
+    {
+        id: 'n1', author: 'ZAVLERON', date: '30.12.2026',
+        titleRu: 'Обновление ZAVLERON: See Live, Look!, Safe ID и Hello, world!',
+        titleEn: 'ZAVLERON Update: See Live, Look!, Safe ID and Hello, world!',
+        textRu: 'Платформа стала просторнее: добавлена живая лента новостей с реакциями и ответами, строгий выбор игровых позиций в Market и полный перевод интерфейса.',
+        textEn: 'The platform is now more spacious: added a live news feed with reactions and replies, strict game item selection in Market, and full interface translation.',
+        reactions: { fire: 14, heart: 9, like: 6 },
+        comments: [{ author: '@Alex', text: 'Новый дизайн в стиле Apple выглядит очень чисто!', date: '30.12.2026' }]
+    }
+];
+
+let activeGameFilter = 'all';
+let modalContext = { type: '', id: '' };
+
+function t(key) { return (i18nDict[savedLang] && i18nDict[savedLang][key]) || i18nDict.ru[key] || key; }
+function isValidText(str) { return /[аеёиоуыэюяaeiouy]/i.test(str) && !/(.)\1{3,}/i.test(str); }
+function generateCardDigits(username) {
+    const hash = Math.abs(username.toLowerCase().split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 1024));
+    return `5536 •••• •••• ${hash % 9000 + 1000}`;
+}
+function getSellerRating(sellerName) {
+    const list = sellerReviews[(sellerName || '').toLowerCase()] || [];
+    if (list.length === 0) return { avg: '5.0', count: 0 };
+    return { avg: (list.reduce((acc, r) => acc + Number(r.stars), 0) / list.length).toFixed(1), count: list.length };
+}
+function applyLanguage(lang) {
+    savedLang = lang;
+    localStorage.setItem('zav_lang_v3', lang);
+    document.getElementById('langBtn').textContent = lang.toUpperCase();
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+    renderShop(); renderNewsFeed(); renderGames(); renderMarket(); updateCartUI(); updateBalanceUI();
+}
+
+function applyAccent(color) {
+    savedAccent = color;
+    localStorage.setItem('zav_accent_v3', color);
+    document.documentElement.style.setProperty('--accent', color);
+}
+
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('tab-' + tabName);
+    const btn = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
+    if (target) target.classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    applyAccent(savedAccent);
+    applyLanguage(savedLang);
+    if (savedTheme === 'dark') document.body.classList.add('dark');
+    if (currentUser) showProfile(currentUser);
+    updateBalanceUI();
+
+    const toggleTheme = () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('zav_theme_v14', document.body.classList.contains('dark') ? 'dark' : 'light');
+    };
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('lookModeBtn').addEventListener('click', toggleTheme);
+
+    document.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyAccent(btn.getAttribute('data-accent')));
+    });
+
+    const toggleLang = () => applyLanguage(savedLang === 'ru' ? 'en' : 'ru');
+    document.getElementById('langBtn').addEventListener('click', toggleLang);
+    document.getElementById('helloLangCard').addEventListener('click', toggleLang);
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    const catSelect = document.getElementById('pCat');
+    const presetSelect = document.getElementById('pPresetItem');
+    catSelect.addEventListener('change', () => {
+        const chosenCat = catSelect.value;
+        presetSelect.innerHTML = '';
+        if (!chosenCat || !presetCatalogByCategory[chosenCat]) {
+            presetSelect.disabled = true;
+            presetSelect.innerHTML = `<option value="">${t('selItemFirst')}</option>`;
+            return;
+        }
+        presetSelect.disabled = false;
+        presetCatalogByCategory[chosenCat].forEach(itemName => {
+            const opt = document.createElement('option');
+            opt.value = itemName; opt.textContent = itemName;
+            presetSelect.appendChild(opt);
+        });
+    });
+
+    document.getElementById('togglePostFormBtn').addEventListener('click', () => {
+        if (!currentUser) return alert(savedLang === 'ru' ? 'Войдите через Safe ID в разделе «Профиль»' : 'Sign in with Safe ID in Profile');
+        const box = document.getElementById('newPostBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('cancelNewsBtn').addEventListener('click', () => { document.getElementById('newPostBox').style.display = 'none'; });
+    document.getElementById('publishNewsBtn').addEventListener('click', () => {
+        if (!currentUser) return;
+        const title = document.getElementById('postTitleInput').value.trim();
+        const text = document.getElementById('postTextInput').value.trim();
+        if (title.length < 3 || text.length < 5) return alert(savedLang === 'ru' ? 'Заполните заголовок и текст' : 'Fill in headline and text');
+        newsPosts.unshift({ id: 'post_' + Date.now(), author: '@' + currentUser.username, date: new Date().toLocaleDateString('ru-RU'), titleRu: title, titleEn: title, textRu: text, textEn: text, reactions: { fire: 0, heart: 0, like: 0 }, comments: [] });
+        localStorage.setItem('zav_news_v3', JSON.stringify(newsPosts));
+        document.getElementById('postTitleInput').value = ''; document.getElementById('postTextInput').value = '';
+        document.getElementById('newPostBox').style.display = 'none';
+        renderNewsFeed();
+    });
+
+    document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active'); activeGameFilter = chip.getAttribute('data-game'); renderGames();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderMarket);
+    document.getElementById('maxPriceInput').addEventListener('input', renderMarket);
+    document.getElementById('toggleSellFormBtn').addEventListener('click', () => {
+        if (!currentUser) return alert(savedLang === 'ru' ? 'Сначала войдите в разделе «Профиль»' : 'Sign in in Profile first');
+        const box = document.getElementById('sellFormBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('cancelSellBtn').addEventListener('click', () => { document.getElementById('sellFormBox').style.display = 'none'; });
+    document.getElementById('publishBtn').addEventListener('click', () => {
+        if (!currentUser) return;
+        const myLots = marketItems.filter(i => i.seller_name && i.seller_name.toLowerCase() === currentUser.username.toLowerCase());
+        if (myLots.length >= 3) return alert(savedLang === 'ru' ? 'Лимит: максимум 3 активных объявления.' : 'Limit: max 3 active listings.');
+        const now = Date.now();
+        if (now - lastPostTimestamp < 60000) return alert(savedLang === 'ru' ? 'Пауза 60 сек. между объявлениями.' : 'Wait 60s between listings.');
+
+        const cat = document.getElementById('pCat').value;
+        const title = document.getElementById('pPresetItem').value;
+        const desc = document.getElementById('pDesc').value.trim();
+        const qty = Number(document.getElementById('pQty').value) || 1;
+        const price = Number(document.getElementById('pPrice').value);
+
+        if (!cat || !title) return alert(savedLang === 'ru' ? 'Выберите категорию и товар' : 'Select category and item');
+        if (desc.length < 8 || desc.length > 80 || !isValidText(desc)) return alert(savedLang === 'ru' ? 'Условия передачи: 8–80 символов' : 'Terms: 8–80 chars');
+        if (qty < 1 || qty > 100) return alert(savedLang === 'ru' ? 'Количество: 1–100 шт.' : 'Qty: 1–100 pcs');
+        if (!price || price < 50 || price > 50000) return alert(savedLang === 'ru' ? 'Цена: 50–50 000 ₽' : 'Price: 50–50,000 ₽');
+
+        const msg = savedLang === 'ru' ? `Разместить ${title} (${qty} шт.) за ${price} ₽?` : `List ${title} (${qty} pcs) for ${price} ₽?`;
+        if (!confirm(msg)) return;
+
+        lastPostTimestamp = now;
+        localStorage.setItem('zav_last_lot_ts', String(now));
+        marketItems.unshift({ id: 'item_' + now, seller_name: currentUser.username, category: cat, title, description: desc, qty, price });
+        localStorage.setItem('zav_market_v14', JSON.stringify(marketItems));
+        renderMarket();
+
+        document.getElementById('pCat').value = '';
+        document.getElementById('pPresetItem').innerHTML = `<option value="">${t('selItemFirst')}</option>`;
+        document.getElementById('pPresetItem').disabled = true;
+        document.getElementById('pDesc').value = ''; document.getElementById('pQty').value = ''; document.getElementById('pPrice').value = '';
+        document.getElementById('sellFormBox').style.display = 'none';
+    });
+
+    const fileInput = document.getElementById('avatarFileInput');
+    document.getElementById('avatarClickBox').addEventListener('click', () => fileInput.click());
+    document.getElementById('changeAvatarBtn').addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentUser) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 200; canvas.height = 200;
+                canvas.getContext('2d').drawImage(img, 0, 0, 200, 200);
+                currentUser.avatar = canvas.toDataURL('image/jpeg', 0.8);
+                const key = currentUser.username.toLowerCase();
+                if (savedAccounts[key]) { savedAccounts[key].user.avatar = currentUser.avatar; localStorage.setItem('zav_accounts_v8', JSON.stringify(savedAccounts)); }
+                localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+                showProfile(currentUser);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    document.getElementById('togglePassBoxBtn').addEventListener('click', () => {
+        const box = document.getElementById('passChangeBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('changePassBtn').addEventListener('click', () => {
+        if (!currentUser) return;
+        const oldP = document.getElementById('oldPassInput').value.trim();
+        const newP = document.getElementById('newPassInput').value.trim();
+        const key = currentUser.username.toLowerCase();
+        if (!savedAccounts[key] || savedAccounts[key].password !== oldP) return alert(savedLang === 'ru' ? 'Неверный текущий пароль' : 'Wrong current password');
+        if (newP.length < 6) return alert(savedLang === 'ru' ? 'Минимум 6 символов' : 'Min 6 chars');
+        savedAccounts[key].password = newP; localStorage.setItem('zav_accounts_v8', JSON.stringify(savedAccounts));
+        document.getElementById('oldPassInput').value = ''; document.getElementById('newPassInput').value = '';
+        document.getElementById('passChangeBox').style.display = 'none';
+        alert(savedLang === 'ru' ? 'Пароль обновлен!' : 'Password updated!');
+    });
+
+    document.getElementById('openMyReviewsBtn').addEventListener('click', () => { if (currentUser) openReviewsModal('seller', currentUser.username); });
+    document.getElementById('closeReviewsBtn').addEventListener('click', () => { document.getElementById('reviewsModal').style.display = 'none'; });
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+        if (!currentUser) return alert(savedLang === 'ru' ? 'Войдите через Safe ID' : 'Sign in with Safe ID');
+        const text = document.getElementById('reviewTextInput').value.trim();
+        if (text.length < 3) return;
+        if (modalContext.type === 'news') {
+            const post = newsPosts.find(p => p.id === modalContext.id);
+            if (post) {
+                post.comments.push({ author: '@' + currentUser.username, text, date: new Date().toLocaleDateString('ru-RU') });
+                localStorage.setItem('zav_news_v3', JSON.stringify(newsPosts)); renderNewsFeed(); openReviewsModal('news', post.id);
+            }
+        } else if (modalContext.type === 'seller') {
+            const seller = modalContext.id;
+            if (currentUser.username.toLowerCase() === seller.toLowerCase()) return alert(savedLang === 'ru' ? 'Нельзя оценить себя' : 'Cannot review yourself');
+            const key = seller.toLowerCase();
+            if (!sellerReviews[key]) sellerReviews[key] = [];
+            sellerReviews[key].unshift({ author: currentUser.username, stars: Number(document.getElementById('reviewStars').value), text, date: new Date().toLocaleDateString('ru-RU') });
+            localStorage.setItem('zav_reviews_v5', JSON.stringify(sellerReviews)); renderMarket(); openReviewsModal('seller', seller);
+        }
+        document.getElementById('reviewTextInput').value = '';
+    });
+
+    document.getElementById('addFundsBtn').addEventListener('click', () => {
+        if (!currentUser) return alert(savedLang === 'ru' ? 'Сначала войдите в профиль' : 'Sign in first');
+        const amount = Number(document.getElementById('customAmountInput').value);
+        if (!amount || amount < 10 || amount > 100000) return alert(savedLang === 'ru' ? 'Сумма от 10 до 100 000 ₽' : 'Amount 10 to 100,000 ₽');
+        document.getElementById('customAmountInput').value = '';
+        alert(savedLang === 'ru' ? `Заявка на ${amount.toLocaleString('ru-RU')} ₽ создана для @${currentUser.username}.` : `Invoice for ${amount.toLocaleString('en-US')} ₽ created for @${currentUser.username}.`);
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+        if (!currentUser) return alert(savedLang === 'ru' ? 'Войдите в профиль' : 'Sign in first');
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        const bal = currentUser.balance || 0;
+        if (bal < total) return alert(savedLang === 'ru' ? `Недостаточно средств. Пополните на ${(total - bal).toLocaleString('ru-RU')} ₽` : `Insufficient funds. Top up ${(total - bal).toLocaleString('en-US')} ₽`);
+        const recipient = prompt(savedLang === 'ru' ? 'Введите Telegram @username или игровой ID получателя:' : 'Enter recipient Telegram @username or Game ID:', '@' + currentUser.username);
+        if (!recipient || recipient.trim().length < 3) return;
+        currentUser.balance = bal - total;
+        localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+        cart = []; localStorage.setItem('zav_cart_v14', JSON.stringify(cart));
+        updateBalanceUI(); updateCartUI();
+        alert(savedLang === 'ru' ? `Заказ оплачен для ${recipient.trim()}!` : `Order paid for ${recipient.trim()}!`);
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        const rawNick = document.getElementById('userNameInput').value.trim().replace(/^@/, '');
+        const pass = document.getElementById('userPassInput').value.trim();
+        if (rawNick.length < 3 || !isValidText(rawNick)) return alert(savedLang === 'ru' ? 'Введите корректный @username' : 'Enter valid @username');
+        if (pass.length < 6) return alert(savedLang === 'ru' ? 'Пароль от 6 символов' : 'Password min 6 chars');
+
+        const key = rawNick.toLowerCase();
+        if (savedAccounts[key]) {
+            if (savedAccounts[key].password !== pass) return alert(savedLang === 'ru' ? 'Неверный пароль' : 'Wrong password');
+            currentUser = savedAccounts[key].user;
+        } else {
+            const fakeId = Math.abs(key.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
+            const newUser = { tg_id: fakeId, username: rawNick, balance: 0, avatar: '', cardNumber: generateCardDigits(rawNick) };
+            savedAccounts[key] = { password: pass, user: newUser };
+            localStorage.setItem('zav_accounts_v8', JSON.stringify(savedAccounts));
+            currentUser = newUser;
+        }
+        localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+        document.getElementById('userPassInput').value = '';
+        showProfile(currentUser); updateBalanceUI(); renderMarket();
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('zav_tg_user');
+        currentUser = null;
+        document.getElementById('loginView').style.display = 'block';
+        document.getElementById('userView').style.display = 'none';
+        updateBalanceUI(); renderMarket();
+    });
+});
+function renderNewsFeed() {
+    const container = document.getElementById('newsFeedList');
+    if (!container) return;
+    container.innerHTML = '';
+    const icons = { fire: '🔥', heart: '❤️', like: '👍' };
+    newsPosts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = 'glass-panel-large';
+        const userChoice = userPostReactions[post.id] || '';
+        const pTitle = savedLang === 'en' ? (post.titleEn || post.titleRu) : post.titleRu;
+        const pText = savedLang === 'en' ? (post.textEn || post.textRu) : post.textRu;
+        const reactsHtml = ['fire', 'heart', 'like'].map(k => `<button type="button" class="react-chip ${userChoice === k ? 'reacted' : ''}" data-rkey="${k}">${icons[k]} ${post.reactions[k] || 0}</button>`).join('');
+        card.innerHTML = `<div class="news-post-head"><span class="news-post-author">${post.author}</span><span class="news-post-date">${post.date}</span></div><div class="news-post-title">${pTitle}</div><div class="news-post-text">${pText}</div><div class="news-reactions-row">${reactsHtml}<button type="button" class="react-chip open-news-comm" style="margin-left:auto;">💬 ${post.comments.length}</button></div>`;
+        card.querySelectorAll('.react-chip[data-rkey]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.getAttribute('data-rkey'), prev = userPostReactions[post.id];
+                if (prev === chosen) { post.reactions[chosen] = Math.max(0, (post.reactions[chosen] || 1) - 1); delete userPostReactions[post.id]; }
+                else { if (prev) post.reactions[prev] = Math.max(0, (post.reactions[prev] || 1) - 1); post.reactions[chosen] = (post.reactions[chosen] || 0) + 1; userPostReactions[post.id] = chosen; }
+                localStorage.setItem('zav_user_reacts_v2', JSON.stringify(userPostReactions));
+                localStorage.setItem('zav_news_v3', JSON.stringify(newsPosts)); renderNewsFeed();
+            });
+        });
+        card.querySelector('.open-news-comm').addEventListener('click', () => openReviewsModal('news', post.id));
+        container.appendChild(card);
+    });
+}
+
+function openReviewsModal(type, id) {
+    modalContext = { type, id };
+    const modal = document.getElementById('reviewsModal'), title = document.getElementById('modalSellerTitle'), list = document.getElementById('reviewsList'), starsSelect = document.getElementById('reviewStars'), formBlock = document.getElementById('reviewFormBlock'), input = document.getElementById('reviewTextInput');
+    list.innerHTML = '';
+    if (type === 'news') {
+        const post = newsPosts.find(p => p.id === id);
+        if (!post) return;
+        title.textContent = `${savedLang === 'en' ? 'Comments' : 'Комментарии'} (${post.comments.length})`;
+        starsSelect.style.display = 'none'; formBlock.style.display = 'block';
+        if (post.comments.length === 0) list.innerHTML = `<p class="panel-desc">${savedLang === 'en' ? 'No comments yet.' : 'Пока нет комментариев.'}</p>`;
+        post.comments.forEach(c => {
+            const div = document.createElement('div'); div.className = 'review-item';
+            div.innerHTML = `<div class="review-item-head"><span>${c.author}</span><span>${c.date}</span></div><div>${c.text}</div><button type="button" class="reply-link">${t('replyBtn')}</button>`;
+            div.querySelector('.reply-link').addEventListener('click', () => { input.value = `${c.author}, `; input.focus(); });
+            list.appendChild(div);
+        });
+    } else {
+        const r = getSellerRating(id);
+        title.textContent = `@${id} (★ ${r.avg})`; starsSelect.style.display = 'block';
+        formBlock.style.display = (currentUser && currentUser.username.toLowerCase() === id.toLowerCase()) ? 'none' : 'block';
+        const items = sellerReviews[id.toLowerCase()] || [];
+        if (items.length === 0) list.innerHTML = `<p class="panel-desc">${savedLang === 'en' ? 'No reviews yet.' : 'Пока нет отзывов.'}</p>`;
+        items.forEach(rev => {
+            const div = document.createElement('div'); div.className = 'review-item';
+            div.innerHTML = `<div class="review-item-head"><span>@${rev.author} • ${'★'.repeat(rev.stars)}</span><span>${rev.date}</span></div><div>${rev.text}</div><button type="button" class="reply-link">${t('replyBtn')}</button>`;
+            div.querySelector('.reply-link').addEventListener('click', () => { input.value = `@${rev.author}, `; input.focus(); });
+            list.appendChild(div);
+        });
+    }
+    modal.style.display = 'flex';
+}
+
+function renderShop() {
+    const c = document.getElementById('shopCatalog'); if (!c) return; c.innerHTML = '';
+    officialShopItems.forEach(i => c.appendChild(createProductCard({ title: i.title, cat: t('officialTag'), desc: t('instantDesc'), price: i.price })));
+}
+function renderGames() {
+    const c = document.getElementById('gamesCatalog'); if (!c) return; c.innerHTML = '';
+    (activeGameFilter === 'all' ? gamesItems : gamesItems.filter(i => i.cat === activeGameFilter)).forEach(i => c.appendChild(createProductCard({ title: i.title, cat: i.cat, desc: savedLang === 'en' ? i.descEn : i.descRu, price: i.price })));
+}
+function renderMarket() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim(), maxP = Number(document.getElementById('maxPriceInput').value), c = document.getElementById('marketCatalog');
+    if (!c) return; c.innerHTML = '';
+    const filtered = marketItems.filter(i => ((i.title || '').toLowerCase().includes(q) || (i.category || '').toLowerCase().includes(q)) && (!maxP || i.price <= maxP));
+    if (filtered.length === 0) { c.innerHTML = `<div class="glass-panel-large"><p class="panel-desc" style="margin:0;">${t('emptyMarket')}</p></div>`; return; }
+    filtered.forEach(i => {
+        const isOwner = currentUser && i.seller_name && i.seller_name.toLowerCase() === currentUser.username.toLowerCase();
+        c.appendChild(createProductCard({ id: i.id, title: i.title, cat: `${i.category}${i.qty ? ' • ' + i.qty + (savedLang === 'en' ? ' pcs' : ' шт.') : ''}`, desc: i.description, price: i.price, seller: i.seller_name, isOwner }));
+    });
+}
+function createProductCard(item) {
+    const card = document.createElement('div'); card.className = 'product';
+    const act = item.isOwner ? `<button type="button" class="danger-btn remove-lot-btn">${t('removeLot')}</button>` : `<button type="button" class="apple-btn add-cart-btn">${t('addCart')}</button>`;
+    const sRow = item.seller ? `<div class="seller-meta-row"><span>@${item.seller}</span><button type="button" class="rating-pill open-rev-btn">★ ${getSellerRating(item.seller).avg} (${getSellerRating(item.seller).count})</button></div>` : '';
+    card.innerHTML = `<div><div class="tag">${item.cat}</div><div class="title">${item.title}</div><div class="desc">${item.desc}</div></div><div>${sRow}<div class="bottom-row"><span class="price">${item.price.toLocaleString('ru-RU')} ₽</span>${act}</div></div>`;
+    if (item.seller) card.querySelector('.open-rev-btn').addEventListener('click', () => openReviewsModal('seller', item.seller));
+    if (item.isOwner) card.querySelector('.remove-lot-btn').addEventListener('click', () => { marketItems = marketItems.filter(x => String(x.id) !== String(item.id)); localStorage.setItem('zav_market_v14', JSON.stringify(marketItems)); renderMarket(); });
+    else card.querySelector('.add-cart-btn').addEventListener('click', () => { cart.push({ title: item.title, price: item.price }); localStorage.setItem('zav_cart_v14', JSON.stringify(cart)); updateCartUI(); });
+    return card;
+}
+function updateCartUI() {
+    const badge = document.getElementById('cartBadge'), list = document.getElementById('cartList'), sumBox = document.getElementById('cartSummary'), totEl = document.getElementById('cartTotal');
+    badge.textContent = cart.length; list.innerHTML = '';
+    if (cart.length === 0) { list.innerHTML = `<div class="glass-panel-large"><p class="panel-desc" style="margin:0;">${t('emptyCart')}</p></div>`; sumBox.style.display = 'none'; return; }
+    let tot = 0;
+    cart.forEach((item, idx) => {
+        tot += item.price;
+        const r = document.createElement('div'); r.className = 'cart-item';
+        r.innerHTML = `<div><div class="title" style="margin-bottom:2px;font-size:1.05rem;">${item.title}</div><div class="price" style="font-size:0.9rem;color:var(--subtext);">${item.price.toLocaleString('ru-RU')} ₽</div></div><button type="button" class="apple-btn-outline remove-btn">${t('removeItem')}</button>`;
+        r.querySelector('.remove-btn').addEventListener('click', () => { cart.splice(idx, 1); localStorage.setItem('zav_cart_v14', JSON.stringify(cart)); updateCartUI(); });
+        list.appendChild(r);
+    });
+    totEl.textContent = tot.toLocaleString('ru-RU') + ' ₽'; sumBox.style.display = 'block';
+}
+function updateBalanceUI() {
+    const bal = currentUser ? (currentUser.balance || 0) : 0;
+    document.getElementById('balanceText').textContent = bal.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('cardHolderText').textContent = currentUser ? `@${currentUser.username}` : (savedLang === 'en' ? 'GUEST' : 'ГОСТЬ');
+    document.getElementById('cardNumberText').textContent = currentUser ? (currentUser.cardNumber || generateCardDigits(currentUser.username)) : '5536 •••• •••• 0000';
+    const sub = document.getElementById('profCardSub'); if (sub) sub.textContent = `${savedLang === 'en' ? 'Balance' : 'Баланс'}: ${bal.toLocaleString('ru-RU')} ₽`;
+}
+function showProfile(user) {
+    document.getElementById('displayUser').textContent = '@' + user.username;
+    const r = getSellerRating(user.username);
+    document.getElementById('displayRating').textContent = `★ ${r.avg} • ${r.count} ${savedLang === 'en' ? 'reviews' : 'отзывов'} • Safe ID`;
+    const img = document.getElementById('userAvatarImg'), letEl = document.getElementById('userAvatarLetter');
+    if (user.avatar) {
+        img.src = user.avatar;
+        img.style.display = 'block';
+        letEl.style.display = 'none';
+    } else {
+        img.style.display = 'none';
+        letEl.style.display = 'block';
+        letEl.textContent = user.username.charAt(0).toUpperCase();
+    }
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('userView').style.display = 'block';
+}
+</script>
 </body>
 </html>
