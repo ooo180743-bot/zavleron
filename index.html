@@ -19,19 +19,18 @@
     </header>
 
     <main>
-        <!-- МАГАЗИН: Баннер Магазина + Новости канала с логотипом + Прайс -->
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
-                <div class="dept-banner banner-dark">
+                <div class="dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">ZAVLERON STORE</div>
                         <h2>Чистый обмен. Без лишнего.</h2>
                         <p>Официальный магазин Telegram Stars с мгновенной отправкой.</p>
                     </div>
                     <svg class="banner-logo-svg" viewBox="0 0 260 180" fill="none" xmlns="http://w3.org">
-                        <path d="M85 25H175L95 115H185" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="135" cy="70" r="38" stroke="#ffffff" stroke-width="7"/>
-                        <text x="135" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
+                        <path d="M85 25H175L95 115H185" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="135" cy="70" r="38" stroke="currentColor" stroke-width="7"/>
+                        <text x="135" y="155" text-anchor="middle" fill="currentColor" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
                     </svg>
                 </div>
 
@@ -42,15 +41,18 @@
                             <path d="M90 24H170L100 104H180" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
                             <circle cx="135" cy="64" r="34" stroke="#ffffff" stroke-width="7"/>
                         </svg>
-                        <div>
-                            <span class="news-badge">НОВОСТИ КАНАЛА</span>
+                        <div style="flex: 1;">
+                            <div class="news-meta-line">
+                                <span class="news-badge">НОВОСТИ КАНАЛА</span>
+                                <span class="news-date" id="newsDate">29 декабря 2026</span>
+                            </div>
                             <div class="news-title">Запуск обновленного ZAVLERON</div>
                         </div>
                     </div>
-                    <p class="news-body">Теперь доступны отдельные разделы по играм (Roblox, Minecraft, Brawl Stars, PUBG), управление своими лотами в Market и именная карта Zavli.</p>
+                    <p class="news-body">Доступны отделы по играм (Roblox, Minecraft, Brawl Stars, PUBG), указание количества товара в Market, индивидуальные карты и обновленный дизайн Liquid Glass.</p>
                 </div>
 
-                <div class="section-head" style="margin-top: 22px;">
+                <div class="section-head" style="margin-top: 24px;">
                     <h2>Telegram Stars</h2>
                     <p>Выберите пакет для мгновенного зачисления</p>
                 </div>
@@ -58,14 +60,13 @@
             </div>
         </section>
 
-        <!-- MARKET: Баннер P2P + Свои объявления -->
         <section id="tab-market" class="tab-content">
             <div class="content-wrap">
-                <div class="dept-banner banner-silver">
+                <div class="dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">P2P ПЛОЩАДКА</div>
                         <h2>ZAVLERON Market</h2>
-                        <p>Покупайте и выставляйте цифровые товары напрямую. Вы можете снять свой лот в любой момент.</p>
+                        <p>Покупайте и выставляйте товары напрямую с указанием количества.</p>
                     </div>
                     <button class="apple-btn" id="toggleSellFormBtn" style="flex-shrink:0;">Разместить</button>
                 </div>
@@ -86,7 +87,10 @@
                     </select>
                     <input type="text" id="pTitle" placeholder="Название товара">
                     <input type="text" id="pDesc" placeholder="Краткое описание">
-                    <input type="number" id="pPrice" placeholder="Цена от 50 до 50 000 ₽">
+                    <div class="two-cols">
+                        <input type="number" id="pQty" placeholder="Количество (шт.)" min="1" max="1000">
+                        <input type="number" id="pPrice" placeholder="Цена за 1 шт. (₽)">
+                    </div>
                     <div class="btn-row">
                         <button class="apple-btn" id="publishBtn">Опубликовать</button>
                         <button class="apple-btn-outline" id="cancelSellBtn">Отмена</button>
@@ -96,14 +100,13 @@
                 <div class="grid" id="marketCatalog"></div>
             </div>
         </section>
-        <!-- ИГРЫ: Баннер отдела + Переключатели -->
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
-                <div class="dept-banner banner-titanium">
+                <div class="dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">ZAVLERON GAMING</div>
                         <h2>Игровой отдел</h2>
-                        <p>Robux, Minecraft, Brawl Stars и PUBG Mobile. Выберите нужную игру ниже.</p>
+                        <p>Robux, Minecraft, Brawl Stars и PUBG Mobile. Выберите отдел ниже.</p>
                     </div>
                 </div>
 
@@ -119,7 +122,6 @@
             </div>
         </section>
 
-        <!-- КОРЗИНА -->
         <section id="tab-cart" class="tab-content">
             <div class="content-wrap">
                 <div class="page-head">
@@ -131,12 +133,11 @@
                         <span>Итого к оплате</span>
                         <span class="summary-total" id="cartTotal">0 ₽</span>
                     </div>
-                    <button class="apple-btn full-width" id="checkoutBtn">Оплатить картой Zavli</button>
+                    <button class="apple-btn full-width" id="checkoutBtn">Оплатить картой</button>
                 </div>
             </div>
         </section>
 
-        <!-- КАРТА: ZAVLERON PAY сверху, ZAVLI • @ник снизу -->
         <section id="tab-card" class="tab-content">
             <div class="content-wrap">
                 <div class="page-head">
@@ -149,8 +150,8 @@
                     </div>
                     <div class="zavli-balance" id="balanceText">0 ₽</div>
                     <div class="zavli-bottom">
-                        <span>5536 •••• •••• 8840</span>
-                        <span id="cardHolderText">ZAVLI</span>
+                        <span id="cardNumberText">5536 •••• •••• 0000</span>
+                        <span id="cardHolderText">ГОСТЬ</span>
                     </div>
                 </div>
                 <div class="glass-panel">
@@ -162,7 +163,6 @@
             </div>
         </section>
 
-        <!-- ПРОФИЛЬ: Аватарка + Смена пароля -->
         <section id="tab-profile" class="tab-content">
             <div class="content-wrap">
                 <div class="page-head">
@@ -178,14 +178,14 @@
 
                 <div id="userView" style="display: none;">
                     <div class="glass-panel profile-header-card">
-                        <label class="avatar-upload-box" title="Нажмите, чтобы изменить фото">
+                        <div class="avatar-upload-box" id="avatarClickBox" title="Нажмите, чтобы выбрать фото">
                             <img id="userAvatarImg" src="" alt="Avatar" style="display: none;">
                             <span id="userAvatarLetter">Z</span>
-                            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
-                        </label>
+                        </div>
                         <div>
-                            <div class="panel-title" id="displayUser" style="margin-bottom:2px;">@user</div>
-                            <p class="panel-desc" style="margin-bottom:0;">Нажмите на кружок слева, чтобы сменить аватарку</p>
+                            <div class="panel-title" id="displayUser" style="margin-bottom:4px;">@user</div>
+                            <button type="button" class="apple-btn-outline" id="changeAvatarBtn" style="padding:5px 12px; font-size:0.78rem;">Изменить фото</button>
+                            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
                         </div>
                     </div>
 
