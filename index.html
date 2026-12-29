@@ -19,9 +19,10 @@
     </header>
 
     <main>
+        <!-- МАГАЗИН -->
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
-                <div class="dept-banner">
+                <div class="glass-card dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">ZAVLERON STORE</div>
                         <h2>Чистый обмен. Без лишнего.</h2>
@@ -34,7 +35,7 @@
                     </svg>
                 </div>
 
-                <div class="glass-panel news-card">
+                <div class="glass-card news-card">
                     <div class="news-top-row">
                         <svg class="news-mini-logo" viewBox="0 0 260 140" fill="none" xmlns="http://w3.org">
                             <rect width="260" height="140" rx="28" fill="#161617"/>
@@ -46,27 +47,27 @@
                                 <span class="news-badge">НОВОСТИ КАНАЛА</span>
                                 <span class="news-date" id="newsDate">29 декабря 2026</span>
                             </div>
-                            <div class="news-title">Запуск обновленного ZAVLERON</div>
+                            <div class="news-title">Обновление ZAVLERON Liquid Glass</div>
                         </div>
                     </div>
-                    <p class="news-body">Доступны отделы по играм (Roblox, Minecraft, Brawl Stars, PUBG), указание количества товара в Market, индивидуальные карты и обновленный дизайн Liquid Glass.</p>
+                    <p class="news-body">Добавлены рейтинг и отзывы продавцов, профиль в стиле Telegram iOS, игровые отделы и персональные карты ZAVLERON PAY.</p>
                 </div>
 
                 <div class="section-head" style="margin-top: 24px;">
                     <h2>Telegram Stars</h2>
-                    <p>Выберите пакет для мгновенного зачисления</p>
+                    <p>Мгновенное зачисление по юзернейму</p>
                 </div>
                 <div class="grid" id="shopCatalog"></div>
             </div>
         </section>
-
+        <!-- MARKET -->
         <section id="tab-market" class="tab-content">
             <div class="content-wrap">
-                <div class="dept-banner">
+                <div class="glass-card dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">P2P ПЛОЩАДКА</div>
                         <h2>ZAVLERON Market</h2>
-                        <p>Покупайте и выставляйте товары напрямую с указанием количества.</p>
+                        <p>Проверенные продавцы, реальные отзывы и управление своими лотами.</p>
                     </div>
                     <button class="apple-btn" id="toggleSellFormBtn" style="flex-shrink:0;">Разместить</button>
                 </div>
@@ -76,7 +77,7 @@
                     <input type="number" id="maxPriceInput" placeholder="Макс. цена (₽)">
                 </div>
 
-                <div class="glass-panel" id="sellFormBox" style="display: none;">
+                <div class="glass-card" id="sellFormBox" style="display: none; margin-bottom: 16px;">
                     <div class="panel-title">Новое объявление</div>
                     <select id="pCat">
                         <option value="">Выберите категорию...</option>
@@ -100,9 +101,11 @@
                 <div class="grid" id="marketCatalog"></div>
             </div>
         </section>
+
+        <!-- ИГРЫ -->
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
-                <div class="dept-banner">
+                <div class="glass-card dept-banner">
                     <div class="banner-text">
                         <div class="banner-kicker">ZAVLERON GAMING</div>
                         <h2>Игровой отдел</h2>
@@ -122,13 +125,14 @@
             </div>
         </section>
 
+        <!-- КОРЗИНА -->
         <section id="tab-cart" class="tab-content">
             <div class="content-wrap">
                 <div class="page-head">
                     <h1 class="page-title">Корзина</h1>
                 </div>
                 <div id="cartList"></div>
-                <div class="glass-panel" id="cartSummary" style="display: none;">
+                <div class="glass-card" id="cartSummary" style="display: none;">
                     <div class="summary-row">
                         <span>Итого к оплате</span>
                         <span class="summary-total" id="cartTotal">0 ₽</span>
@@ -138,6 +142,7 @@
             </div>
         </section>
 
+        <!-- КАРТА -->
         <section id="tab-card" class="tab-content">
             <div class="content-wrap">
                 <div class="page-head">
@@ -154,7 +159,7 @@
                         <span id="cardHolderText">ГОСТЬ</span>
                     </div>
                 </div>
-                <div class="glass-panel">
+                <div class="glass-card">
                     <div class="panel-title">Пополнение через СБП</div>
                     <p class="panel-desc">Введите сумму от 10 до 100 000 ₽ для формирования счета на оплату.</p>
                     <input type="number" id="customAmountInput" placeholder="Сумма пополнения (₽)">
@@ -162,13 +167,10 @@
                 </div>
             </div>
         </section>
-
+        <!-- ПРОФИЛЬ В СТИЛЕ TELEGRAM iOS -->
         <section id="tab-profile" class="tab-content">
             <div class="content-wrap">
-                <div class="page-head">
-                    <h1 class="page-title">Профиль</h1>
-                </div>
-                <div class="glass-panel" id="loginView">
+                <div class="glass-card" id="loginView">
                     <div class="panel-title">Вход в аккаунт</div>
                     <p class="panel-desc">Введите ваш Telegram @username и пароль (при первом входе создастся защищенный профиль).</p>
                     <input type="text" id="userNameInput" placeholder="Telegram @username">
@@ -177,30 +179,91 @@
                 </div>
 
                 <div id="userView" style="display: none;">
-                    <div class="glass-panel profile-header-card">
-                        <div class="avatar-upload-box" id="avatarClickBox" title="Нажмите, чтобы выбрать фото">
+                    <div class="tg-profile-hero">
+                        <div class="tg-avatar-wrap" id="avatarClickBox" title="Изменить фото">
                             <img id="userAvatarImg" src="" alt="Avatar" style="display: none;">
                             <span id="userAvatarLetter">Z</span>
+                            <div class="tg-cam-badge">📷</div>
                         </div>
-                        <div>
-                            <div class="panel-title" id="displayUser" style="margin-bottom:4px;">@user</div>
-                            <button type="button" class="apple-btn-outline" id="changeAvatarBtn" style="padding:5px 12px; font-size:0.78rem;">Изменить фото</button>
-                            <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                        <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                        <h2 class="tg-profile-name" id="displayUser">@user</h2>
+                        <div class="tg-profile-sub" id="displayRating">★ 5.0 • 0 отзывов • online</div>
+
+                        <div class="tg-action-row">
+                            <button type="button" class="tg-action-tile" id="changeAvatarBtn">
+                                <span class="tile-ico">📷</span>
+                                <span>Фото</span>
+                            </button>
+                            <button type="button" class="tg-action-tile" id="togglePassBoxBtn">
+                                <span class="tile-ico">🔑</span>
+                                <span>Пароль</span>
+                            </button>
+                            <button type="button" class="tg-action-tile" id="logoutBtn">
+                                <span class="tile-ico">🚪</span>
+                                <span>Выйти</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="glass-panel">
+                    <div class="glass-card" id="passChangeBox" style="display: none; margin-bottom: 16px;">
                         <div class="panel-title">Смена пароля</div>
                         <input type="password" id="oldPassInput" placeholder="Текущий пароль">
                         <input type="password" id="newPassInput" placeholder="Новый пароль (от 6 символов)">
-                        <button class="apple-btn full-width" id="changePassBtn">Сохранить новый пароль</button>
+                        <button class="apple-btn full-width" id="changePassBtn">Сохранить пароль</button>
                     </div>
 
-                    <button class="apple-btn-outline full-width" id="logoutBtn">Выйти из аккаунта</button>
+                    <div class="glass-card tg-settings-group">
+                        <div class="tg-set-row" data-tab="card">
+                            <span class="set-badge bg-blue">💳</span>
+                            <div class="set-texts">
+                                <div class="set-title">ZAVLERON PAY</div>
+                                <div class="set-sub" id="profCardSub">Баланс и реквизиты карты</div>
+                            </div>
+                            <span class="set-arrow">›</span>
+                        </div>
+                        <div class="tg-set-row" data-tab="market">
+                            <span class="set-badge bg-orange">🏷️</span>
+                            <div class="set-texts">
+                                <div class="set-title">Мои объявления</div>
+                                <div class="set-sub">Управление лотами в Market</div>
+                            </div>
+                            <span class="set-arrow">›</span>
+                        </div>
+                        <div class="tg-set-row" id="openMyReviewsBtn">
+                            <span class="set-badge bg-green">★</span>
+                            <div class="set-texts">
+                                <div class="set-title">Отзывы и рейтинг</div>
+                                <div class="set-sub">Посмотреть комментарии покупателей</div>
+                            </div>
+                            <span class="set-arrow">›</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ОТЗЫВОВ -->
+    <div class="glass-modal-overlay" id="reviewsModal" style="display: none;">
+        <div class="glass-card glass-modal-box">
+            <div class="modal-head">
+                <h3 id="modalSellerTitle">Отзывы о @seller</h3>
+                <button type="button" class="glass-pill" id="closeReviewsBtn">Закрыть</button>
+            </div>
+            <div class="reviews-list" id="reviewsList"></div>
+            <div class="review-form" id="reviewFormBlock">
+                <select id="reviewStars">
+                    <option value="5">★★★★★ — Отлично (5)</option>
+                    <option value="4">★★★★☆ — Хорошо (4)</option>
+                    <option value="3">★★★☆☆ — Нормально (3)</option>
+                    <option value="2">★★☆☆☆ — Плохо (2)</option>
+                    <option value="1">★☆☆☆☆ — Ужасно (1)</option>
+                </select>
+                <input type="text" id="reviewTextInput" placeholder="Напишите комментарий о сделке...">
+                <button type="button" class="apple-btn full-width" id="submitReviewBtn">Оставить отзыв</button>
+            </div>
+        </div>
+    </div>
 
     <nav class="liquid-dock">
         <button class="dock-item active" data-tab="shop">
