@@ -2,7 +2,7 @@ const dict = {
     ru: {
         cart: 'Корзина', heroTitle: 'Чистый обмен. Без лишнего.', heroSub: 'Официальный магазин Telegram Stars и цифровых активов с мгновенной доставкой.',
         goMarket: 'Открыть Market', featLive: 'Лента и реакции', featLook: 'Темы и цвета', featSafe: 'Защита входа',
-        starsSub: 'Выберите номинал для моментального пополнения', newsTitle: 'Живая лента', newsSub: 'Новости платформы, анонсы и обсуждения.',
+        starsSub: 'Выберите номинал для моментального пополнения', newsTitle: 'Живая лента', newsSub: 'Новости платформы, анонсы и обсуждения с реакциями и ответами.',
         newPostBtn: 'Создать пост', pubNewsTitle: 'Новая запись', postTitlePh: 'Заголовок', postTextPh: 'Текст новости...',
         pubBtn: 'Опубликовать', cancelBtn: 'Отмена', marketTitle: 'Свободный обмен', marketSub: 'Проверенные лоты и отзывы покупателей.',
         placeBtn: 'Разместить лот', searchPh: 'Поиск по названию...', maxPricePh: 'Макс. цена (₽)', newLotTitle: 'Новое объявление',
@@ -21,7 +21,7 @@ const dict = {
     en: {
         cart: 'Cart', heroTitle: 'Pure Exchange. Nothing Extra.', heroSub: 'Official Telegram Stars and digital assets store with instant delivery.',
         goMarket: 'Open Market', featLive: 'Feed & reactions', featLook: 'Themes & colors', featSafe: 'Secure login',
-        starsSub: 'Choose an amount for instant top-up', newsTitle: 'Live Feed', newsSub: 'Platform news, updates and discussions.',
+        starsSub: 'Choose an amount for instant top-up', newsTitle: 'Live Feed', newsSub: 'Platform news, updates and discussions with reactions and replies.',
         newPostBtn: 'New Post', pubNewsTitle: 'New Post', postTitlePh: 'Headline', postTextPh: 'Post text...',
         pubBtn: 'Publish', cancelBtn: 'Cancel', marketTitle: 'Free Exchange', marketSub: 'Verified listings and buyer reviews.',
         placeBtn: 'List Item', searchPh: 'Search by title...', maxPricePh: 'Max price (₽)', newLotTitle: 'New Listing',
@@ -89,9 +89,9 @@ function setLang(l) {
 
 function goTab(name) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     const tEl = document.getElementById('tab-' + name);
-    const bEl = document.querySelector(`.dock-btn[data-tab="${name}"]`);
+    const bEl = document.querySelector(`.tab-btn[data-tab="${name}"]`);
     if (tEl) tEl.classList.add('active');
     if (bEl) bEl.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -246,26 +246,26 @@ function drawGames() {
 function drawMarket() {
     const q = document.getElementById('searchInput').value.toLowerCase(), max = Number(document.getElementById('maxPriceInput').value), c = document.getElementById('marketCatalog'); c.innerHTML = '';
     const list = market.filter(i => i.title.toLowerCase().includes(q) && (!max || i.price <= max));
-    if (!list.length) { c.innerHTML = `<div class="card"><p class="sub" style="margin:0">${tr('emptyMkt')}</p></div>`; return; }
+    if (!list.length) { c.innerHTML = `<div class="card"><p class="card-sub" style="margin:0">${tr('emptyMkt')}</p></div>`; return; }
     list.forEach(i => c.appendChild(mkCard({ ...i, cat: `${i.cat} • ${i.qty} шт.`, own: user && user.name.toLowerCase() === i.seller.toLowerCase() })));
 }
 function mkCard(i) {
     const d = document.createElement('div'); d.className = 'product';
-    const act = i.own ? `<button class="btn-del">${tr('delLot')}</button>` : `<button class="btn">${tr('addCart')}</button>`;
-    const sLine = i.seller ? `<div class="sub" style="margin-bottom:8px;cursor:pointer" data-rev="${i.seller}">@${i.seller} • ★ 5.0</div>` : '';
+    const act = i.own ? `<button type="button" class="btn-del">${tr('delLot')}</button>` : `<button type="button" class="btn-blue">${tr('addCart')}</button>`;
+    const sLine = i.seller ? `<div class="card-sub" style="margin-bottom:8px;cursor:pointer" data-rev="${i.seller}">@${i.seller} • ★ 5.0</div>` : '';
     d.innerHTML = `<div><div class="tag">${i.cat}</div><div class="title">${i.title}</div><div class="desc">${i.desc}</div></div><div>${sLine}<div class="bot-row"><span class="price">${i.price} ₽</span>${act}</div></div>`;
     if (i.seller) d.querySelector('[data-rev]').onclick = () => openModal('seller', i.seller);
     if (i.own) d.querySelector('.btn-del').onclick = () => { market = market.filter(x => x.id !== i.id); localStorage.setItem('z_mkt', JSON.stringify(market)); drawMarket(); };
-    else d.querySelector('.btn').onclick = () => { cart.push(i); localStorage.setItem('z_cart', JSON.stringify(cart)); drawCart(); };
+    else d.querySelector('.btn-blue').onclick = () => { cart.push(i); localStorage.setItem('z_cart', JSON.stringify(cart)); drawCart(); };
     return d;
 }
 function drawNews() {
     const c = document.getElementById('newsFeedList'); c.innerHTML = '';
     const ic = { fire: '🔥', heart: '❤️', like: '👍' };
     posts.forEach(p => {
-        const d = document.createElement('div'); d.className = 'card'; const cur = reacts[p.id] || '';
-        const btns = ['fire', 'heart', 'like'].map(k => `<button class="r-btn ${cur === k ? 'on' : ''}" data-k="${k}">${ic[k]} ${p.r[k] || 0}</button>`).join('');
-        d.innerHTML = `<div class="tag">${p.author} • ${p.date}</div><div class="title">${lang === 'en' ? p.tEn : p.tRu}</div><div class="desc">${lang === 'en' ? p.bEn : p.bRu}</div><div class="react-row">${btns}<button class="r-btn" style="margin-left:auto" data-cm="1">💬 ${p.c.length}</button></div>`;
+        const d = document.createElement('div'); d.className = 'ios-card'; const cur = reacts[p.id] || '';
+        const btns = ['fire', 'heart', 'like'].map(k => `<button type="button" class="r-btn ${cur === k ? 'on' : ''}" data-k="${k}">${ic[k]} ${p.r[k] || 0}</button>`).join('');
+        d.innerHTML = `<div class="tag">${p.author} • ${p.date}</div><div class="title">${lang === 'en' ? p.tEn : p.tRu}</div><div class="desc">${lang === 'en' ? p.bEn : p.bRu}</div><div class="react-row">${btns}<button type="button" class="r-btn" style="margin-left:auto" data-cm="1">💬 ${p.c.length}</button></div>`;
         d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
             const k = b.dataset.k;
             if (cur === k) { p.r[k]--; delete reacts[p.id]; } else { if (cur) p.r[cur]--; p.r[k] = (p.r[k] || 0) + 1; reacts[p.id] = k; }
@@ -286,7 +286,7 @@ function drawCart() {
     const l = document.getElementById('cartList'), s = document.getElementById('cartSummary');
     l.innerHTML = '';
     if (!cart.length) {
-        l.innerHTML = `<div class="card"><p class="sub" style="margin:0">${tr('emptyCart')}</p></div>`;
+        l.innerHTML = `<div class="ios-card"><p class="card-sub" style="margin:0">${tr('emptyCart')}</p></div>`;
         s.style.display = 'none';
         return;
     }
@@ -295,7 +295,7 @@ function drawCart() {
         tot += x.price;
         const r = document.createElement('div');
         r.className = 'cart-item';
-        r.innerHTML = `<div><b>${x.title}</b><div class="sub">${x.price} ₽</div></div><button class="btn-out">${tr('delItem')}</button>`;
+        r.innerHTML = `<div><b>${x.title}</b><div class="card-sub" style="margin:0">${x.price} ₽</div></div><button type="button" class="btn-gray">${tr('delItem')}</button>`;
         r.querySelector('button').onclick = () => {
             cart.splice(idx, 1);
             localStorage.setItem('z_cart', JSON.stringify(cart));
