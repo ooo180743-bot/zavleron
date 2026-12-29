@@ -39,11 +39,13 @@ const gamesItems = [
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v3')) || {};
-let savedTheme = localStorage.getItem('zav_theme_v9') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v9')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v9')) || [];
+let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v5')) || {};
+let savedTheme = localStorage.getItem('zav_theme_v11') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v11')) || [];
+let sellerReviews = JSON.parse(localStorage.getItem('zav_reviews_v2')) || {};
+let cart = JSON.parse(localStorage.getItem('zav_cart_v11')) || [];
 let activeGameFilter = 'all';
+let activeReviewSeller = '';
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
@@ -55,6 +57,14 @@ function generateCardDigits(username) {
     const hash = Math.abs(username.toLowerCase().split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 1024));
     const last4 = String(hash % 9000 + 1000);
     return `5536 •••• •••• ${last4}`;
+}
+
+function getSellerRating(sellerName) {
+    const key = (sellerName || '').toLowerCase();
+    const list = sellerReviews[key] || [];
+    if (list.length === 0) return { avg: '5.0', count: 0 };
+    const sum = list.reduce((acc, r) => acc + Number(r.stars), 0);
+    return { avg: (sum / list.length).toFixed(1), count: list.length };
 }
 
 function switchTab(tabName) {
@@ -93,10 +103,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
         document.getElementById('themeBtn').textContent = isDark ? 'Темная' : 'Светлая';
-        localStorage.setItem('zav_theme_v9', isDark ? 'dark' : 'light');
+        localStorage.setItem('zav_theme_v11', isDark ? 'dark' : 'light');
     });
 
-    document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab]').forEach(btn => {
+    document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab], .tg-set-row[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
@@ -138,16 +148,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (desc.length < 10 || desc.length > 80 || !isValidText(desc)) {
             return alert('Введите нормальное описание (от 10 до 80 символов)');
         }
-        if (qty < 1 || qty > 1000) {
-            return alert('Количество должно быть от 1 до 1000 шт.');
-        }
-        if (!price || price < 50 || price > 50000) {
-            return alert('Цена должна быть от 50 до 50 000 ₽');
-        }
+        if (qty < 1 || qty > 1000) return alert('Количество должно быть от 1 до 1000 шт.');
+        if (!price || price < 50 || price > 50000) return alert('Цена должна быть от 50 до 50 000 ₽');
 
-        const uniqueId = 'item_' + Date.now();
         const newItem = {
-            id: uniqueId,
+            id: 'item_' + Date.now(),
             seller_id: currentUser.tg_id,
             seller_name: currentUser.username,
             category: cat,
@@ -158,7 +163,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
 
         marketItems.unshift(newItem);
-        localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
+        localStorage.setItem('zav_market_v11', JSON.stringify(marketItems));
         renderMarket();
 
         try {
@@ -183,8 +188,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('sellFormBox').style.display = 'none';
         alert('Объявление опубликовано!');
     });
-
-    // Открытие выбора фото по клику на кружок или кнопку «Изменить фото»
     const fileInput = document.getElementById('avatarFileInput');
     document.getElementById('avatarClickBox').addEventListener('click', () => fileInput.click());
     document.getElementById('changeAvatarBtn').addEventListener('click', () => fileInput.click());
@@ -192,7 +195,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file || !currentUser) return;
-
         const reader = new FileReader();
         reader.onload = (ev) => {
             const img = new Image();
@@ -208,7 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 currentUser.avatar = compressedAvatar;
                 if (savedAccounts[key]) {
                     savedAccounts[key].user.avatar = compressedAvatar;
-                    localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
+                    localStorage.setItem('zav_accounts_v5', JSON.stringify(savedAccounts));
                 }
                 localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
                 showProfile(currentUser);
@@ -218,7 +220,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         reader.readAsDataURL(file);
     });
 
-    // Смена пароля
+    document.getElementById('togglePassBoxBtn').addEventListener('click', () => {
+        const box = document.getElementById('passChangeBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
     document.getElementById('changePassBtn').addEventListener('click', () => {
         if (!currentUser) return;
         const oldP = document.getElementById('oldPassInput').value.trim();
@@ -228,22 +234,54 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!savedAccounts[key] || savedAccounts[key].password !== oldP) {
             return alert('Текущий пароль введен неверно');
         }
-        if (newP.length < 6) {
-            return alert('Новый пароль должен быть не короче 6 символов');
-        }
+        if (newP.length < 6) return alert('Новый пароль должен быть не короче 6 символов');
 
         savedAccounts[key].password = newP;
-        localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
+        localStorage.setItem('zav_accounts_v5', JSON.stringify(savedAccounts));
         document.getElementById('oldPassInput').value = '';
         document.getElementById('newPassInput').value = '';
+        document.getElementById('passChangeBox').style.display = 'none';
         alert('Пароль успешно изменен!');
+    });
+
+    document.getElementById('openMyReviewsBtn').addEventListener('click', () => {
+        if (currentUser) openReviewsModal(currentUser.username);
+    });
+
+    document.getElementById('closeReviewsBtn').addEventListener('click', () => {
+        document.getElementById('reviewsModal').style.display = 'none';
+    });
+
+    document.getElementById('submitReviewBtn').addEventListener('click', () => {
+        if (!currentUser) return alert('Войдите в профиль, чтобы оставить отзыв');
+        if (!activeReviewSeller) return;
+        if (currentUser.username.toLowerCase() === activeReviewSeller.toLowerCase()) {
+            return alert('Нельзя оставить отзыв самому себе');
+        }
+
+        const stars = Number(document.getElementById('reviewStars').value);
+        const comment = document.getElementById('reviewTextInput').value.trim();
+        if (comment.length < 4) return alert('Напишите комментарий (от 4 символов)');
+
+        const key = activeReviewSeller.toLowerCase();
+        if (!sellerReviews[key]) sellerReviews[key] = [];
+        sellerReviews[key].unshift({
+            author: currentUser.username,
+            stars: stars,
+            text: comment,
+            date: new Date().toLocaleDateString('ru-RU')
+        });
+
+        localStorage.setItem('zav_reviews_v2', JSON.stringify(sellerReviews));
+        document.getElementById('reviewTextInput').value = '';
+        openReviewsModal(activeReviewSeller);
+        renderMarket();
+        if (currentUser) showProfile(currentUser);
     });
     document.getElementById('addFundsBtn').addEventListener('click', () => {
         if (!currentUser) return alert('Сначала войдите в разделе «Профиль»');
         const amount = Number(document.getElementById('customAmountInput').value);
-        if (!amount || amount < 10 || amount > 100000) {
-            return alert('Введите сумму от 10 до 100 000 ₽');
-        }
+        if (!amount || amount < 10 || amount > 100000) return alert('Введите сумму от 10 до 100 000 ₽');
         document.getElementById('customAmountInput').value = '';
         alert(`Заявка на пополнение карты на ${amount.toLocaleString('ru-RU')} ₽ создана для @${currentUser.username}.\n\nОжидается оплата по СБП.`);
     });
@@ -258,27 +296,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const recipient = prompt('Введите Telegram @username или игровой ID получателя:', '@' + currentUser.username);
-        if (!recipient || recipient.trim().length < 3) {
-            return alert('Оплата отменена: не указан получатель.');
-        }
+        if (!recipient || recipient.trim().length < 3) return alert('Оплата отменена: не указан получатель.');
 
         const cleanRecipient = recipient.trim().replace(/^@/, '');
         const itemsText = cart.map(i => i.title).join(', ');
         const newBal = bal - total;
 
         try {
-            await sbFetch(`users?tg_id=eq.${currentUser.tg_id}`, {
-                method: 'PATCH',
-                body: JSON.stringify({ balance: newBal })
-            });
+            await sbFetch(`users?tg_id=eq.${currentUser.tg_id}`, { method: 'PATCH', body: JSON.stringify({ balance: newBal }) });
             await sbFetch('orders', {
                 method: 'POST',
                 body: JSON.stringify({
-                    buyer_id: currentUser.tg_id,
-                    buyer_username: currentUser.username,
-                    recipient_username: cleanRecipient,
-                    items: itemsText,
-                    total_price: total
+                    buyer_id: currentUser.tg_id, buyer_username: currentUser.username,
+                    recipient_username: cleanRecipient, items: itemsText, total_price: total
                 })
             });
         } catch (e) {}
@@ -286,7 +316,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v11', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -296,38 +326,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         const rawNick = document.getElementById('userNameInput').value.trim().replace(/^@/, '');
         const pass = document.getElementById('userPassInput').value.trim();
 
-        if (rawNick.length < 3 || !isValidText(rawNick)) {
-            return alert('Введите корректный Telegram @username (от 3 символов)');
-        }
-        if (pass.length < 6) {
-            return alert('Пароль должен содержать минимум 6 символов');
-        }
+        if (rawNick.length < 3 || !isValidText(rawNick)) return alert('Введите корректный Telegram @username (от 3 символов)');
+        if (pass.length < 6) return alert('Пароль должен содержать минимум 6 символов');
 
         const key = rawNick.toLowerCase();
         if (savedAccounts[key]) {
-            if (savedAccounts[key].password !== pass) {
-                return alert('Неверный пароль для этого аккаунта');
-            }
+            if (savedAccounts[key].password !== pass) return alert('Неверный пароль для этого аккаунта');
             currentUser = savedAccounts[key].user;
         } else {
             const fakeId = Math.abs(key.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
             const newUser = {
-                tg_id: fakeId,
-                username: rawNick,
-                first_name: rawNick,
-                balance: 0,
-                avatar: '',
-                cardNumber: generateCardDigits(rawNick)
+                tg_id: fakeId, username: rawNick, first_name: rawNick,
+                balance: 0, avatar: '', cardNumber: generateCardDigits(rawNick)
             };
             savedAccounts[key] = { password: pass, user: newUser };
-            localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
+            localStorage.setItem('zav_accounts_v5', JSON.stringify(savedAccounts));
             currentUser = newUser;
 
             try {
-                await sbFetch('users', {
-                    method: 'POST',
-                    body: JSON.stringify({ tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0 })
-                });
+                await sbFetch('users', { method: 'POST', body: JSON.stringify({ tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0 }) });
             } catch (e) {}
         }
 
@@ -353,7 +370,7 @@ async function loadMarketFromCloud() {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
         if (data && data.length > 0) {
             marketItems = data;
-            localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v11', JSON.stringify(marketItems));
         }
     } catch (e) {}
     renderMarket();
@@ -362,9 +379,44 @@ async function loadMarketFromCloud() {
 function deleteMarketItem(itemId) {
     if (!confirm('Снять это объявление с продажи?')) return;
     marketItems = marketItems.filter(i => String(i.id) !== String(itemId));
-    localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
+    localStorage.setItem('zav_market_v11', JSON.stringify(marketItems));
     renderMarket();
     sbFetch(`market_items?id=eq.${itemId}`, { method: 'DELETE' }).catch(() => {});
+}
+
+function openReviewsModal(sellerName) {
+    activeReviewSeller = sellerName;
+    const modal = document.getElementById('reviewsModal');
+    const title = document.getElementById('modalSellerTitle');
+    const list = document.getElementById('reviewsList');
+    const formBlock = document.getElementById('reviewFormBlock');
+
+    const r = getSellerRating(sellerName);
+    title.textContent = `Отзывы о @${sellerName} (★ ${r.avg})`;
+
+    const isSelf = currentUser && currentUser.username.toLowerCase() === sellerName.toLowerCase();
+    formBlock.style.display = isSelf ? 'none' : 'block';
+
+    const items = sellerReviews[sellerName.toLowerCase()] || [];
+    list.innerHTML = '';
+
+    if (items.length === 0) {
+        list.innerHTML = '<p class="panel-desc" style="margin:8px 0;">Пока нет отзывов. Будьте первым!</p>';
+    } else {
+        items.forEach(rev => {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            div.innerHTML = `
+                <div class="review-item-head">
+                    <span>@${rev.author} • ${'★'.repeat(rev.stars)}</span>
+                    <span style="color:var(--subtext); font-weight:400;">${rev.date}</span>
+                </div>
+                <div>${rev.text}</div>
+            `;
+            list.appendChild(div);
+        });
+    }
+    modal.style.display = 'flex';
 }
 
 function renderShop() {
@@ -377,9 +429,7 @@ function renderGames() {
     const container = document.getElementById('gamesCatalog');
     if (!container) return;
     container.innerHTML = '';
-    const filtered = activeGameFilter === 'all'
-        ? gamesItems
-        : gamesItems.filter(item => item.cat === activeGameFilter);
+    const filtered = activeGameFilter === 'all' ? gamesItems : gamesItems.filter(item => item.cat === activeGameFilter);
     filtered.forEach(item => container.appendChild(createProductCard(item)));
 }
 
@@ -392,27 +442,20 @@ function renderMarket() {
     const filtered = marketItems.filter(item => {
         const title = (item.title || '').toLowerCase();
         const cat = (item.category || '').toLowerCase();
-        const matchText = title.includes(query) || cat.includes(query);
-        const matchPrice = !maxPrice || item.price <= maxPrice;
-        return matchText && matchPrice;
+        return (title.includes(query) || cat.includes(query)) && (!maxPrice || item.price <= maxPrice);
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = '<div class="glass-panel"><p class="panel-desc" style="margin:0;">В Market пока нет активных объявлений.</p></div>';
+        container.innerHTML = '<div class="glass-card"><p class="panel-desc" style="margin:0;">В Market пока нет активных объявлений.</p></div>';
         return;
     }
 
     filtered.forEach(item => {
         const isOwner = currentUser && item.seller_name && item.seller_name.toLowerCase() === currentUser.username.toLowerCase();
-        const qtyBadge = item.qty ? ` • В наличии: ${item.qty} шт.` : '';
+        const qtyBadge = item.qty ? ` • ${item.qty} шт.` : '';
         container.appendChild(createProductCard({
-            id: item.id,
-            title: item.title,
-            cat: item.category + qtyBadge,
-            desc: item.description,
-            price: item.price,
-            seller: item.seller_name,
-            isOwner: isOwner
+            id: item.id, title: item.title, cat: item.category + qtyBadge,
+            desc: item.description, price: item.price, seller: item.seller_name, isOwner: isOwner
         }));
     });
 }
@@ -424,24 +467,41 @@ function createProductCard(item) {
         ? `<button type="button" class="danger-btn remove-lot-btn">Снять</button>`
         : `<button type="button" class="apple-btn add-cart-btn">В корзину</button>`;
 
+    let sellerRow = '';
+    if (item.seller) {
+        const r = getSellerRating(item.seller);
+        sellerRow = `
+            <div class="seller-meta-row">
+                <span>@${item.seller}</span>
+                <button type="button" class="rating-pill open-rev-btn">★ ${r.avg} (${r.count})</button>
+            </div>
+        `;
+    }
+
     card.innerHTML = `
         <div>
-            <div class="tag">${item.cat}${item.seller ? ' • @' + item.seller : ''}</div>
+            <div class="tag">${item.cat}</div>
             <div class="title">${item.title}</div>
             <div class="desc">${item.desc}</div>
         </div>
-        <div class="bottom-row">
-            <span class="price">${item.price.toLocaleString('ru-RU')} ₽</span>
-            ${actionHtml}
+        <div>
+            ${sellerRow}
+            <div class="bottom-row">
+                <span class="price">${item.price.toLocaleString('ru-RU')} ₽</span>
+                ${actionHtml}
+            </div>
         </div>
     `;
 
+    if (item.seller) {
+        card.querySelector('.open-rev-btn').addEventListener('click', () => openReviewsModal(item.seller));
+    }
     if (item.isOwner) {
         card.querySelector('.remove-lot-btn').addEventListener('click', () => deleteMarketItem(item.id));
     } else {
         card.querySelector('.add-cart-btn').addEventListener('click', () => {
             cart.push({ title: item.title, price: item.price });
-            localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v11', JSON.stringify(cart));
             updateCartUI();
         });
     }
@@ -458,7 +518,7 @@ function updateCartUI() {
     list.innerHTML = '';
 
     if (cart.length === 0) {
-        list.innerHTML = '<div class="glass-panel"><p class="panel-desc" style="margin:0;">Ваша корзина пуста.</p></div>';
+        list.innerHTML = '<div class="glass-card"><p class="panel-desc" style="margin:0;">Ваша корзина пуста.</p></div>';
         summary.style.display = 'none';
         return;
     }
@@ -477,7 +537,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v11', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
@@ -492,16 +552,17 @@ function updateBalanceUI() {
     document.getElementById('balanceText').textContent = bal.toLocaleString('ru-RU') + ' ₽';
     const holder = document.getElementById('cardHolderText');
     const num = document.getElementById('cardNumberText');
-    if (holder) {
-        holder.textContent = currentUser ? `@${currentUser.username}` : 'ГОСТЬ';
-    }
-    if (num) {
-        num.textContent = currentUser ? (currentUser.cardNumber || generateCardDigits(currentUser.username)) : '5536 •••• •••• 0000';
-    }
+    const profSub = document.getElementById('profCardSub');
+    if (holder) holder.textContent = currentUser ? `@${currentUser.username}` : 'ГОСТЬ';
+    if (num) num.textContent = currentUser ? (currentUser.cardNumber || generateCardDigits(currentUser.username)) : '5536 •••• •••• 0000';
+    if (profSub) profSub.textContent = `Баланс: ${bal.toLocaleString('ru-RU')} ₽`;
 }
 
 function showProfile(user) {
     document.getElementById('displayUser').textContent = '@' + user.username;
+    const r = getSellerRating(user.username);
+    document.getElementById('displayRating').textContent = `★ ${r.avg} • ${r.count} отзывов • online`;
+
     const img = document.getElementById('userAvatarImg');
     const letter = document.getElementById('userAvatarLetter');
     if (user.avatar) {
