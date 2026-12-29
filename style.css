@@ -1,31 +1,27 @@
 :root {
-    --bg: #ffffff;
-    --surface: #f5f5f7;
+    --bg: #eef2f7;
+    --bg-gradient: radial-gradient(circle at 20% 0%, #dce7ff 0%, #eef2f7 55%, #e5eaf2 100%);
+    --glass: rgba(255, 255, 255, 0.65);
+    --glass-strong: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(255, 255, 255, 0.7);
     --text: #1d1d1f;
-    --subtext: #6e6e73;
+    --subtext: #636366;
     --accent: #0071e3;
-    --border: rgba(0, 0, 0, 0.08);
-    --pill-bg: #f2f2f7;
-    --pill-text: #3a3a3c;
-    --pill-active-bg: #1d1d1f;
-    --pill-active-text: #ffffff;
-    --count-bg: rgba(0, 0, 0, 0.08);
-    --count-active-bg: rgba(255, 255, 255, 0.22);
+    --dock-bg: rgba(255, 255, 255, 0.72);
+    --dock-active: rgba(0, 113, 227, 0.14);
 }
 
 body.dark {
-    --bg: #000000;
-    --surface: #1c1c1e;
+    --bg: #0b0d12;
+    --bg-gradient: radial-gradient(circle at 50% 0%, #1a2436 0%, #0b0d12 60%, #07080b 100%);
+    --glass: rgba(30, 34, 44, 0.58);
+    --glass-strong: rgba(36, 40, 52, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.14);
     --text: #f5f5f7;
     --subtext: #98989d;
-    --accent: #2997ff;
-    --border: rgba(255, 255, 255, 0.12);
-    --pill-bg: #1c1c1e;
-    --pill-text: #aeaeb2;
-    --pill-active-bg: #ffffff;
-    --pill-active-text: #000000;
-    --count-bg: rgba(255, 255, 255, 0.12);
-    --count-active-bg: rgba(0, 0, 0, 0.15);
+    --accent: #3898ff;
+    --dock-bg: rgba(28, 32, 42, 0.76);
+    --dock-active: rgba(56, 152, 255, 0.22);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,249 +29,221 @@ html { scroll-behavior: smooth; }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    background-color: var(--bg);
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.25s ease, color 0.25s ease;
     overflow-x: hidden;
 }
 
-/* Навигация как папки в Telegram (All / New) */
-.tg-tabs-header {
+/* Верхняя компактная панель (только логотип + Корзина и Тема) */
+.glass-top-bar {
     position: sticky;
     top: 0;
-    z-index: 100;
-    padding: 12px 0 10px;
-    background: transparent;
+    z-index: 90;
+    padding: 12px 16px;
 }
 
-.tg-tabs-scroll {
-    max-width: 1040px;
+.top-bar-inner {
+    max-width: 980px;
     margin: 0 auto;
-    padding: 0 16px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
 }
-.tg-tabs-scroll::-webkit-scrollbar { display: none; }
 
-.tg-pill {
+.top-brand {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+}
+
+.top-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.glass-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: var(--pill-bg);
-    color: var(--pill-text);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text);
     padding: 7px 14px;
     border-radius: 999px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: all 0.2s ease;
-}
-
-.tg-pill.active {
-    background: var(--pill-active-bg);
-    color: var(--pill-active-text);
-    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .pill-count {
-    background: var(--count-bg);
+    background: var(--accent);
+    color: #ffffff;
     padding: 1px 7px;
     border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 700;
-}
-
-.tg-pill.active .pill-count {
-    background: var(--count-active-bg);
+    font-size: 0.72rem;
 }
 
 .content-wrap {
-    max-width: 1040px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 6px 16px 80px;
+    padding: 4px 16px 110px;
 }
 
 .tab-content { display: none; animation: fadeIn 0.22s ease; }
 .tab-content.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Главный баннер Apple — компактный и сбалансированный */
-.apple-hero-card {
-    background: #161617;
-    color: #f5f5f7;
+/* Главный баннер */
+.glass-hero-card {
+    background: linear-gradient(135deg, #16181d 0%, #232733 100%);
+    color: #ffffff;
     border-radius: 28px;
-    padding: 36px 32px;
-    margin-bottom: 14px;
+    padding: 28px 26px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
 }
 
 .hero-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
 }
 
 .hero-kicker {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.2em;
-    color: #86868b;
-    margin-bottom: 8px;
+    color: #8e95a5;
+    margin-bottom: 6px;
 }
 
 .hero-headline {
-    font-size: clamp(1.65rem, 4.2vw, 3rem);
+    font-size: clamp(1.45rem, 4vw, 2.6rem);
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.08;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .hero-desc {
-    font-size: 0.94rem;
-    color: #a1a1a6;
-    max-width: 420px;
-    margin-bottom: 20px;
+    font-size: 0.86rem;
+    color: #b4bac7;
+    max-width: 400px;
+    margin-bottom: 16px;
 }
 
 .hero-cta {
     display: inline-block;
     background: #ffffff;
-    color: #1d1d1f;
+    color: #111111;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.86rem;
-    padding: 10px 22px;
-    border-radius: 999px;
-}
-
-.hero-svg { width: 190px; height: auto; flex-shrink: 0; }
-
-/* Бенто-сетка баннеров Apple в натуральных оттенках */
-.apple-bento-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-bottom: 36px;
-}
-
-.bento-card {
-    border-radius: 26px;
-    padding: 24px;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-.bento-card:hover { transform: translateY(-2px); }
-
-/* Натуральный титан (теплый графит) */
-.bento-titanium {
-    background: #2c2b29;
-    color: #f5f5f7;
-}
-.bento-titanium p { color: #b5b2ac; }
-
-/* Серебристый алюминий Apple */
-.bento-silver {
-    background: #e8e8ed;
-    color: #1d1d1f;
-}
-.bento-silver p { color: #515154; }
-
-/* Глубокий обсидиан (на всю ширину снизу) */
-.bento-obsidian {
-    background: #1d1d1f;
-    color: #f5f5f7;
-}
-.bento-obsidian p { color: #a1a1a6; }
-
-.bento-wide {
-    grid-column: span 2;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.bento-eyebrow {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    opacity: 0.7;
-    margin-bottom: 6px;
-}
-.bento-card h3 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
-.bento-card p { font-size: 0.86rem; margin-bottom: 14px; }
-.bento-wide p { margin-bottom: 0; }
-.bento-action { font-size: 0.84rem; font-weight: 600; color: #2997ff; }
-.bento-silver .bento-action { color: #0066cc; }
-
-.bento-btn-pill {
-    background: #ffffff;
-    color: #1d1d1f;
-    padding: 9px 18px;
-    border-radius: 999px;
     font-size: 0.82rem;
-    font-weight: 600;
-    white-space: nowrap;
+    padding: 9px 20px;
+    border-radius: 999px;
 }
 
-.bento-titanium-hero { background: #2c2b29; }
+.hero-svg { width: 110px; height: auto; flex-shrink: 0; }
 
-.section-head { margin-bottom: 18px; }
-.section-head h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
-.section-head p { color: var(--subtext); font-size: 0.9rem; }
+/* Стеклянный список разделов как у Mira */
+.glass-list-panel {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 26px;
+    padding: 6px;
+    margin-bottom: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.glass-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.glass-row:hover { background: rgba(128, 128, 128, 0.08); }
+
+.row-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+.icon-blue { background: rgba(0, 113, 227, 0.15); color: #0071e3; }
+.icon-gold { background: rgba(245, 166, 35, 0.16); color: #d98200; }
+.icon-purple { background: rgba(138, 75, 255, 0.15); color: #7c3aed; }
+
+.row-text { flex: 1; }
+.row-title { font-size: 0.96rem; font-weight: 700; }
+.row-sub { font-size: 0.8rem; color: var(--subtext); }
+.row-arrow { font-size: 1.4rem; color: var(--subtext); font-weight: 400; }
+
+.section-head { margin-bottom: 16px; }
+.section-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+.section-head p { color: var(--subtext); font-size: 0.88rem; }
 
 .page-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
-.page-title { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; }
-.page-sub { color: var(--subtext); font-size: 0.9rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+.page-sub { color: var(--subtext); font-size: 0.88rem; }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.product, .glass-panel, .cart-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 24px;
+    padding: 20px;
 }
 
 .product {
-    background: var(--surface);
-    border-radius: 22px;
-    padding: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
 .tag { font-size: 0.72rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
-.title { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 4px; }
-.desc { font-size: 0.85rem; color: var(--subtext); margin-bottom: 16px; }
+.title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.desc { font-size: 0.84rem; color: var(--subtext); margin-bottom: 16px; }
 
 .bottom-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-top: 12px;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--glass-border);
 }
 
-.price { font-size: 1.1rem; font-weight: 700; }
+.price { font-size: 1.08rem; font-weight: 700; }
 
 .apple-btn {
     background: var(--accent);
@@ -292,30 +260,24 @@ body {
 .apple-btn-outline {
     background: transparent;
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--glass-border);
     padding: 8px 16px;
     border-radius: 999px;
     font-size: 0.84rem;
-    font-weight: 500;
     cursor: pointer;
 }
 
-.apple-panel {
-    background: var(--surface);
-    border-radius: 22px;
-    padding: 22px;
-    margin-bottom: 16px;
-}
+.glass-panel { margin-bottom: 16px; }
 .panel-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-.panel-desc { font-size: 0.86rem; color: var(--subtext); margin-bottom: 14px; }
+.panel-desc { font-size: 0.85rem; color: var(--subtext); margin-bottom: 14px; }
 
 input, select {
     width: 100%;
     padding: 12px 14px;
     margin-bottom: 10px;
     border-radius: 14px;
-    border: 1px solid var(--border);
-    background: var(--bg);
+    border: 1px solid var(--glass-border);
+    background: var(--glass-strong);
     color: var(--text);
     font-family: inherit;
     font-size: 0.92rem;
@@ -326,8 +288,6 @@ input, select {
 .btn-row { display: flex; gap: 10px; }
 
 .cart-item {
-    background: var(--surface);
-    border-radius: 18px;
     padding: 14px 18px;
     margin-bottom: 10px;
     display: flex;
@@ -338,12 +298,13 @@ input, select {
 .summary-total { font-size: 1.35rem; font-weight: 700; }
 
 .zavli-card {
-    background: linear-gradient(135deg, #2c2b29 0%, #161617 100%);
+    background: linear-gradient(135deg, #23252c 0%, #111216 100%);
     color: #ffffff;
     border-radius: 26px;
     padding: 26px;
     max-width: 390px;
     margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 .zavli-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
 .zavli-logo { font-weight: 700; letter-spacing: 0.16em; font-size: 0.95rem; }
@@ -351,17 +312,51 @@ input, select {
 .zavli-balance { font-size: 2rem; font-weight: 700; margin-bottom: 22px; }
 .zavli-bottom { display: flex; justify-content: space-between; font-size: 0.76rem; color: #a1a1a6; letter-spacing: 0.08em; }
 
-/* Адаптация для телефонов: баннер компактный, не занимает весь экран */
-@media (max-width: 680px) {
-    .apple-hero-card { padding: 22px 20px; border-radius: 24px; }
-    .hero-inner { flex-direction: row; align-items: center; gap: 12px; }
-    .hero-headline { font-size: 1.45rem; margin-bottom: 6px; }
-    .hero-desc { font-size: 0.82rem; margin-bottom: 14px; }
-    .hero-cta { padding: 8px 16px; font-size: 0.8rem; }
-    .hero-svg { width: 92px; }
+/* Плавающая нижняя стеклянная панель (Liquid Dock как у Mira) */
+.liquid-dock {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    background: var(--dock-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-radius: 999px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    z-index: 100;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
 
-    .apple-bento-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
-    .bento-wide { grid-column: span 1; flex-direction: column; align-items: flex-start; }
-    .bento-card { padding: 20px; border-radius: 22px; }
+.dock-item {
+    background: transparent;
+    border: none;
+    color: var(--subtext);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dock-item.active {
+    background: var(--dock-active);
+    color: var(--accent);
+}
+
+.dock-icon { font-size: 1.05rem; line-height: 1.1; margin-bottom: 2px; }
+.dock-label { font-size: 0.68rem; font-weight: 600; }
+
+@media (max-width: 600px) {
     .filter-bar { grid-template-columns: 1fr; }
+    .glass-hero-card { padding: 22px 20px; }
+    .hero-svg { width: 88px; }
 }
