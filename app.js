@@ -39,16 +39,22 @@ const gamesItems = [
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v2')) || {};
-let savedTheme = localStorage.getItem('zav_theme_v8') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v8')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v8')) || [];
+let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v3')) || {};
+let savedTheme = localStorage.getItem('zav_theme_v9') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v9')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v9')) || [];
 let activeGameFilter = 'all';
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
     const hasRepeats = /(.)\1{3,}/i.test(str);
     return hasVowels && !hasRepeats;
+}
+
+function generateCardDigits(username) {
+    const hash = Math.abs(username.toLowerCase().split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 1024));
+    const last4 = String(hash % 9000 + 1000);
+    return `5536 •••• •••• ${last4}`;
 }
 
 function switchTab(tabName) {
@@ -87,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
         document.getElementById('themeBtn').textContent = isDark ? 'Темная' : 'Светлая';
-        localStorage.setItem('zav_theme_v8', isDark ? 'dark' : 'light');
+        localStorage.setItem('zav_theme_v9', isDark ? 'dark' : 'light');
     });
 
     document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab]').forEach(btn => {
@@ -122,6 +128,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const cat = document.getElementById('pCat').value;
         const title = document.getElementById('pTitle').value.trim();
         const desc = document.getElementById('pDesc').value.trim();
+        const qty = Number(document.getElementById('pQty').value) || 1;
         const price = Number(document.getElementById('pPrice').value);
 
         if (!cat) return alert('Выберите категорию');
@@ -131,59 +138,82 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (desc.length < 10 || desc.length > 80 || !isValidText(desc)) {
             return alert('Введите нормальное описание (от 10 до 80 символов)');
         }
+        if (qty < 1 || qty > 1000) {
+            return alert('Количество должно быть от 1 до 1000 шт.');
+        }
         if (!price || price < 50 || price > 50000) {
             return alert('Цена должна быть от 50 до 50 000 ₽');
         }
 
+        const uniqueId = 'item_' + Date.now();
         const newItem = {
-            id: Date.now(),
+            id: uniqueId,
             seller_id: currentUser.tg_id,
             seller_name: currentUser.username,
             category: cat,
             title: title,
             description: desc,
+            qty: qty,
             price: price
         };
 
+        marketItems.unshift(newItem);
+        localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
+        renderMarket();
+
         try {
-            const payload = {
-                seller_id: currentUser.tg_id,
-                seller_name: currentUser.username,
-                category: cat,
-                title: title,
-                description: desc,
-                price: price
-            };
-            await sbFetch('market_items', { method: 'POST', body: JSON.stringify(payload) });
-            await loadMarketFromCloud();
-        } catch (e) {
-            marketItems.unshift(newItem);
-            localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
-            renderMarket();
-        }
+            await sbFetch('market_items', {
+                method: 'POST',
+                body: JSON.stringify({
+                    seller_id: currentUser.tg_id,
+                    seller_name: currentUser.username,
+                    category: cat,
+                    title: `${title} (${qty} шт.)`,
+                    description: desc,
+                    price: price
+                })
+            });
+        } catch (e) {}
 
         document.getElementById('pCat').value = '';
         document.getElementById('pTitle').value = '';
         document.getElementById('pDesc').value = '';
+        document.getElementById('pQty').value = '';
         document.getElementById('pPrice').value = '';
         document.getElementById('sellFormBox').style.display = 'none';
-        alert('Объявление опубликовано в Market!');
+        alert('Объявление опубликовано!');
     });
 
-    // Смена аватарки из галереи
-    document.getElementById('avatarFileInput').addEventListener('change', (e) => {
+    // Открытие выбора фото по клику на кружок или кнопку «Изменить фото»
+    const fileInput = document.getElementById('avatarFileInput');
+    document.getElementById('avatarClickBox').addEventListener('click', () => fileInput.click());
+    document.getElementById('changeAvatarBtn').addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file || !currentUser) return;
+
         const reader = new FileReader();
-        reader.onload = () => {
-            const key = currentUser.username.toLowerCase();
-            currentUser.avatar = reader.result;
-            if (savedAccounts[key]) {
-                savedAccounts[key].user.avatar = reader.result;
-                localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
-            }
-            localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
-            showProfile(currentUser);
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 200;
+                canvas.height = 200;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, 200, 200);
+                const compressedAvatar = canvas.toDataURL('image/jpeg', 0.8);
+
+                const key = currentUser.username.toLowerCase();
+                currentUser.avatar = compressedAvatar;
+                if (savedAccounts[key]) {
+                    savedAccounts[key].user.avatar = compressedAvatar;
+                    localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
+                }
+                localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+                showProfile(currentUser);
+            };
+            img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
     });
@@ -203,7 +233,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         savedAccounts[key].password = newP;
-        localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
+        localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
         document.getElementById('oldPassInput').value = '';
         document.getElementById('newPassInput').value = '';
         alert('Пароль успешно изменен!');
@@ -215,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return alert('Введите сумму от 10 до 100 000 ₽');
         }
         document.getElementById('customAmountInput').value = '';
-        alert(`Заявка на пополнение карты Zavli на ${amount.toLocaleString('ru-RU')} ₽ создана для @${currentUser.username}.\n\nОжидается оплата по СБП.`);
+        alert(`Заявка на пополнение карты на ${amount.toLocaleString('ru-RU')} ₽ создана для @${currentUser.username}.\n\nОжидается оплата по СБП.`);
     });
 
     document.getElementById('checkoutBtn').addEventListener('click', async () => {
@@ -224,7 +254,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const bal = currentUser.balance || 0;
 
         if (bal < total) {
-            return alert(`Недостаточно средств на карте Zavli. Пополните счет через СБП на ${(total - bal).toLocaleString('ru-RU')} ₽`);
+            return alert(`Недостаточно средств на карте. Пополните счет через СБП на ${(total - bal).toLocaleString('ru-RU')} ₽`);
         }
 
         const recipient = prompt('Введите Telegram @username или игровой ID получателя:', '@' + currentUser.username);
@@ -256,7 +286,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -281,9 +311,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentUser = savedAccounts[key].user;
         } else {
             const fakeId = Math.abs(key.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
-            const newUser = { tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0, avatar: '' };
+            const newUser = {
+                tg_id: fakeId,
+                username: rawNick,
+                first_name: rawNick,
+                balance: 0,
+                avatar: '',
+                cardNumber: generateCardDigits(rawNick)
+            };
             savedAccounts[key] = { password: pass, user: newUser };
-            localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
+            localStorage.setItem('zav_accounts_v3', JSON.stringify(savedAccounts));
             currentUser = newUser;
 
             try {
@@ -314,22 +351,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 async function loadMarketFromCloud() {
     try {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
-        if (data) {
+        if (data && data.length > 0) {
             marketItems = data;
-            localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
         }
     } catch (e) {}
     renderMarket();
 }
 
-async function deleteMarketItem(itemId) {
+function deleteMarketItem(itemId) {
     if (!confirm('Снять это объявление с продажи?')) return;
-    try {
-        await sbFetch(`market_items?id=eq.${itemId}`, { method: 'DELETE' });
-    } catch (e) {}
-    marketItems = marketItems.filter(i => i.id !== itemId);
-    localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
+    marketItems = marketItems.filter(i => String(i.id) !== String(itemId));
+    localStorage.setItem('zav_market_v9', JSON.stringify(marketItems));
     renderMarket();
+    sbFetch(`market_items?id=eq.${itemId}`, { method: 'DELETE' }).catch(() => {});
 }
 
 function renderShop() {
@@ -369,10 +404,11 @@ function renderMarket() {
 
     filtered.forEach(item => {
         const isOwner = currentUser && item.seller_name && item.seller_name.toLowerCase() === currentUser.username.toLowerCase();
+        const qtyBadge = item.qty ? ` • В наличии: ${item.qty} шт.` : '';
         container.appendChild(createProductCard({
             id: item.id,
             title: item.title,
-            cat: item.category,
+            cat: item.category + qtyBadge,
             desc: item.description,
             price: item.price,
             seller: item.seller_name,
@@ -385,8 +421,8 @@ function createProductCard(item) {
     const card = document.createElement('div');
     card.className = 'product';
     const actionHtml = item.isOwner
-        ? `<button class="danger-btn remove-lot-btn">Снять</button>`
-        : `<button class="apple-btn add-cart-btn">В корзину</button>`;
+        ? `<button type="button" class="danger-btn remove-lot-btn">Снять</button>`
+        : `<button type="button" class="apple-btn add-cart-btn">В корзину</button>`;
 
     card.innerHTML = `
         <div>
@@ -405,7 +441,7 @@ function createProductCard(item) {
     } else {
         card.querySelector('.add-cart-btn').addEventListener('click', () => {
             cart.push({ title: item.title, price: item.price });
-            localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
             updateCartUI();
         });
     }
@@ -437,11 +473,11 @@ function updateCartUI() {
                 <div class="title" style="margin-bottom:2px; font-size:1.05rem;">${item.title}</div>
                 <div class="price" style="font-size:0.9rem; color:var(--subtext);">${item.price.toLocaleString('ru-RU')} ₽</div>
             </div>
-            <button class="apple-btn-outline remove-btn">Удалить</button>
+            <button type="button" class="apple-btn-outline remove-btn">Удалить</button>
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v9', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
@@ -455,8 +491,12 @@ function updateBalanceUI() {
     const bal = currentUser ? (currentUser.balance || 0) : 0;
     document.getElementById('balanceText').textContent = bal.toLocaleString('ru-RU') + ' ₽';
     const holder = document.getElementById('cardHolderText');
+    const num = document.getElementById('cardNumberText');
     if (holder) {
-        holder.textContent = currentUser ? `ZAVLI • @${currentUser.username}` : 'ZAVLI';
+        holder.textContent = currentUser ? `@${currentUser.username}` : 'ГОСТЬ';
+    }
+    if (num) {
+        num.textContent = currentUser ? (currentUser.cardNumber || generateCardDigits(currentUser.username)) : '5536 •••• •••• 0000';
     }
 }
 
