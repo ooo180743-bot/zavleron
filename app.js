@@ -39,10 +39,10 @@ const gamesItems = [
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v1')) || {};
-let savedTheme = localStorage.getItem('zav_theme_v7') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v7')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v7')) || [];
+let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v2')) || {};
+let savedTheme = localStorage.getItem('zav_theme_v8') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v8')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v8')) || [];
 let activeGameFilter = 'all';
 
 function isValidText(str) {
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         try {
             const fresh = await sbFetch(`users?tg_id=eq.${currentUser.tg_id}&select=*`);
             if (fresh && fresh.length > 0) {
-                currentUser = fresh[0];
+                currentUser.balance = fresh[0].balance;
                 localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
             }
         } catch (e) {}
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
         document.getElementById('themeBtn').textContent = isDark ? 'Темная' : 'Светлая';
-        localStorage.setItem('zav_theme_v7', isDark ? 'dark' : 'light');
+        localStorage.setItem('zav_theme_v8', isDark ? 'dark' : 'light');
     });
 
     document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab]').forEach(btn => {
@@ -136,6 +136,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         const newItem = {
+            id: Date.now(),
             seller_id: currentUser.tg_id,
             seller_name: currentUser.username,
             category: cat,
@@ -145,11 +146,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
 
         try {
-            await sbFetch('market_items', { method: 'POST', body: JSON.stringify(newItem) });
+            const payload = {
+                seller_id: currentUser.tg_id,
+                seller_name: currentUser.username,
+                category: cat,
+                title: title,
+                description: desc,
+                price: price
+            };
+            await sbFetch('market_items', { method: 'POST', body: JSON.stringify(payload) });
             await loadMarketFromCloud();
         } catch (e) {
             marketItems.unshift(newItem);
-            localStorage.setItem('zav_market_v7', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
             renderMarket();
         }
 
@@ -159,6 +168,45 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('pPrice').value = '';
         document.getElementById('sellFormBox').style.display = 'none';
         alert('Объявление опубликовано в Market!');
+    });
+
+    // Смена аватарки из галереи
+    document.getElementById('avatarFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || !currentUser) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const key = currentUser.username.toLowerCase();
+            currentUser.avatar = reader.result;
+            if (savedAccounts[key]) {
+                savedAccounts[key].user.avatar = reader.result;
+                localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
+            }
+            localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+            showProfile(currentUser);
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Смена пароля
+    document.getElementById('changePassBtn').addEventListener('click', () => {
+        if (!currentUser) return;
+        const oldP = document.getElementById('oldPassInput').value.trim();
+        const newP = document.getElementById('newPassInput').value.trim();
+        const key = currentUser.username.toLowerCase();
+
+        if (!savedAccounts[key] || savedAccounts[key].password !== oldP) {
+            return alert('Текущий пароль введен неверно');
+        }
+        if (newP.length < 6) {
+            return alert('Новый пароль должен быть не короче 6 символов');
+        }
+
+        savedAccounts[key].password = newP;
+        localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
+        document.getElementById('oldPassInput').value = '';
+        document.getElementById('newPassInput').value = '';
+        alert('Пароль успешно изменен!');
     });
     document.getElementById('addFundsBtn').addEventListener('click', () => {
         if (!currentUser) return alert('Сначала войдите в разделе «Профиль»');
@@ -208,7 +256,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -233,15 +281,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             currentUser = savedAccounts[key].user;
         } else {
             const fakeId = Math.abs(key.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
-            const newUser = { tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0 };
+            const newUser = { tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0, avatar: '' };
             savedAccounts[key] = { password: pass, user: newUser };
-            localStorage.setItem('zav_accounts_v1', JSON.stringify(savedAccounts));
+            localStorage.setItem('zav_accounts_v2', JSON.stringify(savedAccounts));
             currentUser = newUser;
 
             try {
                 await sbFetch('users', {
                     method: 'POST',
-                    body: JSON.stringify(newUser)
+                    body: JSON.stringify({ tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0 })
                 });
             } catch (e) {}
         }
@@ -250,6 +298,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('userPassInput').value = '';
         showProfile(currentUser);
         updateBalanceUI();
+        renderMarket();
     });
 
     document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -258,6 +307,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('loginView').style.display = 'block';
         document.getElementById('userView').style.display = 'none';
         updateBalanceUI();
+        renderMarket();
     });
 });
 
@@ -266,9 +316,19 @@ async function loadMarketFromCloud() {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
         if (data) {
             marketItems = data;
-            localStorage.setItem('zav_market_v7', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
         }
     } catch (e) {}
+    renderMarket();
+}
+
+async function deleteMarketItem(itemId) {
+    if (!confirm('Снять это объявление с продажи?')) return;
+    try {
+        await sbFetch(`market_items?id=eq.${itemId}`, { method: 'DELETE' });
+    } catch (e) {}
+    marketItems = marketItems.filter(i => i.id !== itemId);
+    localStorage.setItem('zav_market_v8', JSON.stringify(marketItems));
     renderMarket();
 }
 
@@ -308,12 +368,15 @@ function renderMarket() {
     }
 
     filtered.forEach(item => {
+        const isOwner = currentUser && item.seller_name && item.seller_name.toLowerCase() === currentUser.username.toLowerCase();
         container.appendChild(createProductCard({
+            id: item.id,
             title: item.title,
             cat: item.category,
             desc: item.description,
             price: item.price,
-            seller: item.seller_name
+            seller: item.seller_name,
+            isOwner: isOwner
         }));
     });
 }
@@ -321,6 +384,10 @@ function renderMarket() {
 function createProductCard(item) {
     const card = document.createElement('div');
     card.className = 'product';
+    const actionHtml = item.isOwner
+        ? `<button class="danger-btn remove-lot-btn">Снять</button>`
+        : `<button class="apple-btn add-cart-btn">В корзину</button>`;
+
     card.innerHTML = `
         <div>
             <div class="tag">${item.cat}${item.seller ? ' • @' + item.seller : ''}</div>
@@ -329,14 +396,19 @@ function createProductCard(item) {
         </div>
         <div class="bottom-row">
             <span class="price">${item.price.toLocaleString('ru-RU')} ₽</span>
-            <button class="apple-btn add-cart-btn">В корзину</button>
+            ${actionHtml}
         </div>
     `;
-    card.querySelector('.add-cart-btn').addEventListener('click', () => {
-        cart.push({ title: item.title, price: item.price });
-        localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
-        updateCartUI();
-    });
+
+    if (item.isOwner) {
+        card.querySelector('.remove-lot-btn').addEventListener('click', () => deleteMarketItem(item.id));
+    } else {
+        card.querySelector('.add-cart-btn').addEventListener('click', () => {
+            cart.push({ title: item.title, price: item.price });
+            localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
+            updateCartUI();
+        });
+    }
     return card;
 }
 
@@ -369,7 +441,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v8', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
@@ -382,10 +454,25 @@ function updateCartUI() {
 function updateBalanceUI() {
     const bal = currentUser ? (currentUser.balance || 0) : 0;
     document.getElementById('balanceText').textContent = bal.toLocaleString('ru-RU') + ' ₽';
+    const holder = document.getElementById('cardHolderText');
+    if (holder) {
+        holder.textContent = currentUser ? `ZAVLI • @${currentUser.username}` : 'ZAVLI';
+    }
 }
 
 function showProfile(user) {
     document.getElementById('displayUser').textContent = '@' + user.username;
+    const img = document.getElementById('userAvatarImg');
+    const letter = document.getElementById('userAvatarLetter');
+    if (user.avatar) {
+        img.src = user.avatar;
+        img.style.display = 'block';
+        letter.style.display = 'none';
+    } else {
+        img.style.display = 'none';
+        letter.style.display = 'block';
+        letter.textContent = user.username.charAt(0).toUpperCase();
+    }
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('userView').style.display = 'block';
 }
