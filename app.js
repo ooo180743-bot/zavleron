@@ -37,9 +37,9 @@ const gamesItems = [
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedTheme = localStorage.getItem('zav_theme_v4') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v4')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v4')) || [];
+let savedTheme = localStorage.getItem('zav_theme_v5') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v5')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v5')) || [];
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
@@ -49,9 +49,9 @@ function isValidText(str) {
 
 function switchTab(tabName) {
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.pill-btn[data-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tg-pill[data-tab]').forEach(b => b.classList.remove('active'));
     const target = document.getElementById('tab-' + tabName);
-    const btn = document.querySelector(`.pill-btn[data-tab="${tabName}"]`);
+    const btn = document.querySelector(`.tg-pill[data-tab="${tabName}"]`);
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -96,15 +96,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('themeBtn').addEventListener('click', () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
-        document.getElementById('themeBtn').textContent = isDark ? 'Тема: Темная' : 'Тема: Светлая';
-        localStorage.setItem('zav_theme_v4', isDark ? 'dark' : 'light');
+        document.getElementById('themeBtn').textContent = isDark ? 'Тема: Темная' : 'Тема';
+        localStorage.setItem('zav_theme_v5', isDark ? 'dark' : 'light');
     });
 
-    document.querySelectorAll('.pill-btn[data-tab]').forEach(btn => {
+    document.querySelectorAll('.tg-pill[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
-    document.querySelectorAll('.promo-card[data-jump]').forEach(card => {
+    document.querySelectorAll('.bento-card[data-jump]').forEach(card => {
         card.addEventListener('click', () => switchTab(card.getAttribute('data-jump')));
     });
 
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             await loadMarketFromCloud();
         } catch (e) {
             marketItems.unshift(newItem);
-            localStorage.setItem('zav_market_v4', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v5', JSON.stringify(marketItems));
             renderMarket();
         }
 
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -246,7 +246,7 @@ async function loadMarketFromCloud() {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
         if (data) {
             marketItems = data;
-            localStorage.setItem('zav_market_v4', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v5', JSON.stringify(marketItems));
         }
     } catch (e) {}
     renderMarket();
@@ -311,7 +311,7 @@ function createProductCard(item) {
     `;
     card.querySelector('.add-cart-btn').addEventListener('click', () => {
         cart.push({ title: item.title, price: item.price });
-        localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
         updateCartUI();
     });
     return card;
@@ -323,7 +323,7 @@ function updateCartUI() {
     const summary = document.getElementById('cartSummary');
     const totalEl = document.getElementById('cartTotal');
 
-    badge.textContent = cart.length > 0 ? `(${cart.length})` : '';
+    badge.textContent = cart.length;
     list.innerHTML = '';
 
     if (cart.length === 0) {
@@ -346,7 +346,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v4', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
@@ -366,4 +366,3 @@ function showProfile(user) {
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('userView').style.display = 'block';
 }
-
