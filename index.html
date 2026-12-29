@@ -8,22 +8,20 @@
 </head>
 <body>
 
-    <header class="tg-tabs-header">
-        <div class="tg-tabs-scroll" id="navPills">
-            <button class="tg-pill active" data-tab="shop">Магазин <span class="pill-count">9</span></button>
-            <button class="tg-pill" data-tab="market">Market</button>
-            <button class="tg-pill" data-tab="games">Игры <span class="pill-count">6</span></button>
-            <button class="tg-pill" data-tab="cart">Корзина <span class="pill-count" id="cartBadge">0</span></button>
-            <button class="tg-pill" data-tab="card">Карта</button>
-            <button class="tg-pill" data-tab="profile">Профиль</button>
-            <button class="tg-pill" id="themeBtn">Тема</button>
+    <header class="glass-top-bar">
+        <div class="top-bar-inner">
+            <div class="top-brand">ZAVLERON</div>
+            <div class="top-actions">
+                <button class="glass-pill" data-tab="cart">Корзина <span class="pill-count" id="cartBadge">0</span></button>
+                <button class="glass-pill" id="themeBtn">Тема</button>
+            </div>
         </div>
     </header>
 
     <main>
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
-                <div class="apple-hero-card">
+                <div class="glass-hero-card">
                     <div class="hero-inner">
                         <div class="hero-left">
                             <div class="hero-kicker">ZAVLERON</div>
@@ -41,26 +39,30 @@
                     </div>
                 </div>
 
-                <div class="apple-bento-grid">
-                    <div class="bento-card bento-titanium" data-jump="games">
-                        <div class="bento-eyebrow">ZAVLERON GAMING</div>
-                        <h3>Игры и валюта</h3>
-                        <p>Robux, Гемы и UC. Мгновенная доставка по ID.</p>
-                        <span class="bento-action">Открыть каталог →</span>
-                    </div>
-                    <div class="bento-card bento-silver" data-jump="market">
-                        <div class="bento-eyebrow">P2P ПЛОЩАДКА</div>
-                        <h3>Market</h3>
-                        <p>Предложения от проверенных продавцов без посредников.</p>
-                        <span class="bento-action">Смотреть лоты →</span>
-                    </div>
-                    <div class="bento-card bento-obsidian bento-wide" data-jump="card">
-                        <div>
-                            <div class="bento-eyebrow">ZAVLI PAY</div>
-                            <h3>Единая карта Zavli</h3>
-                            <p>Пополняйте баланс через СБП и оплачивайте любые покупки в один клик.</p>
+                <div class="glass-list-panel">
+                    <div class="glass-row" data-jump="games">
+                        <div class="row-icon icon-blue">✦</div>
+                        <div class="row-text">
+                            <div class="row-title">Игры и игровая валюта</div>
+                            <div class="row-sub">Robux, Гемы, UC • Мгновенно по ID</div>
                         </div>
-                        <span class="bento-btn-pill">Перейти к карте</span>
+                        <div class="row-arrow">›</div>
+                    </div>
+                    <div class="glass-row" data-jump="market">
+                        <div class="row-icon icon-gold">✦</div>
+                        <div class="row-text">
+                            <div class="row-title">P2P Market</div>
+                            <div class="row-sub">Предложения от проверенных продавцов</div>
+                        </div>
+                        <div class="row-arrow">›</div>
+                    </div>
+                    <div class="glass-row" data-jump="card">
+                        <div class="row-icon icon-purple">✦</div>
+                        <div class="row-text">
+                            <div class="row-title">Карта Zavli Pay</div>
+                            <div class="row-sub">Пополнение через СБП без комиссий</div>
+                        </div>
+                        <div class="row-arrow">›</div>
                     </div>
                 </div>
 
@@ -87,7 +89,7 @@
                     <input type="number" id="maxPriceInput" placeholder="Макс. цена (₽)">
                 </div>
 
-                <div class="apple-panel" id="sellFormBox" style="display: none;">
+                <div class="glass-panel" id="sellFormBox" style="display: none;">
                     <div class="panel-title">Новое объявление</div>
                     <select id="pCat">
                         <option value="">Выберите категорию...</option>
@@ -109,7 +111,7 @@
 
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
-                <div class="apple-hero-card bento-titanium-hero">
+                <div class="glass-hero-card">
                     <div class="hero-kicker">ZAVLERON GAMING</div>
                     <h1 class="hero-headline">Игры. Быстро и честно.</h1>
                     <p class="hero-desc" style="margin-bottom:0;">Пополнение популярных игр по нику или ID.</p>
@@ -124,7 +126,7 @@
                     <h1 class="page-title">Корзина</h1>
                 </div>
                 <div id="cartList"></div>
-                <div class="apple-panel" id="cartSummary" style="display: none;">
+                <div class="glass-panel" id="cartSummary" style="display: none;">
                     <div class="summary-row">
                         <span>Итого к оплате</span>
                         <span class="summary-total" id="cartTotal">0 ₽</span>
@@ -150,7 +152,7 @@
                         <span>ZAVLERON PAY</span>
                     </div>
                 </div>
-                <div class="apple-panel">
+                <div class="glass-panel">
                     <div class="panel-title">Пополнение через СБП</div>
                     <p class="panel-desc">Введите сумму от 10 до 100 000 ₽ для формирования счета на оплату.</p>
                     <input type="number" id="customAmountInput" placeholder="Сумма пополнения (₽)">
@@ -164,13 +166,13 @@
                 <div class="page-head">
                     <h1 class="page-title">Профиль</h1>
                 </div>
-                <div class="apple-panel" id="loginView">
+                <div class="glass-panel" id="loginView">
                     <div class="panel-title">Авторизация</div>
                     <p class="panel-desc">Введите ваш Telegram @username для входа в систему:</p>
                     <input type="text" id="userNameInput" placeholder="Ваш @username в Telegram">
                     <button class="apple-btn full-width" id="loginBtn">Войти</button>
                 </div>
-                <div class="apple-panel" id="userView" style="display: none;">
+                <div class="glass-panel" id="userView" style="display: none;">
                     <div class="panel-title" id="displayUser">@user</div>
                     <p class="panel-desc">Статус: Верифицированный аккаунт</p>
                     <button class="apple-btn-outline full-width" id="logoutBtn">Выйти</button>
@@ -178,6 +180,29 @@
             </div>
         </section>
     </main>
+
+    <nav class="liquid-dock">
+        <button class="dock-item active" data-tab="shop">
+            <span class="dock-icon">❖</span>
+            <span class="dock-label">Магазин</span>
+        </button>
+        <button class="dock-item" data-tab="market">
+            <span class="dock-icon">◈</span>
+            <span class="dock-label">Market</span>
+        </button>
+        <button class="dock-item" data-tab="games">
+            <span class="dock-icon">✦</span>
+            <span class="dock-label">Игры</span>
+        </button>
+        <button class="dock-item" data-tab="card">
+            <span class="dock-icon">▣</span>
+            <span class="dock-label">Карта</span>
+        </button>
+        <button class="dock-item" data-tab="profile">
+            <span class="dock-icon">◉</span>
+            <span class="dock-label">Профиль</span>
+        </button>
+    </nav>
 
     <script src="app.js"></script>
 </body>
