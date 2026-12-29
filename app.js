@@ -30,16 +30,20 @@ const officialShopItems = [
 const gamesItems = [
     { id: 'g1', title: '400 Robux', cat: 'Roblox', desc: 'Зачисление по нику или геймпассу.', price: 499 },
     { id: 'g2', title: '800 Robux', cat: 'Roblox', desc: 'Зачисление по нику или геймпассу.', price: 980 },
-    { id: 'g3', title: '80 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 479 },
-    { id: 'g4', title: '170 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 949 },
-    { id: 'g5', title: '325 UC', cat: 'PUBG Mobile', desc: 'Мгновенная доставка по Player ID.', price: 459 },
-    { id: 'g6', title: '300 Кристаллов Сотворения', cat: 'Genshin Impact', desc: 'Пополнение по UID без входа в аккаунт.', price: 449 }
+    { id: 'g3', title: 'Minecraft Java & Bedrock', cat: 'Minecraft', desc: 'Лицензионный ключ активации.', price: 1890 },
+    { id: 'g4', title: '1720 Minecoins', cat: 'Minecraft', desc: 'Код пополнения для Minecraft Marketplace.', price: 790 },
+    { id: 'g5', title: '80 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 479 },
+    { id: 'g6', title: '170 Гемов', cat: 'Brawl Stars', desc: 'Официальное пополнение по Supercell ID.', price: 949 },
+    { id: 'g7', title: '325 UC', cat: 'PUBG Mobile', desc: 'Мгновенная доставка по Player ID.', price: 459 },
+    { id: 'g8', title: '660 UC', cat: 'PUBG Mobile', desc: 'Мгновенная доставка по Player ID.', price: 899 }
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedTheme = localStorage.getItem('zav_theme_v6') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v6')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v6')) || [];
+let savedAccounts = JSON.parse(localStorage.getItem('zav_accounts_v1')) || {};
+let savedTheme = localStorage.getItem('zav_theme_v7') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v7')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v7')) || [];
+let activeGameFilter = 'all';
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
@@ -55,20 +59,6 @@ function switchTab(tabName) {
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-async function loginOrRegisterUser(tgId, username, firstName) {
-    try {
-        const existing = await sbFetch(`users?tg_id=eq.${tgId}&select=*`);
-        if (existing && existing.length > 0) return existing[0];
-        const created = await sbFetch('users', {
-            method: 'POST',
-            body: JSON.stringify({ tg_id: tgId, username, first_name: firstName, balance: 0 })
-        });
-        return created && created[0] ? created[0] : { tg_id: tgId, username, first_name: firstName, balance: 0 };
-    } catch (e) {
-        return { tg_id: tgId, username, first_name: firstName, balance: 0 };
-    }
 }
 document.addEventListener('DOMContentLoaded', async () => {
     renderShop();
@@ -97,15 +87,20 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
         document.getElementById('themeBtn').textContent = isDark ? 'Темная' : 'Светлая';
-        localStorage.setItem('zav_theme_v6', isDark ? 'dark' : 'light');
+        localStorage.setItem('zav_theme_v7', isDark ? 'dark' : 'light');
     });
 
     document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
-    document.querySelectorAll('.glass-row[data-jump]').forEach(row => {
-        row.addEventListener('click', () => switchTab(row.getAttribute('data-jump')));
+    document.querySelectorAll('.cat-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            activeGameFilter = chip.getAttribute('data-game');
+            renderGames();
+        });
     });
 
     document.getElementById('searchInput').addEventListener('input', renderMarket);
@@ -154,7 +149,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             await loadMarketFromCloud();
         } catch (e) {
             marketItems.unshift(newItem);
-            localStorage.setItem('zav_market_v6', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v7', JSON.stringify(marketItems));
             renderMarket();
         }
 
@@ -213,7 +208,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -221,13 +216,38 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('loginBtn').addEventListener('click', async () => {
         const rawNick = document.getElementById('userNameInput').value.trim().replace(/^@/, '');
+        const pass = document.getElementById('userPassInput').value.trim();
+
         if (rawNick.length < 3 || !isValidText(rawNick)) {
-            return alert('Введите корректный Telegram @username (от 3 символов, без случайного набора букв)');
+            return alert('Введите корректный Telegram @username (от 3 символов)');
+        }
+        if (pass.length < 6) {
+            return alert('Пароль должен содержать минимум 6 символов');
         }
 
-        const fakeId = Math.abs(rawNick.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
-        currentUser = await loginOrRegisterUser(fakeId, rawNick, rawNick);
+        const key = rawNick.toLowerCase();
+        if (savedAccounts[key]) {
+            if (savedAccounts[key].password !== pass) {
+                return alert('Неверный пароль для этого аккаунта');
+            }
+            currentUser = savedAccounts[key].user;
+        } else {
+            const fakeId = Math.abs(key.split('').reduce((a, b) => ((a << 5) - a) + b.charCodeAt(0), 0));
+            const newUser = { tg_id: fakeId, username: rawNick, first_name: rawNick, balance: 0 };
+            savedAccounts[key] = { password: pass, user: newUser };
+            localStorage.setItem('zav_accounts_v1', JSON.stringify(savedAccounts));
+            currentUser = newUser;
+
+            try {
+                await sbFetch('users', {
+                    method: 'POST',
+                    body: JSON.stringify(newUser)
+                });
+            } catch (e) {}
+        }
+
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
+        document.getElementById('userPassInput').value = '';
         showProfile(currentUser);
         updateBalanceUI();
     });
@@ -246,7 +266,7 @@ async function loadMarketFromCloud() {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
         if (data) {
             marketItems = data;
-            localStorage.setItem('zav_market_v6', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v7', JSON.stringify(marketItems));
         }
     } catch (e) {}
     renderMarket();
@@ -262,7 +282,10 @@ function renderGames() {
     const container = document.getElementById('gamesCatalog');
     if (!container) return;
     container.innerHTML = '';
-    gamesItems.forEach(item => container.appendChild(createProductCard(item)));
+    const filtered = activeGameFilter === 'all'
+        ? gamesItems
+        : gamesItems.filter(item => item.cat === activeGameFilter);
+    filtered.forEach(item => container.appendChild(createProductCard(item)));
 }
 
 function renderMarket() {
@@ -311,7 +334,7 @@ function createProductCard(item) {
     `;
     card.querySelector('.add-cart-btn').addEventListener('click', () => {
         cart.push({ title: item.title, price: item.price });
-        localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
         updateCartUI();
     });
     return card;
@@ -346,7 +369,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v7', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
