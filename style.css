@@ -1,27 +1,25 @@
 :root {
-    --bg: #eef2f7;
-    --bg-gradient: radial-gradient(circle at 20% 0%, #dce7ff 0%, #eef2f7 55%, #e5eaf2 100%);
-    --glass: rgba(255, 255, 255, 0.65);
-    --glass-strong: rgba(255, 255, 255, 0.82);
-    --glass-border: rgba(255, 255, 255, 0.7);
+    --bg: #f5f5f7;
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(0, 0, 0, 0.08);
     --text: #1d1d1f;
-    --subtext: #636366;
+    --subtext: #6e6e73;
     --accent: #0071e3;
-    --dock-bg: rgba(255, 255, 255, 0.72);
-    --dock-active: rgba(0, 113, 227, 0.14);
+    --dock-bg: rgba(255, 255, 255, 0.82);
+    --dock-active: rgba(0, 113, 227, 0.12);
 }
 
 body.dark {
-    --bg: #0b0d12;
-    --bg-gradient: radial-gradient(circle at 50% 0%, #1a2436 0%, #0b0d12 60%, #07080b 100%);
-    --glass: rgba(30, 34, 44, 0.58);
-    --glass-strong: rgba(36, 40, 52, 0.78);
-    --glass-border: rgba(255, 255, 255, 0.14);
+    --bg: #000000;
+    --glass: rgba(28, 28, 30, 0.72);
+    --glass-strong: rgba(38, 38, 42, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.12);
     --text: #f5f5f7;
     --subtext: #98989d;
-    --accent: #3898ff;
-    --dock-bg: rgba(28, 32, 42, 0.76);
-    --dock-active: rgba(56, 152, 255, 0.22);
+    --accent: #2997ff;
+    --dock-bg: rgba(28, 28, 30, 0.84);
+    --dock-active: rgba(41, 151, 255, 0.2);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,15 +28,12 @@ html { scroll-behavior: smooth; }
 body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
-    background-image: var(--bg-gradient);
-    background-attachment: fixed;
     color: var(--text);
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
 }
 
-/* Верхняя компактная панель (только логотип + Корзина и Тема) */
 .glass-top-bar {
     position: sticky;
     top: 0;
@@ -60,10 +55,7 @@ body {
     letter-spacing: 0.16em;
 }
 
-.top-actions {
-    display: flex;
-    gap: 8px;
-}
+.top-actions { display: flex; gap: 8px; }
 
 .glass-pill {
     display: inline-flex;
@@ -79,7 +71,6 @@ body {
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .pill-count {
@@ -93,108 +84,60 @@ body {
 .content-wrap {
     max-width: 980px;
     margin: 0 auto;
-    padding: 4px 16px 110px;
+    padding: 6px 16px 110px;
 }
 
-.tab-content { display: none; animation: fadeIn 0.22s ease; }
+.tab-content { display: none; animation: fadeIn 0.2s ease; }
 .tab-content.active { display: block; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Главный баннер */
-.glass-hero-card {
-    background: linear-gradient(135deg, #16181d 0%, #232733 100%);
-    color: #ffffff;
-    border-radius: 28px;
-    padding: 28px 26px;
-    margin-bottom: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+/* Карточка новостей канала */
+.news-card {
+    border-left: 3px solid var(--accent);
 }
-
-.hero-inner {
+.news-header {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 16px;
-}
-
-.hero-kicker {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: #8e95a5;
-    margin-bottom: 6px;
-}
-
-.hero-headline {
-    font-size: clamp(1.45rem, 4vw, 2.6rem);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    align-items: center;
     margin-bottom: 8px;
 }
-
-.hero-desc {
-    font-size: 0.86rem;
-    color: #b4bac7;
-    max-width: 400px;
-    margin-bottom: 16px;
+.news-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent);
 }
+.news-date { font-size: 0.75rem; color: var(--subtext); }
+.news-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.news-body { font-size: 0.88rem; color: var(--subtext); line-height: 1.5; }
 
-.hero-cta {
-    display: inline-block;
-    background: #ffffff;
-    color: #111111;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.82rem;
-    padding: 9px 20px;
-    border-radius: 999px;
+/* Переключатель отделов в Играх */
+.game-cats-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scrollbar-width: none;
 }
+.game-cats-bar::-webkit-scrollbar { display: none; }
 
-.hero-svg { width: 110px; height: auto; flex-shrink: 0; }
-
-/* Стеклянный список разделов как у Mira */
-.glass-list-panel {
+.cat-chip {
     background: var(--glass);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-radius: 26px;
-    padding: 6px;
-    margin-bottom: 28px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.glass-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: 20px;
+    color: var(--text);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease;
-}
-.glass-row:hover { background: rgba(128, 128, 128, 0.08); }
-
-.row-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
+    white-space: nowrap;
     flex-shrink: 0;
 }
-.icon-blue { background: rgba(0, 113, 227, 0.15); color: #0071e3; }
-.icon-gold { background: rgba(245, 166, 35, 0.16); color: #d98200; }
-.icon-purple { background: rgba(138, 75, 255, 0.15); color: #7c3aed; }
-
-.row-text { flex: 1; }
-.row-title { font-size: 0.96rem; font-weight: 700; }
-.row-sub { font-size: 0.8rem; color: var(--subtext); }
-.row-arrow { font-size: 1.4rem; color: var(--subtext); font-weight: 400; }
+.cat-chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: transparent;
+}
 
 .section-head { margin-bottom: 16px; }
 .section-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -207,7 +150,7 @@ body {
     gap: 12px;
     margin-bottom: 16px;
 }
-.page-title { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+.page-title { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; }
 .page-sub { color: var(--subtext); font-size: 0.88rem; }
 
 .grid {
@@ -221,16 +164,11 @@ body {
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border-radius: 24px;
+    border-radius: 22px;
     padding: 20px;
 }
 
-.product {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
+.product { display: flex; flex-direction: column; justify-content: space-between; }
 .tag { font-size: 0.72rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
 .title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
 .desc { font-size: 0.84rem; color: var(--subtext); margin-bottom: 16px; }
@@ -242,7 +180,6 @@ body {
     padding-top: 12px;
     border-top: 1px solid var(--glass-border);
 }
-
 .price { font-size: 1.08rem; font-weight: 700; }
 
 .apple-btn {
@@ -312,10 +249,10 @@ input, select {
 .zavli-balance { font-size: 2rem; font-weight: 700; margin-bottom: 22px; }
 .zavli-bottom { display: flex; justify-content: space-between; font-size: 0.76rem; color: #a1a1a6; letter-spacing: 0.08em; }
 
-/* Плавающая нижняя стеклянная панель (Liquid Dock как у Mira) */
+/* Нижний док с векторными SVG-иконками */
 .liquid-dock {
     position: fixed;
-    bottom: 16px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     width: calc(100% - 24px);
@@ -330,7 +267,7 @@ input, select {
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
     z-index: 100;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
 }
 
 .dock-item {
@@ -346,17 +283,303 @@ input, select {
     cursor: pointer;
     transition: all 0.2s ease;
 }
-
-.dock-item.active {
-    background: var(--dock-active);
-    color: var(--accent);
-}
-
-.dock-icon { font-size: 1.05rem; line-height: 1.1; margin-bottom: 2px; }
+.dock-item.active { background: var(--dock-active); color: var(--accent); }
+.dock-svg { width: 20px; height: 20px; margin-bottom: 3px; }
 .dock-label { font-size: 0.68rem; font-weight: 600; }
 
 @media (max-width: 600px) {
     .filter-bar { grid-template-columns: 1fr; }
-    .glass-hero-card { padding: 22px 20px; }
-    .hero-svg { width: 88px; }
+}
+
+:root {
+    --bg: #f5f5f7;
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-strong: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text: #1d1d1f;
+    --subtext: #6e6e73;
+    --accent: #0071e3;
+    --dock-bg: rgba(255, 255, 255, 0.82);
+    --dock-active: rgba(0, 113, 227, 0.12);
+}
+
+body.dark {
+    --bg: #000000;
+    --glass: rgba(28, 28, 30, 0.72);
+    --glass-strong: rgba(38, 38, 42, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text: #f5f5f7;
+    --subtext: #98989d;
+    --accent: #2997ff;
+    --dock-bg: rgba(28, 28, 30, 0.84);
+    --dock-active: rgba(41, 151, 255, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+.glass-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: 12px 16px;
+}
+
+.top-bar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-brand {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+}
+
+.top-actions { display: flex; gap: 8px; }
+
+.glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pill-count {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+}
+
+.content-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 6px 16px 110px;
+}
+
+.tab-content { display: none; animation: fadeIn 0.2s ease; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Карточка новостей канала */
+.news-card {
+    border-left: 3px solid var(--accent);
+}
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.news-badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+}
+.news-date { font-size: 0.75rem; color: var(--subtext); }
+.news-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.news-body { font-size: 0.88rem; color: var(--subtext); line-height: 1.5; }
+
+/* Переключатель отделов в Играх */
+.game-cats-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scrollbar-width: none;
+}
+.game-cats-bar::-webkit-scrollbar { display: none; }
+
+.cat-chip {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.cat-chip.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: transparent;
+}
+
+.section-head { margin-bottom: 16px; }
+.section-head h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+.section-head p { color: var(--subtext); font-size: 0.88rem; }
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.page-title { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.03em; }
+.page-sub { color: var(--subtext); font-size: 0.88rem; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.product, .glass-panel, .cart-item {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 22px;
+    padding: 20px;
+}
+
+.product { display: flex; flex-direction: column; justify-content: space-between; }
+.tag { font-size: 0.72rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.desc { font-size: 0.84rem; color: var(--subtext); margin-bottom: 16px; }
+
+.bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+}
+.price { font-size: 1.08rem; font-weight: 700; }
+
+.apple-btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.full-width { width: 100%; padding: 12px; font-size: 0.92rem; }
+
+.apple-btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.glass-panel { margin-bottom: 16px; }
+.panel-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+.panel-desc { font-size: 0.85rem; color: var(--subtext); margin-bottom: 14px; }
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-strong);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    outline: none;
+}
+
+.filter-bar { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-bottom: 16px; }
+.btn-row { display: flex; gap: 10px; }
+
+.cart-item {
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.summary-total { font-size: 1.35rem; font-weight: 700; }
+
+.zavli-card {
+    background: linear-gradient(135deg, #23252c 0%, #111216 100%);
+    color: #ffffff;
+    border-radius: 26px;
+    padding: 26px;
+    max-width: 390px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.zavli-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.zavli-logo { font-weight: 700; letter-spacing: 0.16em; font-size: 0.95rem; }
+.zavli-chip { width: 32px; height: 22px; border-radius: 6px; background: rgba(255, 255, 255, 0.2); }
+.zavli-balance { font-size: 2rem; font-weight: 700; margin-bottom: 22px; }
+.zavli-bottom { display: flex; justify-content: space-between; font-size: 0.76rem; color: #a1a1a6; letter-spacing: 0.08em; }
+
+/* Нижний док с векторными SVG-иконками */
+.liquid-dock {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 480px;
+    background: var(--dock-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-radius: 999px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    z-index: 100;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.dock-item {
+    background: transparent;
+    border: none;
+    color: var(--subtext);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.dock-item.active { background: var(--dock-active); color: var(--accent); }
+.dock-svg { width: 20px; height: 20px; margin-bottom: 3px; }
+.dock-label { font-size: 0.68rem; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .filter-bar { grid-template-columns: 1fr; }
 }
