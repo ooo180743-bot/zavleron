@@ -8,30 +8,27 @@
 </head>
 <body>
 
-    <header class="apple-nav">
-        <div class="nav-inner">
-            <div class="nav-brand">ZAVLERON</div>
-            <nav class="nav-pills" id="navPills">
-                <button class="pill-btn active" data-tab="shop">Магазин</button>
-                <button class="pill-btn" data-tab="market">Market</button>
-                <button class="pill-btn" data-tab="games">Игры</button>
-                <button class="pill-btn" data-tab="cart">Корзина <span id="cartBadge"></span></button>
-                <button class="pill-btn" data-tab="card">Карта</button>
-                <button class="pill-btn" data-tab="profile">Профиль</button>
-                <button class="pill-btn theme-pill" id="themeBtn">Тема: Светлая</button>
-            </nav>
+    <header class="tg-tabs-header">
+        <div class="tg-tabs-scroll" id="navPills">
+            <button class="tg-pill active" data-tab="shop">Магазин <span class="pill-count">9</span></button>
+            <button class="tg-pill" data-tab="market">Market</button>
+            <button class="tg-pill" data-tab="games">Игры <span class="pill-count">6</span></button>
+            <button class="tg-pill" data-tab="cart">Корзина <span class="pill-count" id="cartBadge">0</span></button>
+            <button class="tg-pill" data-tab="card">Карта</button>
+            <button class="tg-pill" data-tab="profile">Профиль</button>
+            <button class="tg-pill" id="themeBtn">Тема</button>
         </div>
     </header>
 
     <main>
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
-                <div class="apple-hero-dark">
+                <div class="apple-hero-card">
                     <div class="hero-inner">
                         <div class="hero-left">
                             <div class="hero-kicker">ZAVLERON</div>
                             <h1 class="hero-headline">Чистый обмен.<br>Без лишнего.</h1>
-                            <p class="hero-desc">Официальный магазин Telegram Stars и игровых ценностей с мгновенной отправкой.</p>
+                            <p class="hero-desc">Официальный магазин Telegram Stars с мгновенной отправкой по юзернейму.</p>
                             <a href="#shopCatalog" class="hero-cta">Выбрать пакет</a>
                         </div>
                         <div class="hero-right">
@@ -44,18 +41,26 @@
                     </div>
                 </div>
 
-                <div class="promo-banners">
-                    <div class="promo-card promo-blue" data-jump="games">
-                        <div class="promo-tag">НОВЫЙ РАЗДЕЛ</div>
-                        <h3>Игры и донат</h3>
-                        <p>Robux, Brawl Stars и внутриигровая валюта без задержек.</p>
-                        <span class="promo-link">Перейти в Игры →</span>
+                <div class="apple-bento-grid">
+                    <div class="bento-card bento-titanium" data-jump="games">
+                        <div class="bento-eyebrow">ZAVLERON GAMING</div>
+                        <h3>Игры и валюта</h3>
+                        <p>Robux, Гемы и UC. Мгновенная доставка по ID.</p>
+                        <span class="bento-action">Открыть каталог →</span>
                     </div>
-                    <div class="promo-card promo-purple" data-jump="card">
-                        <div class="promo-tag">ZAVLI PAY</div>
-                        <h3>Карта Zavli</h3>
-                        <p>Пополнение по СБП и оплата в один клик без комиссий.</p>
-                        <span class="promo-link">Открыть карту →</span>
+                    <div class="bento-card bento-silver" data-jump="market">
+                        <div class="bento-eyebrow">P2P ПЛОЩАДКА</div>
+                        <h3>Market</h3>
+                        <p>Предложения от проверенных продавцов без посредников.</p>
+                        <span class="bento-action">Смотреть лоты →</span>
+                    </div>
+                    <div class="bento-card bento-obsidian bento-wide" data-jump="card">
+                        <div>
+                            <div class="bento-eyebrow">ZAVLI PAY</div>
+                            <h3>Единая карта Zavli</h3>
+                            <p>Пополняйте баланс через СБП и оплачивайте любые покупки в один клик.</p>
+                        </div>
+                        <span class="bento-btn-pill">Перейти к карте</span>
                     </div>
                 </div>
 
@@ -104,10 +109,10 @@
 
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
-                <div class="apple-hero-games">
+                <div class="apple-hero-card bento-titanium-hero">
                     <div class="hero-kicker">ZAVLERON GAMING</div>
                     <h1 class="hero-headline">Игры. Быстро и честно.</h1>
-                    <p class="hero-desc">Пополнение популярных игр по логину или ID.</p>
+                    <p class="hero-desc" style="margin-bottom:0;">Пополнение популярных игр по нику или ID.</p>
                 </div>
                 <div class="grid" id="gamesCatalog"></div>
             </div>
