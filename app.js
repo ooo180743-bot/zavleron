@@ -37,9 +37,9 @@ const gamesItems = [
 ];
 
 let currentUser = JSON.parse(localStorage.getItem('zav_tg_user')) || null;
-let savedTheme = localStorage.getItem('zav_theme_v5') || 'light';
-let marketItems = JSON.parse(localStorage.getItem('zav_market_v5')) || [];
-let cart = JSON.parse(localStorage.getItem('zav_cart_v5')) || [];
+let savedTheme = localStorage.getItem('zav_theme_v6') || 'light';
+let marketItems = JSON.parse(localStorage.getItem('zav_market_v6')) || [];
+let cart = JSON.parse(localStorage.getItem('zav_cart_v6')) || [];
 
 function isValidText(str) {
     const hasVowels = /[аеёиоуыэюяaeiouy]/i.test(str);
@@ -49,9 +49,9 @@ function isValidText(str) {
 
 function switchTab(tabName) {
     document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tg-pill[data-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
     const target = document.getElementById('tab-' + tabName);
-    const btn = document.querySelector(`.tg-pill[data-tab="${tabName}"]`);
+    const btn = document.querySelector(`.dock-item[data-tab="${tabName}"]`);
     if (target) target.classList.add('active');
     if (btn) btn.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (savedTheme === 'dark') {
         document.body.classList.add('dark');
-        document.getElementById('themeBtn').textContent = 'Тема: Темная';
+        document.getElementById('themeBtn').textContent = 'Темная';
     }
 
     if (currentUser) {
@@ -96,16 +96,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('themeBtn').addEventListener('click', () => {
         document.body.classList.toggle('dark');
         const isDark = document.body.classList.contains('dark');
-        document.getElementById('themeBtn').textContent = isDark ? 'Тема: Темная' : 'Тема';
-        localStorage.setItem('zav_theme_v5', isDark ? 'dark' : 'light');
+        document.getElementById('themeBtn').textContent = isDark ? 'Темная' : 'Светлая';
+        localStorage.setItem('zav_theme_v6', isDark ? 'dark' : 'light');
     });
 
-    document.querySelectorAll('.tg-pill[data-tab]').forEach(btn => {
+    document.querySelectorAll('.dock-item[data-tab], .glass-pill[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
 
-    document.querySelectorAll('.bento-card[data-jump]').forEach(card => {
-        card.addEventListener('click', () => switchTab(card.getAttribute('data-jump')));
+    document.querySelectorAll('.glass-row[data-jump]').forEach(row => {
+        row.addEventListener('click', () => switchTab(row.getAttribute('data-jump')));
     });
 
     document.getElementById('searchInput').addEventListener('input', renderMarket);
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             await loadMarketFromCloud();
         } catch (e) {
             marketItems.unshift(newItem);
-            localStorage.setItem('zav_market_v5', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v6', JSON.stringify(marketItems));
             renderMarket();
         }
 
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser.balance = newBal;
         localStorage.setItem('zav_tg_user', JSON.stringify(currentUser));
         cart = [];
-        localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
         updateBalanceUI();
         updateCartUI();
         alert(`Заказ оплачен! Товар скоро поступит для ${cleanRecipient}.`);
@@ -246,7 +246,7 @@ async function loadMarketFromCloud() {
         const data = await sbFetch('market_items?select=*&order=created_at.desc');
         if (data) {
             marketItems = data;
-            localStorage.setItem('zav_market_v5', JSON.stringify(marketItems));
+            localStorage.setItem('zav_market_v6', JSON.stringify(marketItems));
         }
     } catch (e) {}
     renderMarket();
@@ -280,7 +280,7 @@ function renderMarket() {
     });
 
     if (filtered.length === 0) {
-        container.innerHTML = '<div class="apple-panel"><p class="panel-desc" style="margin:0;">В Market пока нет активных объявлений.</p></div>';
+        container.innerHTML = '<div class="glass-panel"><p class="panel-desc" style="margin:0;">В Market пока нет активных объявлений.</p></div>';
         return;
     }
 
@@ -311,7 +311,7 @@ function createProductCard(item) {
     `;
     card.querySelector('.add-cart-btn').addEventListener('click', () => {
         cart.push({ title: item.title, price: item.price });
-        localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
+        localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
         updateCartUI();
     });
     return card;
@@ -327,7 +327,7 @@ function updateCartUI() {
     list.innerHTML = '';
 
     if (cart.length === 0) {
-        list.innerHTML = '<div class="apple-panel"><p class="panel-desc" style="margin:0;">Ваша корзина пуста.</p></div>';
+        list.innerHTML = '<div class="glass-panel"><p class="panel-desc" style="margin:0;">Ваша корзина пуста.</p></div>';
         summary.style.display = 'none';
         return;
     }
@@ -346,7 +346,7 @@ function updateCartUI() {
         `;
         row.querySelector('.remove-btn').addEventListener('click', () => {
             cart.splice(index, 1);
-            localStorage.setItem('zav_cart_v5', JSON.stringify(cart));
+            localStorage.setItem('zav_cart_v6', JSON.stringify(cart));
             updateCartUI();
         });
         list.appendChild(row);
