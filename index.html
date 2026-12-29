@@ -21,54 +21,23 @@
     <main>
         <section id="tab-shop" class="tab-content active">
             <div class="content-wrap">
-                <div class="glass-hero-card">
-                    <div class="hero-inner">
-                        <div class="hero-left">
-                            <div class="hero-kicker">ZAVLERON</div>
-                            <h1 class="hero-headline">Чистый обмен.<br>Без лишнего.</h1>
-                            <p class="hero-desc">Официальный магазин Telegram Stars с мгновенной отправкой по юзернейму.</p>
-                            <a href="#shopCatalog" class="hero-cta">Выбрать пакет</a>
-                        </div>
-                        <div class="hero-right">
-                            <svg class="hero-svg" viewBox="0 0 260 180" fill="none" xmlns="http://w3.org">
-                                <path d="M85 25H175L95 115H185" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                                <circle cx="135" cy="70" r="38" stroke="#ffffff" stroke-width="6"/>
-                                <text x="135" y="155" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700" letter-spacing="8">ZAVLERON</text>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glass-list-panel">
-                    <div class="glass-row" data-jump="games">
-                        <div class="row-icon icon-blue">✦</div>
-                        <div class="row-text">
-                            <div class="row-title">Игры и игровая валюта</div>
-                            <div class="row-sub">Robux, Гемы, UC • Мгновенно по ID</div>
-                        </div>
-                        <div class="row-arrow">›</div>
-                    </div>
-                    <div class="glass-row" data-jump="market">
-                        <div class="row-icon icon-gold">✦</div>
-                        <div class="row-text">
-                            <div class="row-title">P2P Market</div>
-                            <div class="row-sub">Предложения от проверенных продавцов</div>
-                        </div>
-                        <div class="row-arrow">›</div>
-                    </div>
-                    <div class="glass-row" data-jump="card">
-                        <div class="row-icon icon-purple">✦</div>
-                        <div class="row-text">
-                            <div class="row-title">Карта Zavli Pay</div>
-                            <div class="row-sub">Пополнение через СБП без комиссий</div>
-                        </div>
-                        <div class="row-arrow">›</div>
-                    </div>
-                </div>
-
                 <div class="section-head">
-                    <h2>Официальный прайс-лист</h2>
-                    <p>Выберите нужное количество Telegram Stars</p>
+                    <h1 class="page-title">Магазин</h1>
+                    <p class="page-sub">Официальный обмен Telegram Stars</p>
+                </div>
+
+                <div class="glass-panel news-card">
+                    <div class="news-header">
+                        <span class="news-badge">НОВОСТИ КАНАЛА</span>
+                        <span class="news-date" id="newsDate">Актуально</span>
+                    </div>
+                    <div class="news-title" id="newsTitle">Запуск обновленной платформы ZAVLERON</div>
+                    <p class="news-body" id="newsBody">Теперь доступны отделы по играм (Roblox, Minecraft, Brawl Stars, PUBG), P2P Market и оплата через единую карту Zavli.</p>
+                </div>
+
+                <div class="section-head" style="margin-top: 24px;">
+                    <h2>Telegram Stars</h2>
+                    <p>Мгновенная отправка по юзернейму</p>
                 </div>
                 <div class="grid" id="shopCatalog"></div>
             </div>
@@ -79,7 +48,7 @@
                 <div class="page-head">
                     <div>
                         <h1 class="page-title">Market</h1>
-                        <p class="page-sub">Проверенные предложения пользователей</p>
+                        <p class="page-sub">Предложения пользователей</p>
                     </div>
                     <button class="apple-btn" id="toggleSellFormBtn">Разместить</button>
                 </div>
@@ -94,10 +63,12 @@
                     <select id="pCat">
                         <option value="">Выберите категорию...</option>
                         <option value="Telegram Stars">Telegram Stars</option>
-                        <option value="Игровая валюта">Игровая валюта</option>
+                        <option value="Roblox">Roblox</option>
+                        <option value="Minecraft">Minecraft</option>
+                        <option value="Другие игры">Другие игры</option>
                     </select>
-                    <input type="text" id="pTitle" placeholder="Название (например: 100 Stars)">
-                    <input type="text" id="pDesc" placeholder="Описание (нормальным текстом)">
+                    <input type="text" id="pTitle" placeholder="Название товара">
+                    <input type="text" id="pDesc" placeholder="Краткое описание">
                     <input type="number" id="pPrice" placeholder="Цена от 50 до 50 000 ₽">
                     <div class="btn-row">
                         <button class="apple-btn" id="publishBtn">Опубликовать</button>
@@ -108,14 +79,23 @@
                 <div class="grid" id="marketCatalog"></div>
             </div>
         </section>
-
         <section id="tab-games" class="tab-content">
             <div class="content-wrap">
-                <div class="glass-hero-card">
-                    <div class="hero-kicker">ZAVLERON GAMING</div>
-                    <h1 class="hero-headline">Игры. Быстро и честно.</h1>
-                    <p class="hero-desc" style="margin-bottom:0;">Пополнение популярных игр по нику или ID.</p>
+                <div class="page-head">
+                    <div>
+                        <h1 class="page-title">Игры</h1>
+                        <p class="page-sub">Выберите игровой отдел</p>
+                    </div>
                 </div>
+
+                <div class="game-cats-bar" id="gameCatsBar">
+                    <button class="cat-chip active" data-game="all">Все</button>
+                    <button class="cat-chip" data-game="Roblox">Roblox</button>
+                    <button class="cat-chip" data-game="Minecraft">Minecraft</button>
+                    <button class="cat-chip" data-game="Brawl Stars">Brawl Stars</button>
+                    <button class="cat-chip" data-game="PUBG Mobile">PUBG Mobile</button>
+                </div>
+
                 <div class="grid" id="gamesCatalog"></div>
             </div>
         </section>
@@ -167,15 +147,16 @@
                     <h1 class="page-title">Профиль</h1>
                 </div>
                 <div class="glass-panel" id="loginView">
-                    <div class="panel-title">Авторизация</div>
-                    <p class="panel-desc">Введите ваш Telegram @username для входа в систему:</p>
-                    <input type="text" id="userNameInput" placeholder="Ваш @username в Telegram">
-                    <button class="apple-btn full-width" id="loginBtn">Войти</button>
+                    <div class="panel-title">Вход в аккаунт</div>
+                    <p class="panel-desc">В Telegram вход выполняется автоматически. Для входа через браузер введите логин и пароль (при первом входе создастся защищенный аккаунт).</p>
+                    <input type="text" id="userNameInput" placeholder="Telegram @username">
+                    <input type="password" id="userPassInput" placeholder="Пароль (минимум 6 символов)">
+                    <button class="apple-btn full-width" id="loginBtn">Продолжить</button>
                 </div>
                 <div class="glass-panel" id="userView" style="display: none;">
                     <div class="panel-title" id="displayUser">@user</div>
-                    <p class="panel-desc">Статус: Верифицированный аккаунт</p>
-                    <button class="apple-btn-outline full-width" id="logoutBtn">Выйти</button>
+                    <p class="panel-desc" id="displayStatus">Статус: Аккаунт подтвержден</p>
+                    <button class="apple-btn-outline full-width" id="logoutBtn">Выйти из аккаунта</button>
                 </div>
             </div>
         </section>
@@ -183,23 +164,23 @@
 
     <nav class="liquid-dock">
         <button class="dock-item active" data-tab="shop">
-            <span class="dock-icon">❖</span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             <span class="dock-label">Магазин</span>
         </button>
         <button class="dock-item" data-tab="market">
-            <span class="dock-icon">◈</span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             <span class="dock-label">Market</span>
         </button>
         <button class="dock-item" data-tab="games">
-            <span class="dock-icon">✦</span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
             <span class="dock-label">Игры</span>
         </button>
         <button class="dock-item" data-tab="card">
-            <span class="dock-icon">▣</span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             <span class="dock-label">Карта</span>
         </button>
         <button class="dock-item" data-tab="profile">
-            <span class="dock-icon">◉</span>
+            <svg class="dock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span class="dock-label">Профиль</span>
         </button>
     </nav>
