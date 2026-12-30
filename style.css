@@ -1,11 +1,11 @@
 :root {
-    --bg: #f5f5f7;
+    --bg: #f2f2f7;
     --card: #ffffff;
-    --card2: #f2f2f7;
-    --line: rgba(0, 0, 0, 0.08);
-    --text: #1d1d1f;
-    --sub: #6e6e73;
-    --accent: #0071e3;
+    --card2: #e5e5ea;
+    --line: rgba(60, 60, 67, 0.12);
+    --text: #000000;
+    --sub: #8e8e93;
+    --accent: #007aff;
     --dock: rgba(255, 255, 255, 0.85);
 }
 
@@ -13,132 +13,134 @@ body.dark {
     --bg: #000000;
     --card: #1c1c1e;
     --card2: #2c2c2e;
-    --line: rgba(255, 255, 255, 0.14);
+    --line: rgba(84, 84, 88, 0.36);
     --text: #ffffff;
     --sub: #98989d;
-    --accent: #2997ff;
-    --dock: rgba(28, 28, 30, 0.88);
+    --accent: #0a84ff;
+    --dock: rgba(28, 28, 30, 0.86);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
 button { font-family: inherit; -webkit-appearance: none; appearance: none; }
-button:active, .tg-menu-row:active, .tg-glass-tile:active { transform: scale(0.96); transition: transform 0.14s ease; }
+button:active, .ios-menu-row:active, .tg-tile-glass:active, .ios-widget:active { transform: scale(0.96); transition: transform 0.14s ease; }
 
 input, select, textarea {
     user-select: text; width: 100%; padding: 12px 14px; margin-bottom: 10px;
     border-radius: 12px; border: 1px solid var(--line);
-    background: var(--card2); color: var(--text); font: inherit; font-size: 15px; outline: none;
+    background: var(--card2); color: var(--text); font: inherit; font-size: 16px; outline: none;
 }
 body.dark select option { background: #1c1c1e; color: #ffffff; }
-body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif; background: var(--bg); color: var(--text); line-height: 1.42; }
-.apple-nav {
-    position: sticky; top: 0; z-index: 60; padding: 11px 16px;
-    background: var(--dock); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; }
+.ios-header {
+    position: sticky; top: 0; z-index: 60; padding: 10px 16px;
+    background: var(--dock); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     border-bottom: 0.5px solid var(--line);
 }
-.apple-nav-in { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-.apple-logo { font-weight: 700; font-size: 16px; letter-spacing: 0.08em; }
-.apple-nav-right { display: flex; gap: 8px; }
-.nav-pill {
-    background: var(--card2); border: 0.5px solid var(--line); color: var(--text);
+.ios-header-in { max-width: 820px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.ios-brand { font-weight: 700; font-size: 16px; letter-spacing: 0.08em; }
+.ios-header-btns { display: flex; gap: 8px; }
+.ios-chip-btn {
+    background: var(--card2); border: none; color: var(--text);
     padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
 }
-.nav-badge { background: var(--accent); color: #fff; padding: 1px 6px; border-radius: 99px; font-size: 11px; }
+.ios-chip-btn.icon { padding: 7px 10px; }
+.ios-badge { background: var(--accent); color: #fff; padding: 1px 6px; border-radius: 99px; font-size: 11px; }
 
+.ios-container { max-width: 820px; margin: 0 auto; padding: 12px 16px 110px; }
 .tab { display: none; }
-.tab.active { display: block; animation: fadeIn 0.2s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.tab.active { display: block; animation: iosFade 0.2s ease; }
+@keyframes iosFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-/* Промо-секции как на Apple.com */
-.apple-promo { text-align: center; padding: 48px 20px 36px; margin-bottom: 12px; }
-.promo-light { background: #ffffff; color: #1d1d1f; }
-body.dark .promo-light { background: #141416; color: #ffffff; }
-.promo-dark { background: #000000; color: #ffffff; }
-.promo-kicker { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #2997ff; margin-bottom: 6px; }
-.promo-h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 8px; }
-.promo-h2 { font-size: clamp(26px, 5vw, 38px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
-.promo-p { font-size: 16px; opacity: 0.82; max-width: 460px; margin: 0 auto 20px; }
-.promo-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-.promo-art { max-width: 240px; margin: 26px auto 0; }
-.promo-art svg { width: 100%; height: auto; display: block; }
+.ios-hero-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.ios-h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; }
+.ios-date-sub { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0.06em; }
 
-/* Кнопки Apple (Синяя заливка + Прозрачная с синей обводкой) */
-.ap-btn-fill {
-    background: #0071e3; color: #ffffff; text-decoration: none; border: none;
-    padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-block;
+/* Постеры-карточки App Store с обоями iOS */
+.iphone-poster {
+    border-radius: 26px; overflow: hidden; margin-bottom: 16px;
+    background-size: cover; background-position: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
-.ap-btn-fill.sm { padding: 7px 14px; font-size: 13px; }
-.ap-btn-fill.full { width: 100%; padding: 13px; font-size: 15px; }
-.ap-btn-ring {
-    background: transparent; color: #0071e3; border: 1px solid #0071e3;
-    padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer;
-}
-.ap-btn-ring.sm { padding: 6px 14px; font-size: 13px; }
-.ap-btn-ring-dark {
-    background: transparent; color: #2997ff; border: 1px solid #2997ff;
-    padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer;
-}
-.tg-wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 110px; }
-.sec-head { margin-bottom: 14px; } .sec-head h2 { font-size: 22px; font-weight: 700; } .sec-head p, .tg-sub { color: var(--sub); font-size: 13px; margin-bottom: 12px; }
-.tg-large-h1 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
-.tg-h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.poster-main { background-image: url('bg-store.jpg'), linear-gradient(135deg, #005bb5 0%, #2a8bf2 50%, #72d2ff 100%); }
+.poster-market { background-image: url('bg-market.jpg'), linear-gradient(135deg, #101828 0%, #1d3557 55%, #457b9d 100%); }
+.poster-games { background-image: url('bg-games.jpg'), linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%); }
+.poster-shade { background: rgba(0, 0, 0, 0.32); padding: 28px 22px; color: #ffffff; }
+.poster-cap { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; opacity: 0.85; margin-bottom: 6px; }
+.poster-h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 8px; }
+.poster-p { font-size: 15px; opacity: 0.92; max-width: 440px; margin-bottom: 18px; }
+.poster-actions { display: flex; gap: 10px; }
+.ios-btn-white { background: #ffffff; color: #000000; text-decoration: none; border: none; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-block; }
+.ios-btn-blur { background: rgba(255, 255, 255, 0.24); color: #ffffff; border: none; backdrop-filter: blur(14px); padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ios-btn-blue { background: var(--accent); color: #ffffff; border: none; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ios-btn-blue.sm { padding: 7px 14px; font-size: 13px; }
+.ios-btn-blue.full { width: 100%; padding: 13px; font-size: 16px; }
+.ios-btn-gray { background: var(--card2); color: var(--text); border: none; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ios-btn-gray.sm { padding: 6px 12px; font-size: 13px; }
+.btn-del { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
-.apple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.tg-card, .product, .cart-item { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 12px; border: 0.5px solid var(--line); }
+.ios-widgets-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 18px; scrollbar-width: none; }
+.ios-widgets-scroll::-webkit-scrollbar { display: none; }
+.ios-widget { background: var(--card); border-radius: 18px; padding: 14px 16px; min-width: 150px; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.ios-widget b { color: var(--accent); font-size: 15px; }
+.ios-widget span { color: var(--sub); font-size: 12px; }
+
+.ios-subhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.ios-subhead h2 { font-size: 20px; font-weight: 700; }
+.ios-subhead span, .ios-sub { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
+.ios-h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+
+.ios-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.ios-card, .product, .cart-item { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
 .product { margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
 .tag { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
 .title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
 .desc { font-size: 13px; color: var(--sub); margin-bottom: 14px; }
 .bot-row { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 0.5px solid var(--line); }
 .price { font-size: 16px; font-weight: 700; }
-.btn-del { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.btn-row, .two-cols, .filter-row { display: flex; gap: 8px; } .filter-row { margin-bottom: 14px; }
-.chips-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
-.chip { background: var(--card); border: 0.5px solid var(--line); color: var(--text); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.chip.active { background: var(--accent); color: #ffffff; border-color: transparent; }
-
-/* Новости в стиле Telegram (скрин 4) */
-.tg-news-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.tg-seg-pill { background: var(--card); border-radius: 99px; padding: 3px; display: inline-flex; border: 0.5px solid var(--line); }
-.seg-btn { background: transparent; border: none; color: var(--sub); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.seg-btn.active { background: var(--card2); color: var(--text); }
-.tg-search-bar { display: flex; align-items: center; gap: 8px; background: var(--card); border: 0.5px solid var(--line); border-radius: 14px; padding: 0 12px; margin-bottom: 14px; color: var(--sub); }
-.tg-search-bar input { border: none; background: transparent; margin: 0; padding: 10px 0; }
+.ios-row, .ios-two, .ios-filters { display: flex; gap: 8px; } .ios-filters { margin-bottom: 12px; }
+.ios-chips-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
+.ios-chip { background: var(--card); border: none; color: var(--text); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ios-chip.active { background: var(--accent); color: #ffffff; }
+/* Новости Telegram */
+.tg-seg-control { display: grid; grid-template-columns: 1fr 1fr; background: var(--card2); border-radius: 12px; padding: 3px; margin-bottom: 12px; }
+.seg-item { background: transparent; border: none; color: var(--sub); padding: 7px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg-item.active { background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+.ios-search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 12px; padding: 0 12px; margin-bottom: 14px; color: var(--sub); }
+.ios-search-box input { border: none; background: transparent; margin: 0; padding: 10px 0; }
 .tg-post-row { display: flex; justify-content: space-between; gap: 12px; }
-.tg-post-thumb { width: 64px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, #2b5876, #4e4376); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; }
+.tg-post-thumb { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; }
 .react-row { display: flex; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 0.5px solid var(--line); }
 .r-btn { background: var(--card2); border: none; color: var(--text); padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .r-btn.on { background: var(--accent); color: #ffffff; }
-.sum-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 17px; }
-.apple-pay-card { background: linear-gradient(135deg, #1c1c1e, #000000); color: #ffffff; border-radius: 22px; padding: 24px; max-width: 380px; margin-bottom: 16px; }
-.pay-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
-.zav-pay-pill { display: inline-flex; align-items: center; gap: 4px; background: #ffffff; color: #000000; padding: 3px 9px; border-radius: 7px; font-weight: 700; font-size: 14px; }
-.card-chip { width: 32px; height: 22px; border-radius: 5px; background: rgba(255, 255, 255, 0.22); }
-.pay-card-bal { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
-.pay-card-bot { display: flex; justify-content: space-between; font-size: 13px; color: #a1a1a6; }
 
-/* Профиль Telegram (скрины 1 и 2) */
-.tg-pattern-hero { background: linear-gradient(180deg, #3c4f5e 0%, #2b3a46 100%); color: #ffffff; border-radius: 22px; padding: 24px 16px 18px; text-align: center; margin-bottom: 14px; }
-.tg-ava-big { width: 92px; height: 92px; border-radius: 50%; background: #2997ff; color: #fff; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; cursor: pointer; overflow: hidden; }
-.tg-ava-big img { width: 100%; height: 100%; object-fit: cover; }
-.tg-hero-name { font-size: 22px; font-weight: 700; }
-.tg-hero-status { font-size: 13px; color: rgba(255, 255, 255, 0.72); margin-bottom: 16px; }
-.tg-three-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.tg-glass-tile { background: rgba(255, 255, 255, 0.14); border: none; color: #ffffff; border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; cursor: pointer; }
+.ios-sum-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 17px; }
+.wallet-card { background: linear-gradient(135deg, #1c1c1e, #000000); color: #ffffff; border-radius: 24px; padding: 24px; max-width: 380px; margin-bottom: 16px; }
+.wallet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.wallet-logo { display: inline-flex; align-items: center; gap: 4px; background: #ffffff; color: #000000; padding: 3px 9px; border-radius: 7px; font-weight: 700; font-size: 14px; }
+.wallet-chip { width: 32px; height: 22px; border-radius: 5px; background: rgba(255, 255, 255, 0.22); }
+.wallet-bal { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
+.wallet-bot { display: flex; justify-content: space-between; font-size: 13px; color: #a1a1a6; }
 
-.tg-info-group, .tg-menu-group { padding: 4px 16px; }
-.tg-info-item { padding: 11px 0; border-bottom: 0.5px solid var(--line); }
-.tg-info-item:last-child { border-bottom: none; }
-.tg-info-val { font-size: 15px; font-weight: 500; }
-.tg-info-lbl { font-size: 12px; color: var(--accent); margin-top: 2px; }
+/* Профиль Telegram + iOS Settings */
+.tg-profile-card { background: linear-gradient(180deg, #3a4d5c 0%, #273540 100%); color: #ffffff; border-radius: 24px; padding: 24px 16px 18px; text-align: center; margin-bottom: 14px; }
+.tg-ava-circle { width: 92px; height: 92px; border-radius: 50%; background: #007aff; color: #fff; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; cursor: pointer; overflow: hidden; }
+.tg-ava-circle img { width: 100%; height: 100%; object-fit: cover; }
+.tg-prof-title { font-size: 22px; font-weight: 700; }
+.tg-prof-status { font-size: 13px; color: rgba(255, 255, 255, 0.72); margin-bottom: 16px; }
+.tg-tiles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tg-tile-glass { background: rgba(255, 255, 255, 0.14); border: none; color: #ffffff; border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; cursor: pointer; }
 
-.tg-menu-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--line); cursor: pointer; }
-.tg-menu-row:last-child { border-bottom: none; }
-.circle-ico { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ios-grouped { padding: 4px 16px; }
+.ios-info-row { padding: 11px 0; border-bottom: 0.5px solid var(--line); }
+.ios-info-row:last-child { border-bottom: none; }
+.info-val { font-size: 15px; font-weight: 500; }
+.info-lbl { font-size: 12px; color: var(--accent); margin-top: 2px; }
+.ios-menu-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--line); cursor: pointer; }
+.ios-menu-row:last-child { border-bottom: none; }
+.ico-circle { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .c-blue { background: #007aff; } .c-orange { background: #ff9500; } .c-red { background: #ff3b30; }
-.menu-txt { flex: 1; display: flex; flex-direction: column; }
-.menu-txt b { font-size: 15px; font-weight: 500; } .menu-txt span { font-size: 12px; color: var(--sub); }
+.menu-texts { flex: 1; display: flex; flex-direction: column; }
+.menu-texts b { font-size: 15px; font-weight: 500; } .menu-texts span { font-size: 12px; color: var(--sub); }
 .chev { color: var(--sub); font-size: 18px; }
 
 .swatches { display: flex; align-items: center; gap: 8px; }
@@ -148,10 +150,9 @@ body.dark .promo-light { background: #141416; color: #ffffff; }
 .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .rev-item { background: var(--card2); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
 
-/* Нижняя панель Telegram */
-.tg-bottom-bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 500px; background: var(--dock); border: 0.5px solid var(--line); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 99px; padding: 5px; display: grid; grid-template-columns: repeat(6, 1fr); z-index: 100; }
+.ios-tabbar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 500px; background: var(--dock); border: 0.5px solid var(--line); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 99px; padding: 5px; display: grid; grid-template-columns: repeat(6, 1fr); z-index: 100; }
 .tab-btn { background: transparent; border: none; color: var(--sub); display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 99px; cursor: pointer; gap: 2px; }
 .tab-btn.active { color: var(--accent); }
 .tab-btn svg { width: 21px; height: 21px; }
 .tab-btn span { font-size: 10px; font-weight: 600; }
-@media (max-width: 600px) { .filter-row, .two-cols { flex-direction: column; } }
+@media (max-width: 600px) { .ios-filters, .ios-two { flex-direction: column; } }
