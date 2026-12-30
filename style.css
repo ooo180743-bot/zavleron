@@ -6,7 +6,7 @@
     --text: #000000;
     --sub: #8e8e93;
     --accent: #007aff;
-    --dock: rgba(255, 255, 255, 0.85);
+    --dock: rgba(255, 255, 255, 0.86);
 }
 
 body.dark {
@@ -17,12 +17,12 @@ body.dark {
     --text: #ffffff;
     --sub: #98989d;
     --accent: #0a84ff;
-    --dock: rgba(28, 28, 30, 0.86);
+    --dock: rgba(28, 28, 30, 0.88);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
 button { font-family: inherit; -webkit-appearance: none; appearance: none; }
-button:active, .ios-menu-row:active, .tg-tile-glass:active, .ios-widget:active { transform: scale(0.96); transition: transform 0.14s ease; }
+button:active, .ios-menu-row:active, .tg-tile-glass:active, .cat-tile:active { transform: scale(0.96); transition: transform 0.14s ease; }
 
 input, select, textarea {
     user-select: text; width: 100%; padding: 12px 14px; margin-bottom: 10px;
@@ -31,6 +31,7 @@ input, select, textarea {
 }
 body.dark select option { background: #1c1c1e; color: #ffffff; }
 body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif; background: var(--bg); color: var(--text); line-height: 1.4; }
+
 .ios-header {
     position: sticky; top: 0; z-index: 60; padding: 10px 16px;
     background: var(--dock); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
@@ -52,67 +53,82 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .tab.active { display: block; animation: iosFade 0.2s ease; }
 @keyframes iosFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-.ios-hero-title-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-.ios-h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.025em; }
-.ios-date-sub { font-size: 12px; font-weight: 700; color: var(--sub); letter-spacing: 0.06em; }
-
-/* Постеры-карточки App Store с обоями iOS */
-.iphone-poster {
-    border-radius: 26px; overflow: hidden; margin-bottom: 16px;
-    background-size: cover; background-position: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-}
-.poster-main { background-image: url('bg-store.jpg'), linear-gradient(135deg, #005bb5 0%, #2a8bf2 50%, #72d2ff 100%); }
-.poster-market { background-image: url('bg-market.jpg'), linear-gradient(135deg, #101828 0%, #1d3557 55%, #457b9d 100%); }
-.poster-games { background-image: url('bg-games.jpg'), linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%); }
-.poster-shade { background: rgba(0, 0, 0, 0.32); padding: 28px 22px; color: #ffffff; }
-.poster-cap { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; opacity: 0.85; margin-bottom: 6px; }
-.poster-h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 8px; }
-.poster-p { font-size: 15px; opacity: 0.92; max-width: 440px; margin-bottom: 18px; }
-.poster-actions { display: flex; gap: 10px; }
-.ios-btn-white { background: #ffffff; color: #000000; text-decoration: none; border: none; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; display: inline-block; }
-.ios-btn-blur { background: rgba(255, 255, 255, 0.24); color: #ffffff; border: none; backdrop-filter: blur(14px); padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.ios-btn-blue { background: var(--accent); color: #ffffff; border: none; padding: 9px 18px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.ios-btn-blue.sm { padding: 7px 14px; font-size: 13px; }
-.ios-btn-blue.full { width: 100%; padding: 13px; font-size: 16px; }
-.ios-btn-gray { background: var(--card2); color: var(--text); border: none; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; cursor: pointer; }
-.ios-btn-gray.sm { padding: 6px 12px; font-size: 13px; }
-.btn-del { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border: none; padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
-
-.ios-widgets-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 18px; scrollbar-width: none; }
-.ios-widgets-scroll::-webkit-scrollbar { display: none; }
-.ios-widget { background: var(--card); border-radius: 18px; padding: 14px 16px; min-width: 150px; flex: 1; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
-.ios-widget b { color: var(--accent); font-size: 15px; }
-.ios-widget span { color: var(--sub); font-size: 12px; }
-
-.ios-subhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-.ios-subhead h2 { font-size: 20px; font-weight: 700; }
-.ios-subhead span, .ios-sub { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
+.ios-hero-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.ios-h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; }
 .ios-h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.ios-sub { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
 
-.ios-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-.ios-card, .product, .cart-item { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; }
-.product { margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between; }
-.tag { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
-.title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-.desc { font-size: 13px; color: var(--sub); margin-bottom: 14px; }
-.bot-row { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 0.5px solid var(--line); }
-.price { font-size: 16px; font-weight: 700; }
+/* Сетка категорий 2x3 как виджеты iPhone */
+.cat-grid-2x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.cat-tile {
+    border-radius: 20px; padding: 16px 12px; color: #ffffff; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end; min-height: 82px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+.cat-tile b { font-size: 15px; font-weight: 700; }
+.cat-tile span { font-size: 11px; opacity: 0.86; }
+.c-rb { background: linear-gradient(135deg, #1c1c1e, #3a3a3c); }
+.c-tg { background: linear-gradient(135deg, #007aff, #32ade6); }
+.c-mc { background: linear-gradient(135deg, #28a745, #20c997); }
+.c-bs { background: linear-gradient(135deg, #ff9500, #ff3b30); }
+.c-pb { background: linear-gradient(135deg, #5856d6, #af52de); }
+.c-all { background: linear-gradient(135deg, #34c759, #007aff); }
+.ios-subhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ios-subhead h2 { font-size: 20px; font-weight: 700; }
+
+/* Карточки товаров сеткой в 2 колонки */
+.two-col-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.product {
+    background: var(--card); border-radius: 20px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; border: 0.5px solid var(--line);
+}
+.fake-badge {
+    position: absolute; top: 10px; right: 10px; background: #ff3b30; color: #fff;
+    font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; letter-spacing: 0.05em;
+}
+.tag { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+.title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
+.desc { font-size: 12px; color: var(--sub); margin-bottom: 10px; line-height: 1.35; }
+.seller-link { font-size: 11px; color: var(--sub); margin-bottom: 8px; cursor: pointer; display: inline-block; }
+.bot-row { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 0.5px solid var(--line); }
+.price { font-size: 15px; font-weight: 700; }
+.card-btns { display: flex; gap: 6px; }
+
+.ios-card, .cart-item { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; border: 0.5px solid var(--line); }
+.ios-btn-blue { background: var(--accent); color: #ffffff; border: none; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
+.ios-btn-blue.sm { padding: 6px 12px; font-size: 12px; flex: 1; }
+.ios-btn-blue.full { width: 100%; padding: 13px; font-size: 15px; }
+.ios-btn-gray { background: var(--card2); color: var(--text); border: none; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ios-btn-gray.sm { padding: 6px 10px; font-size: 12px; }
+.btn-del { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border: none; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; flex: 1; }
 .ios-row, .ios-two, .ios-filters { display: flex; gap: 8px; } .ios-filters { margin-bottom: 12px; }
-.ios-chips-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; }
-.ios-chip { background: var(--card); border: none; color: var(--text); padding: 7px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.ios-chip.active { background: var(--accent); color: #ffffff; }
-/* Новости Telegram */
-.tg-seg-control { display: grid; grid-template-columns: 1fr 1fr; background: var(--card2); border-radius: 12px; padding: 3px; margin-bottom: 12px; }
-.seg-item { background: transparent; border: none; color: var(--sub); padding: 7px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.seg-item.active { background: var(--card); color: var(--text); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
-.ios-search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 12px; padding: 0 12px; margin-bottom: 14px; color: var(--sub); }
-.ios-search-box input { border: none; background: transparent; margin: 0; padding: 10px 0; }
-.tg-post-row { display: flex; justify-content: space-between; gap: 12px; }
-.tg-post-thumb { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; }
-.react-row { display: flex; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 0.5px solid var(--line); }
-.r-btn { background: var(--card2); border: none; color: var(--text); padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+/* Поиск и News */
+.ios-search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 0 12px; margin-bottom: 14px; color: var(--sub); border: 0.5px solid var(--line); }
+.ios-search-box input { border: none; background: transparent; margin: 0; padding: 11px 0; }
+.news-author-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; }
+.news-ava { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.news-cover { width: 100%; height: 130px; border-radius: 14px; background: linear-gradient(135deg, #007aff, #5856d6); margin: 10px 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; }
+.react-row { display: flex; align-items: center; gap: 8px; padding-top: 10px; margin-top: 10px; border-top: 0.5px solid var(--line); }
+.r-btn { background: var(--card2); border: none; color: var(--text); padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 .r-btn.on { background: var(--accent); color: #ffffff; }
 
+/* Чаты Telegram */
+.tg-chat-list { padding: 4px 14px; }
+.tg-chat-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--line); cursor: pointer; }
+.tg-chat-row:last-child { border-bottom: none; }
+.tg-dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tg-dialog-peer { font-weight: 700; font-size: 16px; }
+.tg-messages-box { background: var(--card); border-radius: 20px; padding: 14px; min-height: 280px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.msg-bubble { max-width: 80%; padding: 9px 13px; border-radius: 16px; font-size: 14px; line-height: 1.35; }
+.msg-in { background: var(--card2); color: var(--text); align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg-out { background: var(--accent); color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.tg-chat-input-bar { display: flex; gap: 8px; align-items: center; }
+.tg-chat-input-bar input { margin: 0; border-radius: 99px; }
+
+/* СБП QR */
+.sbp-qr-box { width: 140px; height: 140px; margin: 12px auto; background: #ffffff; color: #000000; border-radius: 18px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); }
 .ios-sum-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 17px; }
 .wallet-card { background: linear-gradient(135deg, #1c1c1e, #000000); color: #ffffff; border-radius: 24px; padding: 24px; max-width: 380px; margin-bottom: 16px; }
 .wallet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
@@ -121,9 +137,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .wallet-bal { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
 .wallet-bot { display: flex; justify-content: space-between; font-size: 13px; color: #a1a1a6; }
 
-/* Профиль Telegram + iOS Settings */
+/* Профиль и настройки Telegram iOS (квадратные скругленные иконки) */
 .tg-profile-card { background: linear-gradient(180deg, #3a4d5c 0%, #273540 100%); color: #ffffff; border-radius: 24px; padding: 24px 16px 18px; text-align: center; margin-bottom: 14px; }
-.tg-ava-circle { width: 92px; height: 92px; border-radius: 50%; background: #007aff; color: #fff; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; cursor: pointer; overflow: hidden; }
+.tg-ava-circle { width: 92px; height: 92px; border-radius: 50%; background: var(--accent); color: #fff; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; cursor: pointer; overflow: hidden; }
 .tg-ava-circle img { width: 100%; height: 100%; object-fit: cover; }
 .tg-prof-title { font-size: 22px; font-weight: 700; }
 .tg-prof-status { font-size: 13px; color: rgba(255, 255, 255, 0.72); margin-bottom: 16px; }
@@ -135,10 +151,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .ios-info-row:last-child { border-bottom: none; }
 .info-val { font-size: 15px; font-weight: 500; }
 .info-lbl { font-size: 12px; color: var(--accent); margin-top: 2px; }
+
 .ios-menu-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 0.5px solid var(--line); cursor: pointer; }
 .ios-menu-row:last-child { border-bottom: none; }
-.ico-circle { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.c-blue { background: #007aff; } .c-orange { background: #ff9500; } .c-red { background: #ff3b30; }
+.sq-ico { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.c-blue { background: #007aff; } .c-orange { background: #ff9500; } .c-green { background: #34c759; }
+.c-purple { background: #af52de; } .c-red { background: #ff3b30; } .c-dark { background: #3a3a3c; }
 .menu-texts { flex: 1; display: flex; flex-direction: column; }
 .menu-texts b { font-size: 15px; font-weight: 500; } .menu-texts span { font-size: 12px; color: var(--sub); }
 .chev { color: var(--sub); font-size: 18px; }
@@ -149,10 +167,11 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .ios-modal-box { width: 100%; max-width: 420px; max-height: 80vh; overflow-y: auto; }
 .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .rev-item { background: var(--card2); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: 13px; }
+.admin-lot-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 0.5px solid var(--line); font-size: 13px; }
 
-.ios-tabbar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 500px; background: var(--dock); border: 0.5px solid var(--line); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 99px; padding: 5px; display: grid; grid-template-columns: repeat(6, 1fr); z-index: 100; }
+.ios-tabbar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 520px; background: var(--dock); border: 0.5px solid var(--line); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); border-radius: 99px; padding: 5px; display: grid; grid-template-columns: repeat(6, 1fr); z-index: 100; }
 .tab-btn { background: transparent; border: none; color: var(--sub); display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border-radius: 99px; cursor: pointer; gap: 2px; }
 .tab-btn.active { color: var(--accent); }
 .tab-btn svg { width: 21px; height: 21px; }
 .tab-btn span { font-size: 10px; font-weight: 600; }
-@media (max-width: 600px) { .ios-filters, .ios-two { flex-direction: column; } }
+@media (max-width: 520px) { .ios-filters, .ios-two { flex-direction: column; } }
