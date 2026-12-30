@@ -8,94 +8,105 @@
 </head>
 <body>
 
-    <header class="ios-nav-bar">
-        <div class="nav-inner">
-            <div class="nav-brand">ZAVLERON</div>
-            <div class="nav-actions">
-                <button type="button" class="glass-pill" id="langBtn">RU</button>
-                <button type="button" class="glass-pill" data-tab="cart">
-                    <span data-i18n="cart">Корзина</span>
-                    <span class="pill-badge" id="cartBadge">0</span>
+    <header class="apple-nav">
+        <div class="apple-nav-in">
+            <div class="apple-logo">ZAVLERON</div>
+            <div class="apple-nav-right">
+                <button type="button" class="nav-pill" id="langBtn">RU</button>
+                <button type="button" class="nav-pill" data-tab="cart">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="nav-badge" id="cartBadge">0</span>
                 </button>
-                <button type="button" class="glass-pill icon-only" id="themeBtn" aria-label="Theme">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <button type="button" class="nav-pill" id="themeBtn" aria-label="Theme">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 </button>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- МАГАЗИН -->
+        <!-- МАГАЗИН В СТИЛЕ APPLE.COM -->
         <section id="tab-shop" class="tab active">
-            <div class="wrap">
-                <div class="apple-banner wall-store">
-                    <div class="banner-glass">
-                        <span class="banner-tag">ZAVLERON STORE</span>
-                        <h1 data-i18n="heroTitle">Чистый обмен.<br>Без лишнего.</h1>
-                        <p data-i18n="heroSub">Официальный магазин Telegram Stars и цифровых активов с мгновенной доставкой.</p>
-                        <button type="button" class="btn-white" data-tab="market" data-i18n="goMarket">Открыть Market</button>
-                    </div>
+            <div class="apple-promo promo-light">
+                <span class="promo-kicker">ZAVLERON STORE</span>
+                <h1 class="promo-h1" data-i18n="heroTitle">Telegram Stars</h1>
+                <p class="promo-p" data-i18n="heroSub">Самый быстрый и чистый способ пополнения. Мгновенно по юзернейму.</p>
+                <div class="promo-btns">
+                    <a href="#shopCatalog" class="ap-btn-fill" data-i18n="choosePack">Выбрать</a>
+                    <button type="button" class="ap-btn-ring" data-tab="market" data-i18n="goMarket">Открыть Market</button>
                 </div>
-
-                <div class="eco-grid">
-                    <div class="eco-tile" data-tab="news"><b>See Live.</b><span data-i18n="featLive">Лента и реакции</span></div>
-                    <div class="eco-tile" data-tab="profile"><b>Look!</b><span data-i18n="featLook">Темы и цвета</span></div>
-                    <div class="eco-tile" data-tab="profile"><b>Safe ID.</b><span data-i18n="featSafe">Защита входа</span></div>
-                    <div class="eco-tile" id="helloLangCard"><b>Hello, world!</b><span>RU / EN</span></div>
+                <div class="promo-art">
+                    <svg viewBox="0 0 220 140" fill="none"><rect x="35" y="16" width="150" height="108" rx="28" fill="url(#apGrad)"/><path d="M110 42L118 61L139 63L123 77L128 97L110 86L92 97L97 77L81 63L102 61L110 42Z" fill="white"/><defs><linearGradient id="apGrad" x1="35" y1="16" x2="185" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#3898FF"/><stop offset="1" stop-color="#0055D4"/></linearGradient></defs></svg>
                 </div>
+            </div>
 
-                <div class="ios-sec-title">
+            <div class="apple-promo promo-dark">
+                <span class="promo-kicker">ZAVLERON ECOSYSTEM</span>
+                <h2 class="promo-h2">See Live. Look! Safe ID.</h2>
+                <p class="promo-p" data-i18n="ecoSub">Живая лента событий, персональные темы и защищенный вход без посредников.</p>
+                <div class="promo-btns">
+                    <button type="button" class="ap-btn-fill" data-tab="news" data-i18n="openNews">See Live</button>
+                    <button type="button" class="ap-btn-ring-dark" id="helloLangCard">Hello, world! (RU/EN)</button>
+                </div>
+            </div>
+
+            <div class="tg-wrap">
+                <div class="sec-head">
                     <h2>Telegram Stars</h2>
                     <p data-i18n="starsSub">Выберите номинал для моментального пополнения</p>
                 </div>
-                <div class="ios-grid" id="shopCatalog"></div>
+                <div class="apple-grid" id="shopCatalog"></div>
             </div>
         </section>
-        <!-- НОВОСТИ (SEE LIVE) -->
+        <!-- НОВОСТИ В СТИЛЕ TELEGRAM (КАК НА СКРИНЕ 4) -->
         <section id="tab-news" class="tab">
-            <div class="wrap">
-                <div class="apple-banner wall-news">
-                    <div class="banner-glass">
-                        <span class="banner-tag">SEE LIVE</span>
-                        <h1 data-i18n="newsTitle">Живая лента</h1>
-                        <p data-i18n="newsSub">Новости платформы, анонсы и обсуждения с реакциями и ответами.</p>
-                        <button type="button" class="btn-white" id="togglePostFormBtn" data-i18n="newPostBtn">Создать пост</button>
+            <div class="tg-wrap">
+                <div class="tg-news-top">
+                    <div class="tg-seg-pill">
+                        <button type="button" class="seg-btn active" data-nfilter="all" data-i18n="forYou">For you</button>
+                        <button type="button" class="seg-btn" data-nfilter="mine" data-i18n="added">Added</button>
                     </div>
+                    <button type="button" class="ap-btn-fill sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button>
                 </div>
 
-                <div class="ios-card" id="newPostBox" style="display:none;">
-                    <h3 class="card-h3" data-i18n="pubNewsTitle">Новая запись</h3>
+                <div class="tg-search-bar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="newsSearchInput" data-i18n-ph="searchPh" placeholder="Search">
+                </div>
+
+                <div class="tg-card" id="newPostBox" style="display:none;">
+                    <h3 class="tg-h3" data-i18n="pubNewsTitle">Новая публикация</h3>
                     <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
                     <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
                     <div class="btn-row">
-                        <button type="button" class="btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button>
-                        <button type="button" class="btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button>
+                        <button type="button" class="ap-btn-fill" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button>
+                        <button type="button" class="ap-btn-ring" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button>
                     </div>
                 </div>
 
-                <div class="news-list" id="newsFeedList"></div>
+                <div class="tg-feed-list" id="newsFeedList"></div>
             </div>
         </section>
 
         <!-- MARKET -->
         <section id="tab-market" class="tab">
-            <div class="wrap">
-                <div class="apple-banner wall-market">
-                    <div class="banner-glass">
-                        <span class="banner-tag">P2P MARKET</span>
-                        <h1 data-i18n="marketTitle">Свободный обмен</h1>
-                        <p data-i18n="marketSub">Проверенные лоты и отзывы покупателей.</p>
-                        <button type="button" class="btn-white" id="toggleSellFormBtn" data-i18n="placeBtn">Разместить лот</button>
-                    </div>
+            <div class="apple-promo promo-dark">
+                <span class="promo-kicker">P2P MARKET</span>
+                <h1 class="promo-h1" data-i18n="marketTitle">Свободный обмен</h1>
+                <p class="promo-p" data-i18n="marketSub">Проверенные лоты, реальные отзывы покупателей и защита сделок.</p>
+                <div class="promo-btns">
+                    <button type="button" class="ap-btn-fill" id="toggleSellFormBtn" data-i18n="placeBtn">Разместить лот</button>
                 </div>
+            </div>
 
+            <div class="tg-wrap">
                 <div class="filter-row">
                     <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="Поиск по названию...">
                     <input type="number" id="maxPriceInput" data-i18n-ph="maxPricePh" placeholder="Макс. цена (₽)">
                 </div>
 
-                <div class="ios-card" id="sellFormBox" style="display:none;">
-                    <h3 class="card-h3" data-i18n="newLotTitle">Новое объявление</h3>
+                <div class="tg-card" id="sellFormBox" style="display:none;">
+                    <h3 class="tg-h3" data-i18n="newLotTitle">Новое объявление</h3>
                     <select id="pCat">
                         <option value="" data-i18n="selCat">1. Выберите категорию...</option>
                         <option value="Telegram Stars">Telegram Stars</option>
@@ -113,26 +124,26 @@
                         <input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)">
                     </div>
                     <div class="btn-row">
-                        <button type="button" class="btn-blue" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button>
-                        <button type="button" class="btn-gray" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button>
+                        <button type="button" class="ap-btn-fill" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button>
+                        <button type="button" class="ap-btn-ring" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button>
                     </div>
                 </div>
 
-                <div class="ios-grid" id="marketCatalog"></div>
+                <div class="apple-grid" id="marketCatalog"></div>
             </div>
         </section>
-
-        <!-- ИГРЫ -->
+        <!-- ИГРЫ В СТИЛЕ APPLE.COM -->
         <section id="tab-games" class="tab">
-            <div class="wrap">
-                <div class="apple-banner wall-games">
-                    <div class="banner-glass">
-                        <span class="banner-tag">ZAVLERON GAMING</span>
-                        <h1 data-i18n="gamesTitle">Игровые миры</h1>
-                        <p data-i18n="gamesSub">Robux, Minecraft, Brawl Stars и PUBG Mobile.</p>
-                    </div>
+            <div class="apple-promo promo-light">
+                <span class="promo-kicker">ZAVLERON GAMING</span>
+                <h1 class="promo-h1" data-i18n="gamesTitle">Игровые миры</h1>
+                <p class="promo-p" data-i18n="gamesSub">Robux, Minecraft, Brawl Stars и PUBG Mobile с мгновенным зачислением.</p>
+                <div class="promo-btns">
+                    <a href="#gamesCatalog" class="ap-btn-fill" data-i18n="choosePack">Выбрать</a>
                 </div>
+            </div>
 
+            <div class="tg-wrap">
                 <div class="chips-bar" id="gameCatsBar">
                     <button type="button" class="chip active" data-game="all" data-i18n="catAll">Все</button>
                     <button type="button" class="chip" data-game="Roblox">Roblox</button>
@@ -141,28 +152,29 @@
                     <button type="button" class="chip" data-game="PUBG Mobile">PUBG Mobile</button>
                 </div>
 
-                <div class="ios-grid" id="gamesCatalog"></div>
+                <div class="apple-grid" id="gamesCatalog"></div>
             </div>
         </section>
+
         <!-- КОРЗИНА -->
         <section id="tab-cart" class="tab">
-            <div class="wrap">
-                <h1 class="ios-large-title" data-i18n="cart">Корзина</h1>
+            <div class="tg-wrap">
+                <h1 class="tg-large-h1" data-i18n="cart">Корзина</h1>
                 <div id="cartList"></div>
-                <div class="ios-card" id="cartSummary" style="display:none;">
+                <div class="tg-card" id="cartSummary" style="display:none;">
                     <div class="sum-row">
                         <span data-i18n="totalPay">Итого</span>
                         <b id="cartTotal">0 ₽</b>
                     </div>
-                    <button type="button" class="btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить картой</button>
+                    <button type="button" class="ap-btn-fill full" id="checkoutBtn" data-i18n="payBtn">Оплатить картой</button>
                 </div>
             </div>
         </section>
 
         <!-- КАРТА -->
         <section id="tab-card" class="tab">
-            <div class="wrap">
-                <h1 class="ios-large-title" data-i18n="card">Карта</h1>
+            <div class="tg-wrap">
+                <h1 class="tg-large-h1" data-i18n="card">Карта</h1>
                 <div class="apple-pay-card">
                     <div class="pay-card-top">
                         <div class="zav-pay-pill">
@@ -178,80 +190,107 @@
                     </div>
                 </div>
 
-                <div class="ios-card">
-                    <h3 class="card-h3" data-i18n="sbpTitle">Пополнение через СБП</h3>
-                    <p class="card-sub" data-i18n="sbpDesc">Введите сумму от 10 до 100 000 ₽</p>
+                <div class="tg-card">
+                    <h3 class="tg-h3" data-i18n="sbpTitle">Пополнение через СБП</h3>
+                    <p class="tg-sub" data-i18n="sbpDesc">Введите сумму от 10 до 100 000 ₽</p>
                     <input type="number" id="customAmountInput" data-i18n-ph="sbpPh" placeholder="Сумма (₽)">
-                    <button type="button" class="btn-blue full" id="addFundsBtn" data-i18n="sbpBtn">Пополнить</button>
+                    <button type="button" class="ap-btn-fill full" id="addFundsBtn" data-i18n="sbpBtn">Пополнить</button>
                 </div>
             </div>
         </section>
-
-        <!-- ПРОФИЛЬ (TELEGRAM iOS) -->
+        <!-- ПРОФИЛЬ КАК НА СКРИНШОТАХ TELEGRAM -->
         <section id="tab-profile" class="tab">
-            <div class="wrap">
-                <div class="ios-card" id="loginView">
-                    <h3 class="card-h3">Safe ID.</h3>
-                    <p class="card-sub" data-i18n="safeDesc">Чистый вход без лишних разрешений.</p>
+            <div class="tg-wrap">
+                <div class="tg-card" id="loginView">
+                    <h3 class="tg-h3">Safe ID.</h3>
+                    <p class="tg-sub" data-i18n="safeDesc">Чистый и безопасный вход без лишних разрешений.</p>
                     <input type="text" id="userNameInput" placeholder="Telegram @username">
                     <input type="password" id="userPassInput" data-i18n-ph="passPh" placeholder="Пароль (от 6 символов)">
-                    <button type="button" class="btn-blue full" id="loginBtn" data-i18n="loginBtn">Войти</button>
+                    <button type="button" class="ap-btn-fill full" id="loginBtn" data-i18n="loginBtn">Войти</button>
                 </div>
 
                 <div id="userView" style="display:none;">
-                    <div class="tg-profile-head">
-                        <div class="tg-avatar" id="avatarClickBox">
+                    <div class="tg-pattern-hero">
+                        <div class="tg-ava-big" id="avatarClickBox">
                             <img id="userAvatarImg" src="" alt="" style="display:none;">
                             <span id="userAvatarLetter">Z</span>
-                            <span class="tg-cam-icon">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            </span>
                         </div>
                         <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
-                        <h2 id="displayUser">@user</h2>
-                        <div class="card-sub" id="displayRating">★ 5.0 • 0 отзывов</div>
-                        <div class="tg-action-tiles">
-                            <button type="button" class="tg-tile-btn" id="changeAvatarBtn"><span data-i18n="actPhoto">Фото</span></button>
-                            <button type="button" class="tg-tile-btn" id="togglePassBoxBtn"><span data-i18n="actPass">Пароль</span></button>
-                            <button type="button" class="tg-tile-btn" id="logoutBtn"><span data-i18n="actExit">Выйти</span></button>
+                        <h2 class="tg-hero-name" id="displayUser">Baldwin</h2>
+                        <div class="tg-hero-status">online</div>
+
+                        <div class="tg-three-tiles">
+                            <button type="button" class="tg-glass-tile" id="changeAvatarBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                <span data-i18n="setPhoto">Set Photo</span>
+                            </button>
+                            <button type="button" class="tg-glass-tile" id="toggleEditBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                <span data-i18n="editInfo">Edit Info</span>
+                            </button>
+                            <button type="button" class="tg-glass-tile" id="togglePassBoxBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <span data-i18n="settingsBtn">Settings</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="ios-card" id="passChangeBox" style="display:none;">
-                        <h3 class="card-h3" data-i18n="changePassTitle">Смена пароля</h3>
-                        <input type="password" id="oldPassInput" data-i18n-ph="oldPassPh" placeholder="Текущий пароль">
-                        <input type="password" id="newPassInput" data-i18n-ph="newPassPh" placeholder="Новый пароль">
-                        <button type="button" class="btn-blue full" id="changePassBtn" data-i18n="savePassBtn">Сохранить</button>
+                    <div class="tg-card" id="editInfoBox" style="display:none;">
+                        <h3 class="tg-h3" data-i18n="editInfo">Edit Info</h3>
+                        <input type="text" id="bioInput" data-i18n-ph="bioPh" placeholder="О себе (Bio)...">
+                        <button type="button" class="ap-btn-fill full" id="saveBioBtn" data-i18n="savePassBtn">Сохранить</button>
                     </div>
 
-                    <div class="ios-card">
-                        <h3 class="card-h3">Look!</h3>
-                        <p class="card-sub" data-i18n="lookDesc">Цвет акцента и тема:</p>
+                    <div class="tg-card" id="passChangeBox" style="display:none;">
+                        <h3 class="tg-h3" data-i18n="changePassTitle">Смена пароля</h3>
+                        <input type="password" id="oldPassInput" data-i18n-ph="oldPassPh" placeholder="Текущий пароль">
+                        <input type="password" id="newPassInput" data-i18n-ph="newPassPh" placeholder="Новый пароль">
+                        <button type="button" class="ap-btn-fill full" id="changePassBtn" data-i18n="savePassBtn">Сохранить</button>
+                    </div>
+
+                    <div class="tg-card tg-info-group">
+                        <div class="tg-info-item">
+                            <div class="tg-info-val" id="bioTextVal">ZAVLERON Verified Member</div>
+                            <div class="tg-info-lbl">Bio</div>
+                        </div>
+                        <div class="tg-info-item">
+                            <div class="tg-info-val" id="usernameVal">@user</div>
+                            <div class="tg-info-lbl">Username</div>
+                        </div>
+                        <div class="tg-info-item" id="openMyReviewsBtn" style="cursor:pointer;">
+                            <div class="tg-info-val" id="displayRating">★ 5.0 • 0 отзывов</div>
+                            <div class="tg-info-lbl" data-i18n="revTitle">Reviews & Rating</div>
+                        </div>
+                    </div>
+
+                    <div class="tg-card">
+                        <h3 class="tg-h3">Look!</h3>
+                        <p class="tg-sub" data-i18n="lookDesc">Цвет акцента и тема:</p>
                         <div class="swatches">
                             <button type="button" class="sw" data-accent="#007aff" style="background:#007aff;"></button>
                             <button type="button" class="sw" data-accent="#5e5ce6" style="background:#5e5ce6;"></button>
                             <button type="button" class="sw" data-accent="#34c759" style="background:#34c759;"></button>
                             <button type="button" class="sw" data-accent="#ff9500" style="background:#ff9500;"></button>
                             <button type="button" class="sw" data-accent="#ff2d55" style="background:#ff2d55;"></button>
-                            <button type="button" class="btn-gray" id="lookModeBtn" style="margin-left:auto;" data-i18n="modeBtn">Тема</button>
+                            <button type="button" class="ap-btn-ring sm" id="lookModeBtn" style="margin-left:auto;" data-i18n="modeBtn">Тема</button>
                         </div>
                     </div>
 
-                    <div class="ios-card tg-grouped-list">
-                        <div class="tg-list-row" data-tab="card">
-                            <span class="row-ico bg-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-                            <div class="row-texts"><b>ZAVLERON Pay</b><span id="profCardSub">Баланс: 0 ₽</span></div>
-                            <span class="chevron">›</span>
+                    <div class="tg-card tg-menu-group">
+                        <div class="tg-menu-row" data-tab="card">
+                            <span class="circle-ico c-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                            <div class="menu-txt"><b>ZAVLERON Pay</b><span id="profCardSub">Баланс: 0 ₽</span></div>
+                            <span class="chev">›</span>
                         </div>
-                        <div class="tg-list-row" data-tab="market">
-                            <span class="row-ico bg-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg></span>
-                            <div class="row-texts"><b data-i18n="myLotsTitle">Мои объявления</b><span data-i18n="myLotsSub">Управление в Market</span></div>
-                            <span class="chevron">›</span>
+                        <div class="tg-menu-row" data-tab="market">
+                            <span class="circle-ico c-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg></span>
+                            <div class="menu-txt"><b data-i18n="myLotsTitle">My Listings</b><span data-i18n="myLotsSub">Управление в Market</span></div>
+                            <span class="chev">›</span>
                         </div>
-                        <div class="tg-list-row" id="openMyReviewsBtn">
-                            <span class="row-ico bg-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                            <div class="row-texts"><b data-i18n="revTitle">Отзывы и рейтинг</b><span data-i18n="revSub">Комментарии</span></div>
-                            <span class="chevron">›</span>
+                        <div class="tg-menu-row" id="logoutBtn">
+                            <span class="circle-ico c-red"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+                            <div class="menu-txt"><b data-i18n="actExit">Log Out</b><span data-i18n="safeOutSub">Выйти из Safe ID</span></div>
+                            <span class="chev">›</span>
                         </div>
                     </div>
                 </div>
@@ -259,12 +298,11 @@
         </section>
     </main>
 
-    <!-- МОДАЛЬНОЕ ОКНО КОММЕНТАРИЕВ -->
     <div class="ios-modal-bg" id="reviewsModal" style="display:none;">
-        <div class="ios-card ios-modal-box">
+        <div class="tg-card ios-modal-box">
             <div class="modal-top">
                 <h3 id="modalSellerTitle">Комментарии</h3>
-                <button type="button" class="glass-pill icon-only" id="closeReviewsBtn">✕</button>
+                <button type="button" class="nav-pill" id="closeReviewsBtn">✕</button>
             </div>
             <div class="rev-list" id="reviewsList"></div>
             <div id="reviewFormBlock">
@@ -276,20 +314,19 @@
                     <option value="1">★☆☆☆☆ (1)</option>
                 </select>
                 <input type="text" id="reviewTextInput" data-i18n-ph="commPh" placeholder="Комментарий...">
-                <button type="button" class="btn-blue full" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button>
+                <button type="button" class="ap-btn-fill full" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button>
             </div>
         </div>
     </div>
 
-    <!-- ПРОЗРАЧНАЯ ПАНЕЛЬ НАВИГАЦИИ TELEGRAM iOS -->
-    <nav class="ios-tab-bar">
+    <nav class="tg-bottom-bar">
         <button type="button" class="tab-btn active" data-tab="shop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span data-i18n="navShop">Магазин</span>
+            <span data-i18n="navShop">Store</span>
         </button>
         <button type="button" class="tab-btn" data-tab="news">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg>
-            <span data-i18n="navNews">Новости</span>
+            <span data-i18n="navNews">News</span>
         </button>
         <button type="button" class="tab-btn" data-tab="market">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -297,15 +334,15 @@
         </button>
         <button type="button" class="tab-btn" data-tab="games">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-            <span data-i18n="navGames">Игры</span>
+            <span data-i18n="navGames">Games</span>
         </button>
         <button type="button" class="tab-btn" data-tab="card">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            <span data-i18n="navCard">Карта</span>
+            <span data-i18n="navCard">Pay</span>
         </button>
         <button type="button" class="tab-btn" data-tab="profile">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span data-i18n="navProf">Профиль</span>
+            <span data-i18n="navProf">Profile</span>
         </button>
     </nav>
 
