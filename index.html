@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAVLERON</title>
-    <link rel="stylesheet" href="style.css?v=500">
+    <link rel="stylesheet" href="style.css?v=700">
 </head>
 <body>
 
@@ -23,36 +23,79 @@
     </header>
 
     <main>
+        <!-- ЕДИНЫЙ STORE (МАГАЗИН + P2P MARKET) -->
         <section id="tab-shop" class="tab active">
             <div class="ios-container">
+                <div class="ios-hero-title-row">
+                    <h1 class="ios-h1">Store</h1>
+                    <button type="button" class="ios-btn-blue sm" id="toggleSellFormBtn" data-i18n="placeBtn">+ Продать</button>
+                </div>
+
+                <!-- Баннер с чистыми обоями iOS и коротким заголовком -->
+                <div class="ios-wallpaper-banner wall-1">
+                    <div class="wall-overlay">
+                        <h2 data-i18n="heroTitle">Чистый обмен.</h2>
+                        <p data-i18n="heroSub">Игры, валюта и Telegram Stars без лишнего.</p>
+                    </div>
+                </div>
+
+                <!-- Форма добавления лота прямо в Store -->
+                <div class="ios-card" id="sellFormBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="newLotTitle">Новое объявление</h3>
+                    <select id="pCat">
+                        <option value="" data-i18n="selCat">1. Выберите категорию...</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="Roblox">Roblox</option>
+                        <option value="Minecraft">Minecraft</option>
+                        <option value="Brawl Stars">Brawl Stars</option>
+                        <option value="PUBG Mobile">PUBG Mobile</option>
+                    </select>
+                    <select id="pPresetItem" disabled>
+                        <option value="" data-i18n="selItemFirst">2. Сначала выберите категорию...</option>
+                    </select>
+                    <input type="text" id="pDesc" data-i18n-ph="descPh" placeholder="Условия передачи">
+                    <div class="ios-two">
+                        <input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)" min="1" max="100">
+                        <input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)">
+                    </div>
+                    <div class="ios-row">
+                        <button type="button" class="ios-btn-blue" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button>
+                        <button type="button" class="ios-btn-gray" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button>
+                    </div>
+                </div>
+
+                <!-- Сетка категорий как на Apple -->
+                <div class="apple-cat-grid" id="homeCategories">
+                    <button type="button" class="ap-cat-pill active" data-pickcat="all" data-i18n="catAll">Все</button>
+                    <button type="button" class="ap-cat-pill" data-pickcat="Telegram">Telegram</button>
+                    <button type="button" class="ap-cat-pill" data-pickcat="Roblox">Roblox</button>
+                    <button type="button" class="ap-cat-pill" data-pickcat="Minecraft">Minecraft</button>
+                    <button type="button" class="ap-cat-pill" data-pickcat="Brawl Stars">Brawl Stars</button>
+                    <button type="button" class="ap-cat-pill" data-pickcat="PUBG Mobile">PUBG Mobile</button>
+                </div>
+
                 <div class="ios-search-box">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="homeSearchInput" data-i18n-ph="searchGamesPh" placeholder="Поиск игр, Stars, Robux...">
+                    <input type="text" id="homeSearchInput" data-i18n-ph="searchGamesPh" placeholder="Поиск по товарам...">
                 </div>
 
-                <div class="cat-grid-2x3" id="homeCategories">
-                    <div class="cat-tile c-rb" data-pickcat="Roblox"><b>Roblox</b><span>Robux & Pass</span></div>
-                    <div class="cat-tile c-tg" data-pickcat="Telegram"><b>Telegram</b><span>Stars & Gifts</span></div>
-                    <div class="cat-tile c-mc" data-pickcat="Minecraft"><b>Minecraft</b><span>Keys & Coins</span></div>
-                    <div class="cat-tile c-bs" data-pickcat="Brawl Stars"><b>Brawl Stars</b><span>Gems & Pass</span></div>
-                    <div class="cat-tile c-pb" data-pickcat="PUBG Mobile"><b>PUBG Mobile</b><span>UC & Packs</span></div>
-                    <div class="cat-tile c-all" data-pickcat="all"><b data-i18n="catAll">Все лоты</b><span>Market P2P</span></div>
-                </div>
-
-                <div class="ios-subhead">
-                    <h2 id="catalogHeading" data-i18n="popularLots">Популярные лоты</h2>
-                    <button type="button" class="ios-btn-blue sm" id="openSellHomeBtn" data-i18n="placeBtn">+ Продать</button>
-                </div>
-
-                <div class="two-col-grid" id="shopCatalog"></div>
+                <!-- Сетка товаров в стиле Apple Store -->
+                <div class="apple-store-grid" id="shopCatalog"></div>
             </div>
         </section>
-        <!-- NEWS: ТОЛЬКО ДЛЯ PREMIUM И АДМИНОВ -->
+        <!-- NEWS (ДЛЯ PREMIUM И АДМИНОВ) -->
         <section id="tab-news" class="tab">
             <div class="ios-container">
                 <div class="ios-hero-title-row">
                     <h1 class="ios-h1">News</h1>
                     <button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button>
+                </div>
+
+                <div class="ios-wallpaper-banner wall-2">
+                    <div class="wall-overlay">
+                        <h2 data-i18n="newsBannerTitle">Новости проекта.</h2>
+                        <p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p>
+                    </div>
                 </div>
 
                 <div class="ios-card" id="newPostBox" style="display:none;">
@@ -69,7 +112,7 @@
             </div>
         </section>
 
-        <!-- ЧАТЫ: ПОДДЕРЖКА + ДИАЛОГИ С ПРОДАВЦАМИ ДО ОПЛАТЫ -->
+        <!-- ЧАТЫ: ПОДДЕРЖКА И ДИАЛОГИ С ПРОДАВЦАМИ ДО ОПЛАТЫ -->
         <section id="tab-chats" class="tab">
             <div class="ios-container">
                 <div class="ios-hero-title-row">
@@ -95,46 +138,6 @@
             </div>
         </section>
 
-        <!-- MARKET -->
-        <section id="tab-market" class="tab">
-            <div class="ios-container">
-                <div class="ios-hero-title-row">
-                    <h1 class="ios-h1">Market</h1>
-                    <button type="button" class="ios-btn-blue sm" id="toggleSellFormBtn" data-i18n="placeBtn">+ Лот</button>
-                </div>
-
-                <div class="ios-filters">
-                    <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="Поиск по названию...">
-                    <input type="number" id="maxPriceInput" data-i18n-ph="maxPricePh" placeholder="Макс. цена (₽)">
-                </div>
-
-                <div class="ios-card" id="sellFormBox" style="display:none;">
-                    <h3 class="ios-h3" data-i18n="newLotTitle">Новое объявление</h3>
-                    <select id="pCat">
-                        <option value="" data-i18n="selCat">1. Выберите категорию...</option>
-                        <option value="Telegram">Telegram</option>
-                        <option value="Roblox">Roblox</option>
-                        <option value="Minecraft">Minecraft</option>
-                        <option value="Brawl Stars">Brawl Stars</option>
-                        <option value="PUBG Mobile">PUBG Mobile</option>
-                    </select>
-                    <select id="pPresetItem" disabled>
-                        <option value="" data-i18n="selItemFirst">2. Сначала выберите категорию...</option>
-                    </select>
-                    <input type="text" id="pDesc" data-i18n-ph="descPh" placeholder="Условия передачи">
-                    <div class="ios-two">
-                        <input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)" min="1" max="100">
-                        <input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)">
-                    </div>
-                    <div class="ios-row">
-                        <button type="button" class="ios-btn-blue" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button>
-                        <button type="button" class="ios-btn-gray" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button>
-                    </div>
-                </div>
-
-                <div class="two-col-grid" id="marketCatalog"></div>
-            </div>
-        </section>
         <!-- КОРЗИНА -->
         <section id="tab-cart" class="tab">
             <div class="ios-container">
@@ -152,11 +155,11 @@
             </div>
         </section>
 
-        <!-- ZAVLERON PAY: КАРТА + НАСТОЯЩЕЕ ПОПОЛНЕНИЕ СБП -->
+        <!-- ZAVLERON PAY: КАРТА + ПОПОЛНЕНИЕ СБП -->
         <section id="tab-card" class="tab">
             <div class="ios-container">
                 <div class="ios-hero-title-row">
-                    <h1 class="ios-h1">ZAVLERON Pay</h1>
+                    <h1 class="ios-h1">Pay</h1>
                 </div>
 
                 <div class="wallet-card">
@@ -285,11 +288,6 @@
                             <div class="menu-texts"><b>ZAVLERON Pay</b><span id="profCardSub">Баланс: 0 ₽</span></div>
                             <span class="chev">›</span>
                         </div>
-                        <div class="ios-menu-row" data-tab="market">
-                            <span class="sq-ico c-green"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg></span>
-                            <div class="menu-texts"><b data-i18n="myLotsTitle">Мои объявления</b><span data-i18n="myLotsSub">Управление в Market</span></div>
-                            <span class="chev">›</span>
-                        </div>
                         <div class="ios-menu-row" id="toggleAdminPanelBtn" style="display:none;">
                             <span class="sq-ico c-dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
                             <div class="menu-texts"><b>Admin Panel</b><span>Модерация лотов и метки FAKE</span></div>
@@ -301,7 +299,7 @@
                             <span class="chev">›</span>
                         </div>
                     </div>
-                    <!-- Вкладка Look! (Кастомизация как в Telegram) -->
+                    <!-- Вкладка Look! -->
                     <div class="ios-card" id="lookSettingsPanel" style="display:none;">
                         <h3 class="ios-h3">Look! — Оформление</h3>
                         <p class="ios-sub">Акцентный цвет интерфейса:</p>
@@ -322,7 +320,7 @@
 
                     <!-- Админ-панель -->
                     <div class="ios-card" id="adminPanelBox" style="display:none;">
-                        <h3 class="ios-h3">Модерация Market (Admin)</h3>
+                        <h3 class="ios-h3">Модерация Store (Admin)</h3>
                         <p class="ios-sub">Помечайте подозрительные лоты меткой FAKE или удаляйте спам:</p>
                         <div id="adminLotsList"></div>
                     </div>
@@ -370,16 +368,15 @@
         </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
-    <nav class="ios-tabbar">
+    <!-- Нижняя панель из 5 вкладок (Store + иконка газеты News как в Telegram) -->
+    <nav class="ios-tabbar five-tabs">
         <button type="button" class="tab-btn active" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i18n="navShop">Store</span></button>
-        <button type="button" class="tab-btn" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/></svg><span data-i18n="navNews">News</span></button>
+        <button type="button" class="tab-btn" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span data-i18n="navNews">News</span></button>
         <button type="button" class="tab-btn" data-tab="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="navChats">Чаты</span></button>
-        <button type="button" class="tab-btn" data-tab="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span>Market</span></button>
         <button type="button" class="tab-btn" data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="navCard">Pay</span></button>
         <button type="button" class="tab-btn" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProf">Profile</span></button>
     </nav>
 
-    <script src="app.js?v=500"></script>
+    <script src="app.js?v=700"></script>
 </body>
 </html>
