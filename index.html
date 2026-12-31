@@ -122,3 +122,202 @@
                 <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
             </div>
         </section>
+        <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
+        <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
+
+                <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
+        <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
+            <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
+        <section id="tab-news" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1">News</h1><button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+                <div class="ios-wallpaper-banner wall-2"><div class="wall-overlay"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+                <div class="ios-card" id="newPostBox" style="display:none;">
+                    <h3 class="ios-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
+                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
+                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
+                    <div class="ios-row"><button type="button" class="ios-btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ios-btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
+                </div>
+                <div class="ios-feed" id="newsFeedList"></div>
+            </div>
+        </section>
+
+        <section id="tab-chats" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
+                <div id="chatsListView"><div class="ios-card tg-chat-list" id="chatThreadsList"></div></div>
+                <div id="chatDialogView" style="display:none;">
+                    <div class="tg-dialog-head"><button type="button" class="ios-chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><div class="tg-dialog-peer" id="dialogPeerTitle">@user</div><button type="button" class="ios-chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+                    <div class="tg-messages-box" id="dialogMessagesBox"></div>
+                    <div class="tg-chat-input-bar"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="ios-btn-blue sm" id="sendChatMsgBtn">➤</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-cart" class="tab">
+            <div class="ios-container">
+                <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="cart">Корзина</h1></div>
+                <div id="cartList"></div>
+                <div class="ios-card" id="cartSummary" style="display:none;"><div class="ios-sum-row"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="ios-btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+            </div>
+        </section>
