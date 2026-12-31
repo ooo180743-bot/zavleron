@@ -1,258 +1,766 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ZAVLERON</title>
-    <link rel="stylesheet" href="style.css?v=2000">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZAVLERON</title>
+<style>
+:root{--bg:#f5f5f7;--card:#ffffff;--card2:#e8e8ed;--line:rgba(0,0,0,0.08);--text:#1d1d1f;--sub:#6e6e73;--accent:#0071e3;--dock:rgba(255,255,255,0.88)}
+body.dark{--bg:#000000;--card:#1c1c1e;--card2:#2c2c2e;--line:rgba(255,255,255,0.14);--text:#f5f5f7;--sub:#98989d;--accent:#2997ff;--dock:rgba(28,28,30,0.9)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font-family:inherit;-webkit-appearance:none;appearance:none}
+button:active,.menu-row:active,.glass-btn:active,.cat-pill:active{transform:scale(0.96);transition:transform .14s}
+input,select,textarea{user-select:text;width:100%;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);font:inherit;font-size:16px;outline:none}
+body.dark select option{background:#1c1c1e;color:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",sans-serif;background:var(--bg);color:var(--text);line-height:1.4;transition:background .2s,color .2s}
+.top-bar{position:sticky;top:0;z-index:60;padding:10px 16px;background:var(--dock);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:.5px solid var(--line)}
+.top-in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;font-size:16px;letter-spacing:.08em}
+.top-btns{display:flex;gap:8px}
+.chip-btn{background:var(--card2);border:none;color:var(--text);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.chip-btn.ico{padding:7px 10px}
+.badge{background:var(--accent);color:#fff;padding:1px 6px;border-radius:99px;font-size:11px}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 110px}
+.tab{display:none}.tab.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.head-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.h1{font-size:32px;font-weight:700;letter-spacing:-.025em}.h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:10px}
+.banner{border-radius:24px;overflow:hidden;margin-bottom:16px;background-size:cover;background-position:center;box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.b-store{background-image:url('bg-store.jpg'),linear-gradient(135deg,#2c5364,#203a43,#0f2027)}
+.b-news{background-image:url('bg-news.jpg'),linear-gradient(135deg,#3a6186,#89253e)}
+.b-shade{background:rgba(0,0,0,.28);padding:26px 22px;color:#fff}
+.b-shade h2{font-size:26px;font-weight:700;margin-bottom:4px}.b-shade p{font-size:14px;opacity:.9}
+.cats-bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}.cats-bar::-webkit-scrollbar{display:none}
+.cat-pill{background:var(--card);border:.5px solid var(--line);color:var(--text);padding:6px 14px 6px 7px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.cat-pill.active{background:var(--accent);color:#fff;border-color:transparent}
+.g-ico{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.prod{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;position:relative;border:.5px solid var(--line)}
+.fake-tag{position:absolute;top:12px;right:12px;background:#ff3b30;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px}
+.cat-r{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:11px;font-weight:600;color:var(--accent)}
+.title{font-size:17px;font-weight:700;margin-bottom:4px;line-height:1.25}.desc{font-size:13px;color:var(--sub);margin-bottom:12px;line-height:1.35}
+.seller-lnk{font-size:12px;color:var(--sub);margin-bottom:10px;cursor:pointer;display:inline-flex;align-items:center}
+.bot-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:.5px solid var(--line)}
+.price{font-size:16px;font-weight:700}.btns{display:flex;gap:6px}
+.card,.cart-it{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border:.5px solid var(--line)}
+.btn-blue{background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.btn-blue.sm{padding:6px 12px;font-size:12px}.btn-blue.full{width:100%;padding:13px;font-size:15px}
+.btn-gray{background:var(--card2);color:var(--text);border:none;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer}
+.btn-gray.sm{padding:6px 10px;font-size:12px}
+.btn-del{background:rgba(255,59,48,.14);color:#ff3b30;border:none;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer}
+.row,.two{display:flex;gap:8px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:0 12px;margin-bottom:14px;color:var(--sub);border:.5px solid var(--line)}
+.search-box input{border:none;background:transparent;margin:0;padding:11px 0}
+.news-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.news-auth{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ava-sm{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.news-cov{width:100%;height:110px;border-radius:14px;background:linear-gradient(135deg,#2c5364,#203a43);margin:10px 0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px}
+.react-r{display:flex;align-items:center;gap:8px;padding-top:10px;margin-top:10px;border-top:.5px solid var(--line)}
+.r-btn{background:var(--card2);border:none;color:var(--text);padding:5px 11px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.r-btn.on{background:var(--accent);color:#fff}
+.grp{padding:4px 16px}
+.chat-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:.5px solid var(--line);cursor:pointer}.chat-row:last-child{border-bottom:none}
+.chat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;background:var(--card);padding:8px 12px;border-radius:16px;border:.5px solid var(--line)}
+.chat-box{background:var(--card);border-radius:22px;padding:14px;min-height:300px;max-height:55vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;border:.5px solid var(--line)}
+.bbl{max-width:78%;padding:8px 12px;border-radius:16px;font-size:14px;line-height:1.35}
+.bbl.in{background:var(--card2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.bbl.out{background:var(--accent);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bbl span{display:block;font-size:10px;opacity:.75;text-align:right;margin-top:3px}
+.comp{display:flex;gap:8px;align-items:center}.comp input{margin:0;border-radius:99px}
+.send-c{width:42px;height:42px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:16px;cursor:pointer;flex-shrink:0}
+.w-card{background:linear-gradient(135deg,#1c1c1e,#000);color:#fff;border-radius:24px;padding:24px;max-width:380px;margin-bottom:16px}
+.w-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.w-logo{display:inline-flex;align-items:center;gap:4px;background:#fff;color:#000;padding:3px 9px;border-radius:7px;font-weight:700;font-size:14px}
+.w-chip{width:32px;height:22px;border-radius:5px;background:rgba(255,255,255,.22)}.w-bal{font-size:32px;font-weight:700;margin-bottom:20px}
+.w-bot{display:flex;justify-content:space-between;font-size:13px;color:#a1a1a6}
+.p-card{background:linear-gradient(180deg,#3a4d5c,#273540);color:#fff;border-radius:24px;padding:24px 16px 18px;text-align:center;margin-bottom:14px}
+.p-ava{width:90px;height:90px;border-radius:50%;background:var(--accent);color:#fff;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;cursor:pointer;overflow:hidden}
+.p-ava img{width:100%;height:100%;object-fit:cover}.p-title{font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.p-stat{font-size:13px;color:rgba(255,255,255,.72);margin-bottom:16px}.p-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.glass-btn{background:rgba(255,255,255,.14);border:none;color:#fff;border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:500;cursor:pointer}
+.info-r{padding:11px 0;border-bottom:.5px solid var(--line)}.info-r:last-child{border-bottom:none}
+.info-v{font-size:15px;font-weight:500}.info-k{font-size:12px;color:var(--accent);margin-top:2px}
+.menu-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:.5px solid var(--line);cursor:pointer}.menu-row:last-child{border-bottom:none}
+.sq{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-bl{background:#007aff}.c-or{background:#ff9500}.c-gr{background:#34c759}.c-pu{background:#af52de}.c-rd{background:#ff3b30}.c-dk{background:#3a3a3c}
+.m-txt{flex:1;display:flex;flex-direction:column}.m-txt b{font-size:15px;font-weight:500}.m-txt span{font-size:12px;color:var(--sub)}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:#007aff;color:#fff;font-size:10px;font-weight:800;margin-left:4px}
+.swatches{display:flex;align-items:center;gap:8px}.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--card2);cursor:pointer}
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{width:100%;max-width:420px;max-height:80vh;overflow-y:auto}.m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rev-it{background:var(--card2);padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.adm-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:13px}
+.dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:480px;background:var(--dock);border:.5px solid var(--line);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-radius:99px;padding:5px;display:grid;grid-template-columns:repeat(5,1fr);z-index:100}
+.d-btn{background:transparent;border:none;color:var(--sub);display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:99px;cursor:pointer;gap:2px}.d-btn.active{color:var(--accent)}
+.d-btn svg{width:21px;height:21px}.d-btn span{font-size:10px;font-weight:600}
+@media(max-width:520px){.two{flex-direction:column}}
+</style>
 </head>
 <body>
-    <header class="top-glass-bar">
-        <div class="bar-inner">
-            <div class="brand-wrap">
-                <span class="brand-dot"></span>
-                <span class="brand-name">ZAVLERON</span>
-            </div>
-            <div class="bar-actions">
-                <button type="button" class="pill-btn" id="langBtn">RU</button>
-                <button type="button" class="pill-btn" data-tab="cart">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                    <span class="pill-count" id="cartBadge">0</span>
-                </button>
-                <button type="button" class="pill-btn icon-only" id="themeBtn" aria-label="Theme"></button>
-            </div>
-        </div>
-    </header>
+<header class="top-bar"><div class="top-in"><span class="brand">ZAVLERON</span><div class="top-btns"><button type="button" class="chip-btn" id="langBtn">RU</button><button type="button" class="chip-btn" data-tab="cart"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="cartBadge">0</span></button><button type="button" class="chip-btn ico" id="themeBtn"></button></div></div></header>
+<main>
+<section id="tab-shop" class="tab active"><div class="wrap">
+<div class="head-row"><h1 class="h1">Store</h1><button type="button" class="btn-blue sm" id="toggleSellFormBtn" data-i18n="placeBtn">+ Продать</button></div>
+<div class="banner b-store"><div class="b-shade"><h2 data-i18n="heroTitle">Цифровой маркет.</h2><p data-i18n="heroSub">Игры, валюта и Telegram Stars с прямым чатом.</p></div></div>
+<div class="card" id="sellFormBox" style="display:none;"><h3 class="h3" data-i18n="newLotTitle">Новое объявление</h3><select id="pCat"><option value="" data-i18n="selCat">1. Выберите категорию...</option><option value="Telegram">Telegram</option><option value="Roblox">Roblox</option><option value="Minecraft">Minecraft</option><option value="Brawl Stars">Brawl Stars</option><option value="PUBG Mobile">PUBG Mobile</option></select><select id="pPresetItem" disabled><option value="" data-i18n="selItemFirst">2. Сначала выберите категорию...</option></select><input type="text" id="pDesc" data-i18n-ph="descPh" placeholder="Условия передачи"><div class="two"><input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)"><input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)"></div><div class="row"><button type="button" class="btn-blue" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button><button type="button" class="btn-gray" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button></div></div>
+<div class="cats-bar" id="homeCategories">
+<button type="button" class="cat-pill active" data-pickcat="all"><span class="g-ico" style="background:linear-gradient(135deg,#5e5ce6,#007aff);color:#fff;font-size:12px;">✦</span><span data-i18n="catAll">Все</span></button>
+<button type="button" class="cat-pill" data-pickcat="Telegram"><span class="g-ico" style="background:#26a5e4;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></span><span>Telegram</span></button>
+<button type="button" class="cat-pill" data-pickcat="Roblox"><span class="g-ico" style="background:#1c1c1e;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg></span><span>Roblox</span></button>
+<button type="button" class="cat-pill" data-pickcat="Minecraft"><span class="g-ico" style="background:#52a535;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg></span><span>Minecraft</span></button>
+<button type="button" class="cat-pill" data-pickcat="Brawl Stars"><span class="g-ico" style="background:#f59e0b;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C7.58 2 4 5.36 4 9.5c0 2.38 1.19 4.5 3 5.87V19c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-3.63c1.81-1.37 3-3.49 3-5.87C20 5.36 16.42 2 12 2zm-3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span><span>Brawl Stars</span></button>
+<button type="button" class="cat-pill" data-pickcat="PUBG Mobile"><span class="g-ico" style="background:#eab308;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg></span><span>PUBG Mobile</span></button>
+</div>
+<div class="search-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="homeSearchInput" data-i18n-ph="searchGamesPh" placeholder="Поиск по товарам..."></div>
+<div class="grid" id="shopCatalog"></div>
+</div></section>
+<section id="tab-news" class="tab"><div class="wrap">
+<div class="head-row"><h1 class="h1">News</h1><button type="button" class="btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
+<div class="banner b-news"><div class="b-shade"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
+<div class="card" id="newPostBox" style="display:none;"><h3 class="h3" data-i18n="pubNewsTitle">Новая запись в News</h3><input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок"><textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea><div class="row"><button type="button" class="btn-blue" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="btn-gray" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div></div>
+<div id="newsFeedList"></div>
+</div></section>
 
-    <main>
-        <!-- STORE -->
-        <section id="tab-shop" class="tab active">
-            <div class="page-wrap">
-                <div class="title-header">
-                    <h1 class="large-title">Store</h1>
-                    <button type="button" class="primary-pill sm" id="toggleSellFormBtn" data-i18n="placeBtn">+ Продать</button>
-                </div>
+<section id="tab-chats" class="tab"><div class="wrap">
+<div class="head-row"><h1 class="h1" data-i18n="chatsTitle">Чаты</h1></div>
+<div id="chatsListView"><div class="card grp" id="chatThreadsList"></div></div>
+<div id="chatDialogView" style="display:none;">
+<div class="chat-head"><button type="button" class="chip-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button><b id="dialogPeerTitle">@user</b><button type="button" class="chip-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button></div>
+<div class="chat-box" id="dialogMessagesBox"></div>
+<div class="comp"><input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение..."><button type="button" class="send-c" id="sendChatMsgBtn">➤</button></div>
+</div></div></section>
 
-                <div class="bento-banner banner-store">
-                    <div class="banner-glass">
-                        <h2 data-i18n="heroTitle">Цифровой маркет.</h2>
-                        <p data-i18n="heroSub">Игры, валюта и Telegram Stars с прямым чатом.</p>
-                    </div>
-                </div>
-                <div class="surface-card" id="sellFormBox" style="display:none;">
-                    <h3 class="card-h3" data-i18n="newLotTitle">Новое объявление</h3>
-                    <select id="pCat"><option value="" data-i18n="selCat">1. Выберите категорию...</option><option value="Telegram">Telegram</option><option value="Roblox">Roblox</option><option value="Minecraft">Minecraft</option><option value="Brawl Stars">Brawl Stars</option><option value="PUBG Mobile">PUBG Mobile</option></select>
-                    <select id="pPresetItem" disabled><option value="" data-i18n="selItemFirst">2. Сначала выберите категорию...</option></select>
-                    <input type="text" id="pDesc" data-i18n-ph="descPh" placeholder="Условия передачи">
-                    <div class="row-2"><input type="number" id="pQty" data-i18n-ph="qtyPh" placeholder="Количество (шт.)"><input type="number" id="pPrice" data-i18n-ph="pricePh" placeholder="Цена за 1 шт. (₽)"></div>
-                    <div class="row-gap"><button type="button" class="primary-pill" id="publishBtn" data-i18n="confirmPubBtn">Разместить</button><button type="button" class="ghost-pill" id="cancelSellBtn" data-i18n="cancelBtn">Отмена</button></div>
-                </div>
+<section id="tab-cart" class="tab"><div class="wrap">
+<div class="head-row"><h1 class="h1" data-i18n="cart">Корзина</h1></div>
+<div id="cartList"></div>
+<div class="card" id="cartSummary" style="display:none;"><div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:17px;"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div><button type="button" class="btn-blue full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button></div>
+</div></section>
 
-                <!-- Категории с цветными логотипами игр -->
-                <div class="game-cats-bar" id="homeCategories">
-                    <button type="button" class="game-pill active" data-pickcat="all">
-                        <span class="g-logo g-all">✦</span>
-                        <span data-i18n="catAll">Все</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Telegram">
-                        <span class="g-logo g-tg"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M22 2L2 9l7 4 3 8 4-5 5 4 1-18z"/></svg></span>
-                        <span>Telegram</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Roblox">
-                        <span class="g-logo g-rb"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M5 2l16 4-4 16L1 18 5 2zm6 8l-1 4 4 1 1-4-4-1z"/></svg></span>
-                        <span>Roblox</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Minecraft">
-                        <span class="g-logo g-mc"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg></span>
-                        <span>Minecraft</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Brawl Stars">
-                        <span class="g-logo g-bs"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-6z"/></svg></span>
-                        <span>Brawl Stars</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="PUBG Mobile">
-                        <span class="g-logo g-pb"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></span>
-                        <span>PUBG Mobile</span>
-                    </button>
-                </div>
+<section id="tab-card" class="tab"><div class="wrap">
+<div class="head-row"><h1 class="h1">Pay</h1></div>
+<div class="w-card"><div class="w-top"><div class="w-logo"><span>Z Pay</span></div><span class="w-chip"></span></div><div class="w-bal" id="balanceText">0 ₽</div><div class="w-bot"><span id="cardNumberText">5536 •••• •••• 0000</span><span id="cardHolderText">ГОСТЬ</span></div></div>
+<div class="card" id="sbpStep1"><h3 class="h3" data-i18n="sbpTitle">Пополнение через СБП</h3><p class="sub" data-i18n="sbpDesc">Введите сумму от 10 до 100 000 ₽</p><input type="number" id="customAmountInput" data-i18n-ph="sbpPh" placeholder="Сумма (₽)"><select id="sbpBankSelect"><option value="Т-Банк">Т-Банк</option><option value="СберБанк">СберБанк</option><option value="Альфа-Банк">Альфа-Банк</option><option value="ВТБ">ВТБ</option></select><button type="button" class="btn-blue full" id="createSbpInvoiceBtn" data-i18n="sbpBtn">Сформировать счет СБП</button></div>
+<div class="card" id="sbpStep2" style="display:none;text-align:center;"><div class="cat-r" style="justify-content:center;">СБП • МГНОВЕННОЕ ЗАЧИСЛЕНИЕ</div><h3 class="h3" id="sbpInvoiceSum">0 ₽</h3><p class="sub" id="sbpInvoiceBank">Банк: Т-Банк</p><div class="row"><button type="button" class="btn-blue" style="flex:1;" id="confirmSbpPaidBtn">Я оплатил</button><button type="button" class="btn-gray" id="cancelSbpBtn">Отмена</button></div></div>
+</div></section>
 
-                <div class="search-field">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="homeSearchInput" data-i18n-ph="searchGamesPh" placeholder="Поиск по товарам...">
-                </div>
+<section id="tab-profile" class="tab"><div class="wrap">
+<div class="card" id="loginView"><h3 class="h3">Safe ID.</h3><p class="sub" data-i18n="safeDesc">Вход по @username и личному паролю.</p><input type="text" id="userNameInput" placeholder="Telegram @username"><input type="password" id="userPassInput" data-i18n-ph="passPh" placeholder="Пароль (минимум 6 символов)"><button type="button" class="btn-blue full" id="loginBtn" data-i18n="loginBtn">Войти</button></div>
+<div id="userView" style="display:none;">
+<div class="p-card"><div class="p-ava" id="avatarClickBox"><img id="userAvatarImg" src="" alt="" style="display:none;"><span id="userAvatarLetter">Z</span></div><input type="file" id="avatarFileInput" accept="image/*" style="display:none;"><h2 class="p-title" id="displayUser">User</h2><div class="p-stat">online</div><div class="p-tiles"><button type="button" class="glass-btn" id="changeAvatarBtn"><span>📷</span><span data-i18n="setPhoto">Set Photo</span></button><button type="button" class="glass-btn" id="toggleEditBtn"><span>✏️</span><span data-i18n="editInfo">Edit Info</span></button><button type="button" class="glass-btn" id="togglePassBoxBtn"><span>🔒</span><span data-i18n="settingsBtn">Security</span></button></div></div>
+<div class="card" id="editInfoBox" style="display:none;"><h3 class="h3" data-i18n="editInfo">Edit Info</h3><input type="text" id="editNameInput" data-i18n-ph="namePh" placeholder="Имя"><input type="text" id="editUserInput" data-i18n-ph="userPh" placeholder="Новый @username"><input type="text" id="bioInput" data-i18n-ph="bioPh" placeholder="О себе (Bio)..."><button type="button" class="btn-blue full" id="saveBioBtn" data-i18n="savePassBtn">Сохранить</button></div>
+<div class="card" id="passChangeBox" style="display:none;"><h3 class="h3" data-i18n="changePassTitle">Смена пароля</h3><input type="password" id="oldPassInput" data-i18n-ph="oldPassPh" placeholder="Текущий пароль"><input type="password" id="newPassInput" data-i18n-ph="newPassPh" placeholder="Новый пароль (от 6 символов)"><button type="button" class="btn-blue full" id="changePassBtn" data-i18n="savePassBtn">Сохранить</button></div>
+<div class="card grp"><div class="info-r"><div class="info-v" id="bioTextVal">ZAVLERON Member</div><div class="info-k">Bio</div></div><div class="info-r"><div class="info-v" id="usernameVal">@user</div><div class="info-k">Username</div></div><div class="info-r" id="openMyReviewsBtn" style="cursor:pointer;"><div class="info-v">★ 5.0 • Мои отзывы</div><div class="info-k">Reviews & Rating</div></div></div>
+<div class="card grp">
+<div class="menu-row" id="toggleVerifyPanelBtn"><span class="sq c-bl" style="color:#fff;font-weight:800;">✓</span><div class="m-txt"><b>Verification Portal</b><span id="verifyStatusSub">Получить синюю галочку ✓</span></div><span>›</span></div>
+<div class="menu-row" id="toggleLookPanelBtn"><span class="sq c-or" style="color:#fff;">☀</span><div class="m-txt"><b>Look!</b><span data-i18n="lookSub">Оформление, ночной режим и лента</span></div><span>›</span></div>
+<div class="menu-row" id="buyPremiumBtn"><span class="sq c-pu" style="color:#fff;">★</span><div class="m-txt"><b>ZAVLERON Premium</b><span id="premStatusSub">Подключить в один клик ⭐</span></div><span>›</span></div>
+<div class="menu-row" data-tab="card"><span class="sq c-bl" style="color:#fff;">💳</span><div class="m-txt"><b>ZAVLERON Pay</b><span id="profCardSub">Баланс: 0 ₽</span></div><span>›</span></div>
+<div class="menu-row" id="toggleAdminPanelBtn" style="display:none;"><span class="sq c-dk" style="color:#fff;">🛡</span><div class="m-txt"><b>Admin Panel</b><span>Верификация, FAKE и модерация</span></div><span>›</span></div>
+<div class="menu-row" id="logoutBtn"><span class="sq c-rd" style="color:#fff;">↪</span><div class="m-txt"><b data-i18n="actExit">Выйти</b><span data-i18n="safeOutSub">Завершить сеанс Safe ID</span></div><span>›</span></div>
+</div>
+<div class="card" id="verifyPortalBox" style="display:none;"><h3 class="h3">✓ Verification Portal</h3><p class="sub" id="verifyPortalDesc">Подтвердите подлинность аккаунта.</p><div id="verifyFormFields"><select id="verifyTypeSelect"><option value="Проверенный продавец">Проверенный продавец</option><option value="Автор / Блогер">Автор / Блогер</option><option value="Официальный магазин">Официальный магазин</option></select><input type="text" id="verifyLinkInput" placeholder="Ссылка на Telegram или портфолио"><button type="button" class="btn-blue full" id="submitVerifyBtn">Подать заявку</button></div></div>
+<div class="card" id="lookSettingsPanel" style="display:none;"><h3 class="h3">Look! — Оформление</h3><div class="swatches" style="margin-bottom:12px;"><button type="button" class="sw" data-accent="#0071e3" style="background:#0071e3;"></button><button type="button" class="sw" data-accent="#5e5ce6" style="background:#5e5ce6;"></button><button type="button" class="sw" data-accent="#34c759" style="background:#34c759;"></button><button type="button" class="sw" data-accent="#ff9500" style="background:#ff9500;"></button><button type="button" class="sw" data-accent="#ff2d55" style="background:#ff2d55;"></button><button type="button" class="btn-gray sm" id="lookModeBtn" style="margin-left:auto;">Ночной режим</button></div><div class="row"><button type="button" class="btn-gray sm" id="newsStyleCompactBtn">Компактная лента</button><button type="button" class="btn-gray sm" id="newsStyleLargeBtn">С обложкой</button></div></div>
+<div class="card" id="adminPanelBox" style="display:none;"><h3 class="h3">Admin Panel</h3><div id="adminVerifyList" style="margin-bottom:12px;"></div><div id="adminLotsList"></div></div>
+</div></div></section>
+</main>
+<div class="modal-bg" id="reviewsModal" style="display:none;"><div class="card modal-box"><div class="m-top"><h3 id="modalSellerTitle">Комментарии</h3><button type="button" class="chip-btn ico" id="closeReviewsBtn">✕</button></div><div id="reviewsList"></div><div id="reviewFormBlock"><select id="reviewStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select><input type="text" id="reviewTextInput" data-i18n-ph="commPh" placeholder="Комментарий..."><button type="button" class="btn-blue full" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button></div></div></div>
+<div class="modal-bg" id="peerProfileModal" style="display:none;"><div class="card modal-box" style="text-align:center;"><div class="m-top"><h3 id="peerModalName">Участник</h3><button type="button" class="chip-btn ico" id="closePeerModalBtn">✕</button></div><div class="p-ava" style="margin:0 auto 10px;" id="peerModalAva">U</div><div class="info-k" id="peerModalUser" style="margin-bottom:8px;">@user</div><p class="sub" id="peerModalBio">Участник ZAVLERON</p><div class="row" style="margin-top:14px;"><button type="button" class="btn-blue" style="flex:1;" id="peerWriteMsgBtn">Написать</button><button type="button" class="btn-gray" id="peerReviewsBtn">Отзывы</button></div></div></div>
+<nav class="dock">
+<button type="button" class="d-btn active" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i18n="navShop">Store</span></button>
+<button type="button" class="d-btn" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span data-i18n="navNews">News</span></button>
+<button type="button" class="d-btn" data-tab="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="navChats">Чаты</span></button>
+<button type="button" class="d-btn" data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="navCard">Pay</span></button>
+<button type="button" class="d-btn" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProf">Profile</span></button>
+</nav>
+<script>
+const SB_URL = 'https://supabase.co';
+const SB_KEY = 'sb_publishable_fmW8gZKNFdPAJjULg7JIMQ_konzZ_aI';
 
-                <div class="store-bento-grid" id="shopCatalog"></div>
-            </div>
-        </section>
+async function sb(path, opts = {}) {
+    try {
+        const res = await fetch(SB_URL + '/rest/v1/' + path, {
+            ...opts,
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation', ...(opts.headers || {}) }
+        });
+        if (!res.ok) return null;
+        const t = await res.text();
+        return t ? JSON.parse(t) : null;
+    } catch { return null; }
+}
 
-        <!-- NEWS -->
-        <section id="tab-news" class="tab">
-            <div class="page-wrap">
-                <div class="title-header"><h1 class="large-title">News</h1><button type="button" class="primary-pill sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button></div>
-                <div class="bento-banner banner-news"><div class="banner-glass"><h2 data-i18n="newsBannerTitle">Новости проекта.</h2><p data-i18n="newsBannerSub">Анонсы и обновления ZAVLERON.</p></div></div>
-                <div class="surface-card" id="newPostBox" style="display:none;">
-                    <h3 class="card-h3" data-i18n="pubNewsTitle">Новая запись в News</h3>
-                    <input type="text" id="postTitleInput" data-i18n-ph="postTitlePh" placeholder="Заголовок">
-                    <textarea id="postTextInput" rows="3" data-i18n-ph="postTextPh" placeholder="Текст новости..."></textarea>
-                    <div class="row-gap"><button type="button" class="primary-pill" id="publishNewsBtn" data-i18n="pubBtn">Опубликовать</button><button type="button" class="ghost-pill" id="cancelNewsBtn" data-i18n="cancelBtn">Отмена</button></div>
-                </div>
-                <div id="newsFeedList"></div>
-            </div>
-        </section>
-        <!-- ЧАТЫ КАК В TELEGRAM -->
-        <section id="tab-chats" class="tab">
-            <div class="page-wrap">
-                <div class="title-header"><h1 class="large-title" data-i18n="chatsTitle">Чаты</h1></div>
-                <div id="chatsListView">
-                    <div class="surface-card grouped-list" id="chatThreadsList"></div>
-                </div>
-                <div id="chatDialogView" style="display:none;">
-                    <div class="tg-chat-topbar">
-                        <button type="button" class="pill-btn" id="backToChatsBtn">‹ <span data-i18n="backBtn">Назад</span></button>
-                        <div class="tg-peer-info">
-                            <b id="dialogPeerTitle">@user</b>
-                            <span id="dialogPeerSub">в сети</span>
-                        </div>
-                        <button type="button" class="pill-btn" id="viewPeerProfileBtn" data-i18n="profBtn">Профиль</button>
-                    </div>
-                    <div class="tg-wallpaper-chat" id="dialogMessagesBox"></div>
-                    <div class="tg-composer">
-                        <input type="text" id="chatMsgInput" data-i18n-ph="msgPh" placeholder="Сообщение...">
-                        <button type="button" class="tg-send-circle" id="sendChatMsgBtn">➤</button>
-                    </div>
-                </div>
-            </div>
-        </section>
+const dict = {
+    ru: { placeBtn: '+ Продать', heroTitle: 'Цифровой маркет.', heroSub: 'Игры, валюта и Telegram Stars с прямым чатом.', newLotTitle: 'Новое объявление', selCat: '1. Выберите категорию...', selItemFirst: '2. Сначала выберите категорию...', descPh: 'Условия передачи', qtyPh: 'Количество (шт.)', pricePh: 'Цена за 1 шт. (₽)', confirmPubBtn: 'Разместить', cancelBtn: 'Отмена', catAll: 'Все', searchGamesPh: 'Поиск по товарам...', newPostBtn: '+ Пост', newsBannerTitle: 'Новости проекта.', newsBannerSub: 'Анонсы и обновления ZAVLERON.', pubNewsTitle: 'Новая запись в News', postTitlePh: 'Заголовок', postTextPh: 'Текст новости...', pubBtn: 'Опубликовать', chatsTitle: 'Чаты', backBtn: 'Назад', profBtn: 'Профиль', msgPh: 'Сообщение...', cart: 'Корзина', totalPay: 'Итого', payBtn: 'Оплатить', sbpTitle: 'Пополнение через СБП', sbpDesc: 'Введите сумму от 10 до 100 000 ₽', sbpPh: 'Сумма (₽)', sbpBtn: 'Сформировать счет СБП', safeDesc: 'Вход по @username и личному паролю.', passPh: 'Пароль (минимум 6 символов)', loginBtn: 'Войти', setPhoto: 'Set Photo', editInfo: 'Edit Info', settingsBtn: 'Security', namePh: 'Имя', userPh: 'Новый @username', bioPh: 'О себе (Bio)...', savePassBtn: 'Сохранить', changePassTitle: 'Смена пароля', oldPassPh: 'Текущий пароль', newPassPh: 'Новый пароль (от 6 символов)', lookSub: 'Оформление, ночной режим и лента', actExit: 'Выйти', safeOutSub: 'Завершить сеанс Safe ID', commPh: 'Комментарий...', sendBtn: 'Отправить', navShop: 'Store', navNews: 'News', navChats: 'Чаты', navCard: 'Pay', navProf: 'Profile', buyBtn: 'Купить', chatBtn: 'Чат', delLot: 'Снять', delItem: 'Удалить', emptyCart: 'Корзина пуста.', emptyMkt: 'В этой категории пока нет лотов.' },
+    en: { placeBtn: '+ Sell', heroTitle: 'Digital Market.', heroSub: 'Games, currency and Telegram Stars with direct chat.', newLotTitle: 'New Listing', selCat: '1. Select category...', selItemFirst: '2. Select category first...', descPh: 'Delivery terms', qtyPh: 'Quantity (pcs)', pricePh: 'Price per 1 pc (₽)', confirmPubBtn: 'Publish', cancelBtn: 'Cancel', catAll: 'All', searchGamesPh: 'Search items...', newPostBtn: '+ Post', newsBannerTitle: 'Project News.', newsBannerSub: 'ZAVLERON updates and announcements.', pubNewsTitle: 'New Post in News', postTitlePh: 'Headline', postTextPh: 'News text...', pubBtn: 'Publish', chatsTitle: 'Chats', backBtn: 'Back', profBtn: 'Profile', msgPh: 'Message...', cart: 'Cart', totalPay: 'Total', payBtn: 'Pay Now', sbpTitle: 'Top Up via SBP', sbpDesc: 'Enter amount from 10 to 100,000 ₽', sbpPh: 'Amount (₽)', sbpBtn: 'Create SBP Invoice', safeDesc: 'Sign in with @username and password.', passPh: 'Password (min 6 chars)', loginBtn: 'Sign In', setPhoto: 'Set Photo', editInfo: 'Edit Info', settingsBtn: 'Security', namePh: 'Display Name', userPh: 'New @username', bioPh: 'About you (Bio)...', savePassBtn: 'Save', changePassTitle: 'Change Password', oldPassPh: 'Current password', newPassPh: 'New password (min 6 chars)', lookSub: 'Themes, night mode and feed style', actExit: 'Log Out', safeOutSub: 'End Safe ID session', commPh: 'Comment...', sendBtn: 'Send', navShop: 'Store', navNews: 'News', navChats: 'Chats', navCard: 'Pay', navProf: 'Profile', buyBtn: 'Buy', chatBtn: 'Chat', delLot: 'Remove', delItem: 'Delete', emptyCart: 'Cart is empty.', emptyMkt: 'No listings in this category yet.' }
+};
 
-        <!-- КОРЗИНА -->
-        <section id="tab-cart" class="tab">
-            <div class="page-wrap">
-                <div class="title-header"><h1 class="large-title" data-i18n="cart">Корзина</h1></div>
-                <div id="cartList"></div>
-                <div class="surface-card" id="cartSummary" style="display:none;">
-                    <div class="sum-line"><span data-i18n="totalPay">Итого</span><b id="cartTotal">0 ₽</b></div>
-                    <button type="button" class="primary-pill full" id="checkoutBtn" data-i18n="payBtn">Оплатить</button>
-                </div>
-            </div>
-        </section>
+const gTags = {
+    'Telegram': '<span class="g-ico" style="width:18px;height:18px;background:#26a5e4;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></span>',
+    'Roblox': '<span class="g-ico" style="width:18px;height:18px;background:#1c1c1e;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg></span>',
+    'Minecraft': '<span class="g-ico" style="width:18px;height:18px;background:#52a535;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg></span>',
+    'Brawl Stars': '<span class="g-ico" style="width:18px;height:18px;background:#f59e0b;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M12 2C7.58 2 4 5.36 4 9.5c0 2.38 1.19 4.5 3 5.87V19c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-3.63c1.81-1.37 3-3.49 3-5.87C20 5.36 16.42 2 12 2z"/></svg></span>',
+    'PUBG Mobile': '<span class="g-ico" style="width:18px;height:18px;background:#eab308;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg></span>'
+};
 
-        <!-- PAY -->
-        <section id="tab-card" class="tab">
-            <div class="page-wrap">
-                <div class="title-header"><h1 class="large-title">Pay</h1></div>
-                <div class="pay-card-box">
-                    <div class="pay-top">
-                        <div class="pay-badge"><svg width="18" height="14" viewBox="0 0 260 180" fill="none"><path d="M75 20H185L85 130H195" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><circle cx="135" cy="75" r="46" stroke="currentColor" stroke-width="18"/></svg><span>Pay</span></div>
-                        <span class="pay-chip"></span>
-                    </div>
-                    <div class="pay-amount" id="balanceText">0 ₽</div>
-                    <div class="pay-meta"><span id="cardNumberText">5536 •••• •••• 0000</span><span id="cardHolderText">ГОСТЬ</span></div>
-                </div>
-                <div class="surface-card" id="sbpStep1">
-                    <h3 class="card-h3" data-i18n="sbpTitle">Пополнение через СБП</h3>
-                    <p class="muted-txt" data-i18n="sbpDesc">Введите сумму от 10 до 100 000 ₽ для формирования счета СБП</p>
-                    <input type="number" id="customAmountInput" data-i18n-ph="sbpPh" placeholder="Сумма пополнения (₽)">
-                    <select id="sbpBankSelect"><option value="Т-Банк (Тинькофф)">Т-Банк (Тинькофф)</option><option value="СберБанк">СберБанк</option><option value="Альфа-Банк">Альфа-Банк</option><option value="ВТБ">ВТБ</option><option value="Озон Банк">Озон Банк</option></select>
-                    <button type="button" class="primary-pill full" id="createSbpInvoiceBtn" data-i18n="sbpBtn">Сформировать счет СБП</button>
-                </div>
-                <div class="surface-card" id="sbpStep2" style="display:none; text-align:center;">
-                    <span class="cat-label">СБП • МГНОВЕННОЕ ЗАЧИСЛЕНИЕ</span>
-                    <h3 class="card-h3" id="sbpInvoiceSum">0 ₽</h3>
-                    <p class="muted-txt" id="sbpInvoiceBank">Банк: Т-Банк</p>
-                    <p class="muted-txt" style="margin-top:8px;">Переведите точную сумму по СБП и подтвердите платеж:</p>
-                    <div class="row-gap"><button type="button" class="primary-pill" style="flex:1;" id="confirmSbpPaidBtn">Я оплатил</button><button type="button" class="ghost-pill" id="cancelSbpBtn">Отмена</button></div>
-                </div>
-            </div>
-        </section>
+const presets = {
+    'Telegram': ['50 Telegram Stars', '100 Telegram Stars', '250 Telegram Stars', '500 Telegram Stars', '1 000 Telegram Stars', 'Telegram Premium 3 мес.'],
+    'Roblox': ['400 Robux', '800 Robux', '1 700 Robux', '4 500 Robux', 'Roblox Premium 450'],
+    'Minecraft': ['Minecraft Java & Bedrock', '1 720 Minecoins', '3 500 Minecoins'],
+    'Brawl Stars': ['80 Гемов / Gems', '170 Гемов / Gems', '360 Гемов / Gems', 'Brawl Pass Plus'],
+    'PUBG Mobile': ['325 UC', '660 UC', '1 800 UC', 'Royale Pass Pack']
+};
 
-        <!-- ПРОФИЛЬ И НАСТРОЙКИ -->
-        <section id="tab-profile" class="tab">
-            <div class="page-wrap">
-                <div class="surface-card" id="loginView">
-                    <h3 class="card-h3">Safe ID.</h3>
-                    <p class="muted-txt" data-i18n="safeDesc">Вход по @username и личному паролю.</p>
-                    <input type="text" id="userNameInput" placeholder="Telegram @username">
-                    <input type="password" id="userPassInput" data-i18n-ph="passPh" placeholder="Пароль (минимум 6 символов)">
-                    <button type="button" class="primary-pill full" id="loginBtn" data-i18n="loginBtn">Войти</button>
-                </div>
+const defaultLots = [
+    { id: 'd1', seller: 'ZAVLERON', cat: 'Telegram', title: '100 Telegram Stars', desc: 'Мгновенная отправка по @username.', qty: 99, price: 155, fake: false },
+    { id: 'd2', seller: 'ZAVLERON', cat: 'Telegram', title: '500 Telegram Stars', desc: 'Быстрое зачисление без входа.', qty: 99, price: 779, fake: false },
+    { id: 'd3', seller: 'ZAVLERON', cat: 'Roblox', title: '400 Robux', desc: 'Пополнение по нику или геймпассу.', qty: 50, price: 499, fake: false },
+    { id: 'd4', seller: 'ZAVLERON', cat: 'Roblox', title: '800 Robux', desc: 'Быстрая доставка на аккаунт.', qty: 35, price: 980, fake: false },
+    { id: 'd5', seller: 'ZAVLERON', cat: 'Minecraft', title: 'Minecraft Java & Bedrock', desc: 'Лицензионный ключ активации.', qty: 20, price: 1890, fake: false },
+    { id: 'd6', seller: 'ZAVLERON', cat: 'Minecraft', title: '1 720 Minecoins', desc: 'Код для Minecraft Marketplace.', qty: 45, price: 790, fake: false },
+    { id: 'd7', seller: 'ZAVLERON', cat: 'Brawl Stars', title: '80 Гемов / Gems', desc: 'Пополнение по Supercell ID.', qty: 30, price: 479, fake: false },
+    { id: 'd8', seller: 'ZAVLERON', cat: 'Brawl Stars', title: 'Brawl Pass Plus', desc: 'Активация через Supercell Store.', qty: 15, price: 1190, fake: false },
+    { id: 'd9', seller: 'ZAVLERON', cat: 'PUBG Mobile', title: '325 UC', desc: 'Мгновенная доставка по Player ID.', qty: 40, price: 459, fake: false },
+    { id: 'd10', seller: 'ZAVLERON', cat: 'PUBG Mobile', title: '660 UC', desc: 'Моментальное зачисление по ID.', qty: 30, price: 899, fake: false }
+];
 
-                <div id="userView" style="display:none;">
-                    <div class="prof-banner">
-                        <div class="prof-ava" id="avatarClickBox"><img id="userAvatarImg" src="" alt="" style="display:none;"><span id="userAvatarLetter">Z</span></div>
-                        <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
-                        <h2 class="prof-name" id="displayUser">User</h2>
-                        <div class="prof-online">online</div>
-                        <div class="prof-actions-3">
-                            <button type="button" class="glass-action" id="changeAvatarBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n="setPhoto">Set Photo</span></button>
-                            <button type="button" class="glass-action" id="toggleEditBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span data-i18n="editInfo">Edit Info</span></button>
-                            <button type="button" class="glass-action" id="togglePassBoxBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="settingsBtn">Security</span></button>
-                        </div>
-                    </div>
+const ADMINS = ['baldwin', 'more_gyd', 'zavleron'];
+let user = JSON.parse(localStorage.getItem('zv_user')) || null;
+let accounts = JSON.parse(localStorage.getItem('zv_accs')) || {};
+let theme = localStorage.getItem('zv_theme') || 'light';
+let accent = localStorage.getItem('zv_accent') || '#0071e3';
+let newsStyle = localStorage.getItem('zv_nstyle') || 'large';
+let lang = localStorage.getItem('zv_lang') || 'ru';
+let market = JSON.parse(localStorage.getItem('zv_mkt')) || defaultLots;
+let reviews = JSON.parse(localStorage.getItem('zv_revs')) || {};
+let reacts = JSON.parse(localStorage.getItem('zv_reacts')) || {};
+let cart = JSON.parse(localStorage.getItem('zv_cart')) || [];
+let posts = JSON.parse(localStorage.getItem('zv_posts')) || [{ id: 'p1', author: 'ZAVLERON', date: 'Сегодня', title: 'Добро пожаловать в ZAVLERON', text: 'Покупайте игры и Telegram Stars, общайтесь с продавцами в чатах до оплаты и подключайте ZAVLERON Premium в один клик.', r: { fire: 15, heart: 9, like: 6 }, c: [] }];
+let homeCat = 'all', activePeer = '', modalCtx = { type: '', id: '' }, pendingSbp = 0, chatPoll = null;
+const tr = k => (dict[lang] && dict[lang][k]) || dict.ru[k] || k;
+const isAdmin = u => u && ADMINS.includes(u.name.toLowerCase());
+const canPostNews = u => u && (u.premium || isAdmin(u));
+function saveUser() {
+    if (!user) return;
+    accounts[user.name.toLowerCase()].u = user;
+    try { localStorage.setItem('zv_accs', JSON.stringify(accounts)); localStorage.setItem('zv_user', JSON.stringify(user)); } catch {}
+    sb('zav_users?username=eq.' + encodeURIComponent(user.name.toLowerCase()), { method: 'PATCH', body: JSON.stringify({ display_name: user.displayName, bio: user.bio, avatar: user.ava, balance: user.bal, premium: user.premium }) });
+}
+function updateThemeIcon() {
+    const isDark = document.body.classList.contains('dark');
+    document.getElementById('themeBtn').innerHTML = isDark
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+}
 
-                    <div class="surface-card" id="editInfoBox" style="display:none;">
-                        <h3 class="card-h3" data-i18n="editInfo">Edit Info</h3>
-                        <input type="text" id="editNameInput" data-i18n-ph="namePh" placeholder="Имя">
-                        <input type="text" id="editUserInput" data-i18n-ph="userPh" placeholder="Новый @username">
-                        <input type="text" id="bioInput" data-i18n-ph="bioPh" placeholder="О себе (Bio)...">
-                        <button type="button" class="primary-pill full" id="saveBioBtn" data-i18n="savePassBtn">Сохранить</button>
-                    </div>
+function setLang(l) {
+    lang = l; localStorage.setItem('zv_lang', l);
+    document.getElementById('langBtn').textContent = l.toUpperCase();
+    document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = tr(el.dataset.i18n));
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tr(el.dataset.i18nPh));
+    drawShop(); drawNews(); drawChats(); drawCart(); drawCard();
+}
 
-                    <div class="surface-card" id="passChangeBox" style="display:none;">
-                        <h3 class="card-h3" data-i18n="changePassTitle">Смена пароля</h3>
-                        <input type="password" id="oldPassInput" data-i18n-ph="oldPassPh" placeholder="Текущий пароль">
-                        <input type="password" id="newPassInput" data-i18n-ph="newPassPh" placeholder="Новый пароль (от 6 символов)">
-                        <button type="button" class="primary-pill full" id="changePassBtn" data-i18n="savePassBtn">Сохранить</button>
-                    </div>
-                    <div class="surface-card grouped-list">
-                        <div class="info-line"><div class="info-v" id="bioTextVal">ZAVLERON Member</div><div class="info-k">Bio</div></div>
-                        <div class="info-line"><div class="info-v" id="usernameVal">@user</div><div class="info-k">Username</div></div>
-                        <div class="info-line" id="openMyReviewsBtn" style="cursor:pointer;"><div class="info-v" id="displayRating">★ 5.0 • Мои отзывы</div><div class="info-k">Reviews & Rating</div></div>
-                    </div>
+function goTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.d-btn').forEach(b => b.classList.remove('active'));
+    const tEl = document.getElementById('tab-' + name);
+    const bEl = document.querySelector(`.d-btn[data-tab="${name}"]`);
+    if (tEl) tEl.classList.add('active');
+    if (bEl) bEl.classList.add('active');
+    if (name === 'chats') drawChats();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-                    <div class="surface-card grouped-list">
-                        <div class="menu-line" id="toggleVerifyPanelBtn"><span class="ico-sq bg-blue"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><div class="menu-lbl"><b>Verification Portal</b><span id="verifyStatusSub">Получить синюю галочку ✓</span></div><span class="arrow">›</span></div>
-                        <div class="menu-line" id="toggleLookPanelBtn"><span class="ico-sq bg-orange"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><div class="menu-lbl"><b>Look!</b><span data-i18n="lookSub">Оформление, ночной режим и лента</span></div><span class="arrow">›</span></div>
-                        <div class="menu-line" id="buyPremiumBtn"><span class="ico-sq bg-purple"><svg width="17" height="17" viewBox="0 0 24 24" fill="white"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><div class="menu-lbl"><b>ZAVLERON Premium</b><span id="premStatusSub">Подключить в один клик ⭐</span></div><span class="arrow">›</span></div>
-                        <div class="menu-line" data-tab="card"><span class="ico-sq bg-blue"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><div class="menu-lbl"><b>ZAVLERON Pay</b><span id="profCardSub">Баланс: 0 ₽</span></div><span class="arrow">›</span></div>
-                        <div class="menu-line" id="toggleAdminPanelBtn" style="display:none;"><span class="ico-sq bg-dark"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><div class="menu-lbl"><b>Admin Panel</b><span>Верификация, FAKE и модерация</span></div><span class="arrow">›</span></div>
-                        <div class="menu-line" id="logoutBtn"><span class="ico-sq bg-red"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><div class="menu-lbl"><b data-i18n="actExit">Выйти</b><span data-i18n="safeOutSub">Завершить сеанс Safe ID</span></div><span class="arrow">›</span></div>
-                    </div>
+document.addEventListener('DOMContentLoaded', () => {
+    document.documentElement.style.setProperty('--accent', accent);
+    if (theme === 'dark') document.body.classList.add('dark');
+    updateThemeIcon(); setLang(lang); if (user) showProf();
 
-                    <div class="surface-card" id="verifyPortalBox" style="display:none;">
-                        <div class="row-gap" style="align-items:center;margin-bottom:6px;"><span class="verif-badge-lg">✓</span><h3 class="card-h3" style="margin:0;">Verification Portal</h3></div>
-                        <p class="muted-txt" id="verifyPortalDesc">Подтвердите подлинность аккаунта или магазина.</p>
-                        <div id="verifyFormFields">
-                            <select id="verifyTypeSelect"><option value="Проверенный продавец">Проверенный продавец</option><option value="Автор / Блогер">Автор / Блогер</option><option value="Официальный магазин">Официальный магазин</option></select>
-                            <input type="text" id="verifyLinkInput" placeholder="Ссылка на Telegram-канал или портфолио">
-                            <button type="button" class="primary-pill full" id="submitVerifyBtn">Подать заявку</button>
-                        </div>
-                    </div>
+    const flipTheme = () => { document.body.classList.toggle('dark'); localStorage.setItem('zv_theme', document.body.classList.contains('dark') ? 'dark' : 'light'); updateThemeIcon(); };
+    document.getElementById('themeBtn').onclick = flipTheme;
+    document.getElementById('lookModeBtn').onclick = flipTheme;
+    document.querySelectorAll('.sw').forEach(b => b.onclick = () => { accent = b.dataset.accent; localStorage.setItem('zv_accent', accent); document.documentElement.style.setProperty('--accent', accent); });
+    document.getElementById('langBtn').onclick = () => setLang(lang === 'ru' ? 'en' : 'ru');
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => goTab(b.dataset.tab));
 
-                    <div class="surface-card" id="lookSettingsPanel" style="display:none;">
-                        <h3 class="card-h3">Look! — Оформление</h3>
-                        <p class="muted-txt">Акцентный цвет:</p>
-                        <div class="swatches" style="margin-bottom:14px;"><button type="button" class="sw" data-accent="#007aff" style="background:#007aff;"></button><button type="button" class="sw" data-accent="#5e5ce6" style="background:#5e5ce6;"></button><button type="button" class="sw" data-accent="#34c759" style="background:#34c759;"></button><button type="button" class="sw" data-accent="#ff9500" style="background:#ff9500;"></button><button type="button" class="sw" data-accent="#ff2d55" style="background:#ff2d55;"></button><button type="button" class="ghost-pill sm" id="lookModeBtn" style="margin-left:auto;">Ночной режим</button></div>
-                        <p class="muted-txt">Вид ленты News:</p>
-                        <div class="row-gap"><button type="button" class="ghost-pill sm" id="newsStyleCompactBtn">Компактный</button><button type="button" class="ghost-pill sm" id="newsStyleLargeBtn">С обложкой</button></div>
-                    </div>
+    document.querySelectorAll('.cat-pill').forEach(btn => btn.onclick = () => { document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active')); btn.classList.add('active'); homeCat = btn.dataset.pickcat; drawShop(); });
+    document.getElementById('homeSearchInput').oninput = drawShop;
 
-                    <div class="surface-card" id="adminPanelBox" style="display:none;"><h3 class="card-h3">Admin Panel</h3><div id="adminVerifyList" style="margin-bottom:12px;"></div><div id="adminLotsList"></div></div>
-                </div>
-            </div>
-        </section>
-    </main>
+    const catSel = document.getElementById('pCat'), itemSel = document.getElementById('pPresetItem');
+    catSel.onchange = () => {
+        itemSel.innerHTML = '';
+        if (!presets[catSel.value]) { itemSel.disabled = true; itemSel.innerHTML = `<option value="">${tr('selItemFirst')}</option>`; return; }
+        itemSel.disabled = false; presets[catSel.value].forEach(n => { const o = document.createElement('option'); o.value = o.textContent = n; itemSel.appendChild(o); });
+    };
+    document.getElementById('toggleSellFormBtn').onclick = () => { if (!user) return alert('Войдите в профиль'); const b = document.getElementById('sellFormBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('cancelSellBtn').onclick = () => document.getElementById('sellFormBox').style.display = 'none';
+    document.getElementById('publishBtn').onclick = () => {
+        if (!user) return;
+        const cat = catSel.value, title = itemSel.value, desc = document.getElementById('pDesc').value.trim(), qty = Number(document.getElementById('pQty').value) || 1, price = Number(document.getElementById('pPrice').value);
+        if (!cat || !title || desc.length < 4 || !price) return alert('Заполните все поля');
+        market.unshift({ id: 'm' + Date.now(), seller: user.name, cat, title, desc, qty, price, fake: false });
+        localStorage.setItem('zv_mkt', JSON.stringify(market)); document.getElementById('sellFormBox').style.display = 'none'; drawShop(); renderAdmin();
+    };
 
-    <div class="modal-backdrop" id="reviewsModal" style="display:none;"><div class="surface-card modal-sheet"><div class="modal-head"><h3 id="modalSellerTitle">Комментарии</h3><button type="button" class="pill-btn icon-only" id="closeReviewsBtn">✕</button></div><div id="reviewsList"></div><div id="reviewFormBlock"><select id="reviewStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select><input type="text" id="reviewTextInput" data-i18n-ph="commPh" placeholder="Комментарий..."><button type="button" class="primary-pill full" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button></div></div></div>
-    <div class="modal-backdrop" id="peerProfileModal" style="display:none;"><div class="surface-card modal-sheet" style="text-align:center;"><div class="modal-head"><h3 id="peerModalName">Участник</h3><button type="button" class="pill-btn icon-only" id="closePeerModalBtn">✕</button></div><div class="prof-ava" style="margin:0 auto 10px;" id="peerModalAva">U</div><div class="info-k" id="peerModalUser" style="margin-bottom:8px;">@user</div><p class="muted-txt" id="peerModalBio">Участник ZAVLERON</p><div class="row-gap" style="margin-top:14px;"><button type="button" class="primary-pill" style="flex:1;" id="peerWriteMsgBtn">Написать</button><button type="button" class="ghost-pill" id="peerReviewsBtn">Отзывы</button></div></div></div>
+    document.getElementById('togglePostFormBtn').onclick = () => { if (!user) return alert('Войдите в профиль'); if (!canPostNews(user)) return alert('Подключите ZAVLERON Premium в профиле!'); const b = document.getElementById('newPostBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('cancelNewsBtn').onclick = () => document.getElementById('newPostBox').style.display = 'none';
+    document.getElementById('publishNewsBtn').onclick = () => {
+        if (!canPostNews(user)) return;
+        const title = document.getElementById('postTitleInput').value.trim(), text = document.getElementById('postTextInput').value.trim();
+        if (title.length < 3 || text.length < 5) return;
+        posts.unshift({ id: 'p' + Date.now(), author: '@' + user.name, date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), title, text, r: { fire: 0, heart: 0, like: 0 }, c: [] });
+        localStorage.setItem('zv_posts', JSON.stringify(posts)); document.getElementById('postTitleInput').value = ''; document.getElementById('postTextInput').value = ''; document.getElementById('newPostBox').style.display = 'none'; drawNews();
+    };
+    document.getElementById('backToChatsBtn').onclick = () => {
+        if (chatPoll) clearInterval(chatPoll);
+        document.getElementById('chatDialogView').style.display = 'none';
+        document.getElementById('chatsListView').style.display = 'block';
+        drawChats();
+    };
+    document.getElementById('viewPeerProfileBtn').onclick = () => { if (activePeer && activePeer !== 'Support') openPeerModal(activePeer); };
+    const sendMsg = async () => {
+        const inp = document.getElementById('chatMsgInput'), txt = inp.value.trim();
+        if (!txt || !activePeer) return;
+        if (!user) return alert('Войдите в профиль');
+        if (activePeer.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя писать самому себе');
+        const room = activePeer === 'Support' ? 'support_' + user.name.toLowerCase() : [user.name.toLowerCase(), activePeer.toLowerCase()].sort().join('_');
+        inp.value = '';
+        await sb('zav_messages', { method: 'POST', body: JSON.stringify({ room, sender: user.name, text: txt }) });
+        if (activePeer === 'Support') {
+            await sb('zav_messages', { method: 'POST', body: JSON.stringify({ room, sender: 'Support', text: 'Оператор принял обращение и скоро ответит вам.' }) });
+        }
+        openDialog(activePeer);
+    };
+    document.getElementById('sendChatMsgBtn').onclick = sendMsg;
+    document.getElementById('chatMsgInput').onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
 
-    <nav class="bottom-dock">
-        <button type="button" class="dock-btn active" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span data-i18n="navShop">Store</span></button>
-        <button type="button" class="dock-btn" data-tab="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span data-i18n="navNews">News</span></button>
-        <button type="button" class="dock-btn" data-tab="chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="navChats">Чаты</span></button>
-        <button type="button" class="dock-btn" data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span data-i18n="navCard">Pay</span></button>
-        <button type="button" class="dock-btn" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProf">Profile</span></button>
-    </nav>
+    document.getElementById('createSbpInvoiceBtn').onclick = () => {
+        if (!user) return alert('Сначала войдите в профиль');
+        const v = Number(document.getElementById('customAmountInput').value);
+        if (!v || v < 10 || v > 100000) return alert('Сумма от 10 до 100 000 ₽');
+        pendingSbp = v;
+        document.getElementById('sbpInvoiceSum').textContent = v.toLocaleString('ru-RU') + ' ₽';
+        document.getElementById('sbpInvoiceBank').textContent = 'Банк: ' + document.getElementById('sbpBankSelect').value;
+        document.getElementById('sbpStep1').style.display = 'none'; document.getElementById('sbpStep2').style.display = 'block';
+    };
+    document.getElementById('cancelSbpBtn').onclick = () => { pendingSbp = 0; document.getElementById('sbpStep2').style.display = 'none'; document.getElementById('sbpStep1').style.display = 'block'; };
+    document.getElementById('confirmSbpPaidBtn').onclick = () => {
+        if (!user || !pendingSbp) return;
+        user.bal = (user.bal || 0) + pendingSbp; saveUser();
+        pendingSbp = 0; document.getElementById('customAmountInput').value = '';
+        document.getElementById('sbpStep2').style.display = 'none'; document.getElementById('sbpStep1').style.display = 'block';
+        drawCard(); alert('Оплата подтверждена! Баланс пополнен.');
+    };
 
-    <script src="app.js?v=2000"></script>
+    document.getElementById('checkoutBtn').onclick = () => {
+        if (!user) return alert('Войдите в профиль');
+        const tot = cart.reduce((s, x) => s + x.price, 0);
+        if ((user.bal || 0) < tot) return alert('Недостаточно средств на Pay');
+        user.bal -= tot; saveUser(); cart = []; localStorage.setItem('zv_cart', '[]');
+        drawCard(); drawCart(); alert('Заказ оплачен!');
+    };
+
+    const fIn = document.getElementById('avatarFileInput');
+    document.getElementById('avatarClickBox').onclick = () => fIn.click();
+    document.getElementById('changeAvatarBtn').onclick = () => fIn.click();
+    fIn.onchange = e => {
+        const file = e.target.files[0]; if (!file || !user) return;
+        const rd = new FileReader();
+        rd.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                const cv = document.createElement('canvas'); cv.width = 140; cv.height = 140;
+                cv.getContext('2d').drawImage(img, 0, 0, 140, 140);
+                user.ava = cv.toDataURL('image/jpeg', 0.78); saveUser(); showProf();
+            };
+            img.src = ev.target.result;
+        };
+        rd.readAsDataURL(file);
+    };
+
+    document.getElementById('toggleEditBtn').onclick = () => {
+        const b = document.getElementById('editInfoBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        if (user && b.style.display === 'block') { document.getElementById('editNameInput').value = user.displayName || user.name; document.getElementById('editUserInput').value = user.name; document.getElementById('bioInput').value = user.bio || ''; }
+    };
+    document.getElementById('saveBioBtn').onclick = () => {
+        if (!user) return;
+        const oldK = user.name.toLowerCase(), newNick = document.getElementById('editUserInput').value.trim().replace(/^@/, '') || user.name;
+        const newName = document.getElementById('editNameInput').value.trim() || newNick, newBio = document.getElementById('bioInput').value.trim() || 'ZAVLERON Member';
+        const newK = newNick.toLowerCase();
+        if (newK !== oldK && accounts[newK]) return alert('Этот @username уже занят');
+        const acc = accounts[oldK]; delete accounts[oldK];
+        user.name = newNick; user.displayName = newName; user.bio = newBio; acc.u = user; accounts[newK] = acc;
+        saveUser(); document.getElementById('editInfoBox').style.display = 'none'; showProf(); drawCard();
+    };
+
+    document.getElementById('togglePassBoxBtn').onclick = () => { const b = document.getElementById('passChangeBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('changePassBtn').onclick = () => {
+        const oldP = document.getElementById('oldPassInput').value.trim(), newP = document.getElementById('newPassInput').value.trim(), k = user.name.toLowerCase();
+        if (!accounts[k] || accounts[k].p !== oldP) return alert('Неверный текущий пароль!');
+        if (newP.length < 6) return alert('Минимум 6 символов');
+        accounts[k].p = newP; localStorage.setItem('zv_accs', JSON.stringify(accounts));
+        document.getElementById('oldPassInput').value = ''; document.getElementById('newPassInput').value = '';
+        document.getElementById('passChangeBox').style.display = 'none'; alert('Пароль изменен!');
+    };
+
+    document.getElementById('toggleVerifyPanelBtn').onclick = () => {
+        const b = document.getElementById('verifyPortalBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        if (user) {
+            document.getElementById('verifyPortalDesc').textContent = user.verified ? 'Аккаунт подтвержден ✓' : (user.verifyPending ? 'Заявка на рассмотрении модератора.' : 'Заполните форму для получения синей галочки ✓');
+            document.getElementById('verifyFormFields').style.display = (user.verified || user.verifyPending) ? 'none' : 'block';
+        }
+    };
+    document.getElementById('submitVerifyBtn').onclick = () => {
+        if (!user) return;
+        const link = document.getElementById('verifyLinkInput').value.trim();
+        if (link.length < 3) return alert('Укажите ссылку на Telegram или портфолио');
+        user.verifyPending = true; user.verifyType = document.getElementById('verifyTypeSelect').value; user.verifyLink = link;
+        saveUser(); document.getElementById('verifyFormFields').style.display = 'none';
+        document.getElementById('verifyPortalDesc').textContent = 'Заявка отправлена в Verification Portal!'; showProf(); renderAdmin();
+    };
+
+    document.getElementById('toggleLookPanelBtn').onclick = () => { const b = document.getElementById('lookSettingsPanel'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('newsStyleCompactBtn').onclick = () => { newsStyle = 'compact'; localStorage.setItem('zv_nstyle', 'compact'); drawNews(); };
+    document.getElementById('newsStyleLargeBtn').onclick = () => { newsStyle = 'large'; localStorage.setItem('zv_nstyle', 'large'); drawNews(); };
+
+    document.getElementById('buyPremiumBtn').onclick = () => {
+        if (!user) return;
+        if (user.premium) return alert('ZAVLERON Premium уже активен ⭐');
+        user.premium = true; saveUser(); showProf(); alert('ZAVLERON Premium подключен ⭐ Теперь вы можете публиковать посты в News!');
+    };
+
+    document.getElementById('toggleAdminPanelBtn').onclick = () => { const b = document.getElementById('adminPanelBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; renderAdmin(); };
+    document.getElementById('backToChatsBtn').onclick = () => {
+        if (chatPoll) clearInterval(chatPoll);
+        document.getElementById('chatDialogView').style.display = 'none';
+        document.getElementById('chatsListView').style.display = 'block';
+        drawChats();
+    };
+    document.getElementById('viewPeerProfileBtn').onclick = () => { if (activePeer && activePeer !== 'Support') openPeerModal(activePeer); };
+    const sendMsg = async () => {
+        const inp = document.getElementById('chatMsgInput'), txt = inp.value.trim();
+        if (!txt || !activePeer) return;
+        if (!user) return alert('Войдите в профиль');
+        if (activePeer.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя писать самому себе');
+        const room = activePeer === 'Support' ? 'support_' + user.name.toLowerCase() : [user.name.toLowerCase(), activePeer.toLowerCase()].sort().join('_');
+        inp.value = '';
+        await sb('zav_messages', { method: 'POST', body: JSON.stringify({ room, sender: user.name, text: txt }) });
+        if (activePeer === 'Support') {
+            await sb('zav_messages', { method: 'POST', body: JSON.stringify({ room, sender: 'Support', text: 'Оператор принял обращение и скоро ответит вам.' }) });
+        }
+        openDialog(activePeer);
+    };
+    document.getElementById('sendChatMsgBtn').onclick = sendMsg;
+    document.getElementById('chatMsgInput').onkeydown = e => { if (e.key === 'Enter') sendMsg(); };
+
+    document.getElementById('createSbpInvoiceBtn').onclick = () => {
+        if (!user) return alert('Сначала войдите в профиль');
+        const v = Number(document.getElementById('customAmountInput').value);
+        if (!v || v < 10 || v > 100000) return alert('Сумма от 10 до 100 000 ₽');
+        pendingSbp = v;
+        document.getElementById('sbpInvoiceSum').textContent = v.toLocaleString('ru-RU') + ' ₽';
+        document.getElementById('sbpInvoiceBank').textContent = 'Банк: ' + document.getElementById('sbpBankSelect').value;
+        document.getElementById('sbpStep1').style.display = 'none'; document.getElementById('sbpStep2').style.display = 'block';
+    };
+    document.getElementById('cancelSbpBtn').onclick = () => { pendingSbp = 0; document.getElementById('sbpStep2').style.display = 'none'; document.getElementById('sbpStep1').style.display = 'block'; };
+    document.getElementById('confirmSbpPaidBtn').onclick = () => {
+        if (!user || !pendingSbp) return;
+        user.bal = (user.bal || 0) + pendingSbp; saveUser();
+        pendingSbp = 0; document.getElementById('customAmountInput').value = '';
+        document.getElementById('sbpStep2').style.display = 'none'; document.getElementById('sbpStep1').style.display = 'block';
+        drawCard(); alert('Оплата подтверждена! Баланс пополнен.');
+    };
+
+    document.getElementById('checkoutBtn').onclick = () => {
+        if (!user) return alert('Войдите в профиль');
+        const tot = cart.reduce((s, x) => s + x.price, 0);
+        if ((user.bal || 0) < tot) return alert('Недостаточно средств на Pay');
+        user.bal -= tot; saveUser(); cart = []; localStorage.setItem('zv_cart', '[]');
+        drawCard(); drawCart(); alert('Заказ оплачен!');
+    };
+
+    const fIn = document.getElementById('avatarFileInput');
+    document.getElementById('avatarClickBox').onclick = () => fIn.click();
+    document.getElementById('changeAvatarBtn').onclick = () => fIn.click();
+    fIn.onchange = e => {
+        const file = e.target.files[0]; if (!file || !user) return;
+        const rd = new FileReader();
+        rd.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                const cv = document.createElement('canvas'); cv.width = 140; cv.height = 140;
+                cv.getContext('2d').drawImage(img, 0, 0, 140, 140);
+                user.ava = cv.toDataURL('image/jpeg', 0.78); saveUser(); showProf();
+            };
+            img.src = ev.target.result;
+        };
+        rd.readAsDataURL(file);
+    };
+
+    document.getElementById('toggleEditBtn').onclick = () => {
+        const b = document.getElementById('editInfoBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        if (user && b.style.display === 'block') { document.getElementById('editNameInput').value = user.displayName || user.name; document.getElementById('editUserInput').value = user.name; document.getElementById('bioInput').value = user.bio || ''; }
+    };
+    document.getElementById('saveBioBtn').onclick = () => {
+        if (!user) return;
+        const oldK = user.name.toLowerCase(), newNick = document.getElementById('editUserInput').value.trim().replace(/^@/, '') || user.name;
+        const newName = document.getElementById('editNameInput').value.trim() || newNick, newBio = document.getElementById('bioInput').value.trim() || 'ZAVLERON Member';
+        const newK = newNick.toLowerCase();
+        if (newK !== oldK && accounts[newK]) return alert('Этот @username уже занят');
+        const acc = accounts[oldK]; delete accounts[oldK];
+        user.name = newNick; user.displayName = newName; user.bio = newBio; acc.u = user; accounts[newK] = acc;
+        saveUser(); document.getElementById('editInfoBox').style.display = 'none'; showProf(); drawCard();
+    };
+
+    document.getElementById('togglePassBoxBtn').onclick = () => { const b = document.getElementById('passChangeBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('changePassBtn').onclick = () => {
+        const oldP = document.getElementById('oldPassInput').value.trim(), newP = document.getElementById('newPassInput').value.trim(), k = user.name.toLowerCase();
+        if (!accounts[k] || accounts[k].p !== oldP) return alert('Неверный текущий пароль!');
+        if (newP.length < 6) return alert('Минимум 6 символов');
+        accounts[k].p = newP; localStorage.setItem('zv_accs', JSON.stringify(accounts));
+        document.getElementById('oldPassInput').value = ''; document.getElementById('newPassInput').value = '';
+        document.getElementById('passChangeBox').style.display = 'none'; alert('Пароль изменен!');
+    };
+
+    document.getElementById('toggleVerifyPanelBtn').onclick = () => {
+        const b = document.getElementById('verifyPortalBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
+        if (user) {
+            document.getElementById('verifyPortalDesc').textContent = user.verified ? 'Аккаунт подтвержден ✓' : (user.verifyPending ? 'Заявка на рассмотрении модератора.' : 'Заполните форму для получения синей галочки ✓');
+            document.getElementById('verifyFormFields').style.display = (user.verified || user.verifyPending) ? 'none' : 'block';
+        }
+    };
+    document.getElementById('submitVerifyBtn').onclick = () => {
+        if (!user) return;
+        const link = document.getElementById('verifyLinkInput').value.trim();
+        if (link.length < 3) return alert('Укажите ссылку на Telegram или портфолио');
+        user.verifyPending = true; user.verifyType = document.getElementById('verifyTypeSelect').value; user.verifyLink = link;
+        saveUser(); document.getElementById('verifyFormFields').style.display = 'none';
+        document.getElementById('verifyPortalDesc').textContent = 'Заявка отправлена в Verification Portal!'; showProf(); renderAdmin();
+    };
+
+    document.getElementById('toggleLookPanelBtn').onclick = () => { const b = document.getElementById('lookSettingsPanel'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
+    document.getElementById('newsStyleCompactBtn').onclick = () => { newsStyle = 'compact'; localStorage.setItem('zv_nstyle', 'compact'); drawNews(); };
+    document.getElementById('newsStyleLargeBtn').onclick = () => { newsStyle = 'large'; localStorage.setItem('zv_nstyle', 'large'); drawNews(); };
+
+    document.getElementById('buyPremiumBtn').onclick = () => {
+        if (!user) return;
+        if (user.premium) return alert('ZAVLERON Premium уже активен ⭐');
+        user.premium = true; saveUser(); showProf(); alert('ZAVLERON Premium подключен ⭐ Теперь вы можете публиковать посты в News!');
+    };
+
+    document.getElementById('toggleAdminPanelBtn').onclick = () => { const b = document.getElementById('adminPanelBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; renderAdmin(); };
+    document.getElementById('openMyReviewsBtn').onclick = () => openModal('seller', user.name);
+    document.getElementById('closeReviewsBtn').onclick = () => document.getElementById('reviewsModal').style.display = 'none';
+    document.getElementById('submitReviewBtn').onclick = () => {
+        if (!user) return alert('Войдите в профиль');
+        const txt = document.getElementById('reviewTextInput').value.trim(); if (!txt) return;
+        if (modalCtx.type === 'news') {
+            const p = posts.find(x => x.id === modalCtx.id);
+            p.c.push({ a: '@' + user.name, t: txt }); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews(); openModal('news', p.id);
+        } else {
+            if (modalCtx.id.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя оставить отзыв самому себе');
+            const k = modalCtx.id.toLowerCase(); if (!reviews[k]) reviews[k] = [];
+            reviews[k].unshift({ a: user.name, s: Number(document.getElementById('reviewStars').value), t: txt });
+            localStorage.setItem('zv_revs', JSON.stringify(reviews)); drawShop(); openModal('seller', modalCtx.id);
+        }
+        document.getElementById('reviewTextInput').value = '';
+    };
+
+    document.getElementById('closePeerModalBtn').onclick = () => document.getElementById('peerProfileModal').style.display = 'none';
+    document.getElementById('peerWriteMsgBtn').onclick = () => { document.getElementById('peerProfileModal').style.display = 'none'; if (activePeer) { goTab('chats'); openDialog(activePeer); } };
+    document.getElementById('peerReviewsBtn').onclick = () => { document.getElementById('peerProfileModal').style.display = 'none'; if (activePeer) openModal('seller', activePeer); };
+
+    document.getElementById('loginBtn').onclick = async () => {
+        const n = document.getElementById('userNameInput').value.trim().replace(/^@/, ''), p = document.getElementById('userPassInput').value.trim();
+        if (n.length < 3 || p.length < 6) return alert('Логин от 3 символов, пароль от 6 символов');
+        const k = n.toLowerCase();
+        const remote = await sb('zav_users?username=eq.' + encodeURIComponent(k));
+        if (remote && remote.length) {
+            if (remote[0].password !== p) return alert('Неверный пароль от этого аккаунта!');
+            user = { name: remote[0].username, displayName: remote[0].display_name || n, bio: remote[0].bio || 'ZAVLERON Member', bal: Number(remote[0].balance) || 0, ava: remote[0].avatar || '', premium: !!remote[0].premium, verified: false, verifyPending: false, card: remote[0].card_num || ('5536 •••• •••• ' + Math.floor(1000 + Math.random() * 9000)) };
+            accounts[k] = { p, u: user };
+        } else if (accounts[k]) {
+            if (accounts[k].p !== p) return alert('Неверный пароль от этого аккаунта!');
+            user = accounts[k].u;
+        } else {
+            user = { name: n, displayName: n, bio: 'ZAVLERON Member', bal: 0, ava: '', premium: false, verified: false, verifyPending: false, card: '5536 •••• •••• ' + Math.floor(1000 + Math.random() * 9000) };
+            accounts[k] = { p, u: user };
+            await sb('zav_users', { method: 'POST', body: JSON.stringify({ username: k, password: p, display_name: n, bio: user.bio, avatar: '', balance: 0, premium: false, card_num: user.card }) });
+        }
+        saveUser(); document.getElementById('userPassInput').value = '';
+        showProf(); drawCard(); drawShop(); drawNews(); drawChats();
+    };
+
+    document.getElementById('logoutBtn').onclick = () => {
+        if (chatPoll) clearInterval(chatPoll);
+        localStorage.removeItem('zv_user'); user = null;
+        document.getElementById('loginView').style.display = 'block'; document.getElementById('userView').style.display = 'none';
+        drawCard(); drawNews(); drawShop();
+    };
+});
+function drawShop() {
+    const c = document.getElementById('shopCatalog'); c.innerHTML = '';
+    const q = document.getElementById('homeSearchInput').value.toLowerCase().trim();
+    const list = market.filter(i => (homeCat === 'all' || i.cat === homeCat) && (!q || i.title.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)));
+    if (!list.length) { c.innerHTML = `<div class="card" style="grid-column:1/-1;"><p class="sub" style="margin:0">${tr('emptyMkt')}</p></div>`; return; }
+    list.forEach(i => {
+        const d = document.createElement('div'); d.className = 'prod';
+        const own = user && user.name.toLowerCase() === i.seller.toLowerCase();
+        const sAcc = accounts[i.seller.toLowerCase()]?.u;
+        const tick = (i.seller === 'ZAVLERON' || sAcc?.verified) ? ' <span class="tick">✓</span>' : '';
+        const fakeTag = i.fake ? `<span class="fake-tag">FAKE</span>` : '';
+        const btns = own ? `<button type="button" class="btn-del">${tr('delLot')}</button>` : `<button type="button" class="btn-blue sm buy-b">${tr('buyBtn')}</button><button type="button" class="btn-gray sm chat-b">${tr('chatBtn')}</button>`;
+        d.innerHTML = `${fakeTag}<div><div class="cat-r">${gTags[i.cat] || ''}<span>${i.cat} • ${i.qty} шт.</span></div><div class="title">${i.title}</div><div class="desc">${i.desc}</div></div><div><span class="seller-lnk" data-p="${i.seller}">@${i.seller}${tick}</span><div class="bot-r"><span class="price">${i.price} ₽</span><div class="btns">${btns}</div></div></div>`;
+        d.querySelector('[data-p]').onclick = () => openPeerModal(i.seller);
+        if (own) d.querySelector('.btn-del').onclick = () => { market = market.filter(x => x.id !== i.id); localStorage.setItem('zv_mkt', JSON.stringify(market)); drawShop(); };
+        else {
+            d.querySelector('.buy-b').onclick = () => { cart.push(i); localStorage.setItem('zv_cart', JSON.stringify(cart)); drawCart(); };
+            d.querySelector('.chat-b').onclick = () => { if (!user) return alert('Войдите в профиль'); if (i.seller.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя писать самому себе'); goTab('chats'); openDialog(i.seller, `Здравствуйте! По поводу лота «${i.title}» (${i.price} ₽)`); };
+        }
+        c.appendChild(d);
+    });
+}
+
+function drawNews() {
+    const c = document.getElementById('newsFeedList'); c.innerHTML = '';
+    const commSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ic = { fire: '🔥', heart: '❤️', like: '👍' };
+    posts.forEach(p => {
+        const d = document.createElement('div'); d.className = 'card'; const cur = reacts[p.id] || '';
+        const canDel = user && (p.author.toLowerCase() === '@' + user.name.toLowerCase() || isAdmin(user));
+        const delBtn = canDel ? `<button type="button" class="chip-btn ico del-p">✕</button>` : '';
+        const cover = newsStyle === 'large' ? `<div class="news-cov">${p.author}</div>` : '';
+        const btns = ['fire', 'heart', 'like'].map(k => `<button type="button" class="r-btn ${cur === k ? 'on' : ''}" data-k="${k}">${ic[k]} ${p.r[k] || 0}</button>`).join('');
+        d.innerHTML = `<div class="news-top"><div class="news-auth" data-p="${p.author.replace('@','')}"><div class="ava-sm">${p.author.replace('@','')[0].toUpperCase()}</div><div><b>${p.author}</b><div class="sub" style="margin:0">${p.date}</div></div></div>${delBtn}</div><div class="title">${p.title}</div><div class="desc" style="margin:0">${p.text}</div>${cover}<div class="react-r">${btns}<button type="button" class="r-btn" style="margin-left:auto" data-cm="1">${commSvg} ${p.c.length}</button></div>`;
+        d.querySelector('[data-p]').onclick = () => openPeerModal(p.author.replace('@', ''));
+        if (canDel) d.querySelector('.del-p').onclick = () => { posts = posts.filter(x => x.id !== p.id); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews(); };
+        d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+            const k = b.dataset.k;
+            if (cur === k) { p.r[k]--; delete reacts[p.id]; } else { if (cur) p.r[cur]--; p.r[k] = (p.r[k] || 0) + 1; reacts[p.id] = k; }
+            localStorage.setItem('zv_reacts', JSON.stringify(reacts)); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews();
+        });
+        d.querySelector('[data-cm]').onclick = () => openModal('news', p.id); c.appendChild(d);
+    });
+}
+async function drawChats() {
+    const list = document.getElementById('chatThreadsList'); if (!list) return; list.innerHTML = '';
+    const peers = new Set(['Support']);
+    if (user) {
+        const me = user.name.toLowerCase();
+        const rows = await sb('zav_messages?order=id.desc&limit=100');
+        if (rows) rows.forEach(r => {
+            if (!r.room || r.room.startsWith('support_')) return;
+            const parts = r.room.split('_');
+            if (parts.includes(me)) { const other = parts.find(p => p !== me); if (other) peers.add(other); }
+        });
+    }
+    peers.forEach(peer => {
+        const row = document.createElement('div'); row.className = 'chat-row';
+        row.innerHTML = `<div class="ava-sm" style="background:${peer === 'Support' ? '#34c759' : 'var(--accent)'}">${peer[0].toUpperCase()}</div><div class="m-txt"><b>${peer === 'Support' ? '🛡 Поддержка ZAVLERON' : '@' + peer}</b><span>${peer === 'Support' ? 'Официальный чат поддержки' : 'Личный диалог'}</span></div><span>›</span>`;
+        row.onclick = () => openDialog(peer); list.appendChild(row);
+    });
+}
+
+async function openDialog(peer, prefill = '') {
+    if (user && peer.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя открыть чат с самим собой');
+    activePeer = peer; document.getElementById('chatsListView').style.display = 'none'; document.getElementById('chatDialogView').style.display = 'block';
+    document.getElementById('dialogPeerTitle').textContent = peer === 'Support' ? 'Поддержка ZAVLERON' : '@' + peer;
+    document.getElementById('viewPeerProfileBtn').style.display = peer === 'Support' ? 'none' : 'inline-flex';
+    const room = peer === 'Support' ? 'support_' + (user ? user.name.toLowerCase() : 'guest') : [user.name.toLowerCase(), peer.toLowerCase()].sort().join('_');
+    const loadMsgs = async () => {
+        const box = document.getElementById('dialogMessagesBox');
+        const rows = await sb('zav_messages?room=eq.' + encodeURIComponent(room) + '&order=id.asc');
+        box.innerHTML = '';
+        const list = (rows && rows.length) ? rows : (peer === 'Support' ? [{ sender: 'Support', text: 'Здравствуйте! Служба поддержки ZAVLERON на связи.', created_at: '' }] : []);
+        list.forEach(m => {
+            const isMe = user && m.sender.toLowerCase() === user.name.toLowerCase();
+            const t = m.created_at ? new Date(m.created_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
+            const b = document.createElement('div'); b.className = 'bbl ' + (isMe ? 'out' : 'in');
+            b.innerHTML = `${m.text}<span>${t} ${isMe ? '✓✓' : ''}</span>`; box.appendChild(b);
+        });
+        box.scrollTop = box.scrollHeight;
+    };
+    await loadMsgs();
+    if (prefill) document.getElementById('chatMsgInput').value = prefill;
+    if (chatPoll) clearInterval(chatPoll);
+    chatPoll = setInterval(() => { if (document.getElementById('chatDialogView').style.display === 'block') loadMsgs(); }, 3500);
+}
+
+function openPeerModal(nick) {
+    if (!nick || nick === 'ZAVLERON') return; activePeer = nick;
+    const acc = accounts[nick.toLowerCase()]?.u;
+    document.getElementById('peerModalName').textContent = acc?.displayName || nick;
+    document.getElementById('peerModalUser').textContent = '@' + nick;
+    document.getElementById('peerModalBio').textContent = acc?.bio || 'Участник ZAVLERON';
+    document.getElementById('peerModalAva').textContent = (acc?.displayName || nick)[0].toUpperCase();
+    document.getElementById('peerWriteMsgBtn').style.display = (user && nick.toLowerCase() === user.name.toLowerCase()) ? 'none' : 'inline-block';
+    document.getElementById('peerProfileModal').style.display = 'flex';
+}
+
+function renderAdmin() {
+    const vBox = document.getElementById('adminVerifyList'), lBox = document.getElementById('adminLotsList');
+    if (!vBox || !lBox) return; vBox.innerHTML = ''; lBox.innerHTML = '';
+    Object.values(accounts).forEach(entry => {
+        const u = entry.u; if (!u || !u.verifyPending || u.verified) return;
+        const r = document.createElement('div'); r.className = 'adm-r';
+        r.innerHTML = `<div><b>✓ @${u.name}</b> (${u.verifyType || ''}: ${u.verifyLink || ''})</div><button type="button" class="btn-blue sm ok">Одобрить</button>`;
+        r.querySelector('.ok').onclick = () => { u.verified = true; u.verifyPending = false; localStorage.setItem('zv_accs', JSON.stringify(accounts)); if (user && user.name.toLowerCase() === u.name.toLowerCase()) { user = u; saveUser(); showProf(); } renderAdmin(); drawShop(); };
+        vBox.appendChild(r);
+    });
+    market.forEach(item => {
+        const r = document.createElement('div'); r.className = 'adm-r';
+        r.innerHTML = `<div><b>${item.title}</b> (@${item.seller})</div><div class="row"><button type="button" class="btn-gray sm fk">${item.fake ? 'Снять FAKE' : 'FAKE'}</button><button type="button" class="btn-del dl">✕</button></div>`;
+        r.querySelector('.fk').onclick = () => { item.fake = !item.fake; localStorage.setItem('zv_mkt', JSON.stringify(market)); renderAdmin(); drawShop(); };
+        r.querySelector('.dl').onclick = () => { market = market.filter(x => x.id !== item.id); localStorage.setItem('zv_mkt', JSON.stringify(market)); renderAdmin(); drawShop(); };
+        lBox.appendChild(r);
+    });
+}
+
+function openModal(type, id) {
+    modalCtx = { type, id }; const list = document.getElementById('reviewsList'); list.innerHTML = '';
+    document.getElementById('reviewStars').style.display = type === 'news' ? 'none' : 'block';
+    const arr = type === 'news' ? ((posts.find(x => x.id === id) || {}).c || []) : (reviews[id.toLowerCase()] || []);
+    arr.forEach((x, idx) => {
+        const r = document.createElement('div'); r.className = 'rev-it';
+        const canDel = user && (x.a.replace('@', '').toLowerCase() === user.name.toLowerCase() || isAdmin(user));
+        r.innerHTML = `<span><b>${x.a}</b>: ${x.t}</span>${canDel ? '<button type="button" class="chip-btn ico">✕</button>' : ''}`;
+        if (canDel) r.querySelector('button').onclick = () => { arr.splice(idx, 1); localStorage.setItem(type === 'news' ? 'zv_posts' : 'zv_revs', JSON.stringify(type === 'news' ? posts : reviews)); openModal(type, id); if (type === 'news') drawNews(); };
+        list.appendChild(r);
+    });
+    document.getElementById('reviewsModal').style.display = 'flex';
+}
+
+function drawCart() {
+    document.getElementById('cartBadge').textContent = cart.length;
+    const l = document.getElementById('cartList'), s = document.getElementById('cartSummary'); l.innerHTML = '';
+    if (!cart.length) { l.innerHTML = `<div class="card"><p class="sub" style="margin:0">${tr('emptyCart')}</p></div>`; s.style.display = 'none'; return; }
+    let tot = 0;
+    cart.forEach((x, idx) => { tot += x.price; const r = document.createElement('div'); r.className = 'cart-it'; r.innerHTML = `<div><b>${x.title}</b><div class="sub" style="margin:0">${x.price} ₽</div></div><button type="button" class="btn-gray sm">${tr('delItem')}</button>`; r.querySelector('button').onclick = () => { cart.splice(idx, 1); localStorage.setItem('zv_cart', JSON.stringify(cart)); drawCart(); }; l.appendChild(r); });
+    document.getElementById('cartTotal').textContent = tot + ' ₽'; s.style.display = 'block';
+}
+
+function drawCard() {
+    const b = user ? (user.bal || 0) : 0;
+    document.getElementById('balanceText').textContent = b.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('cardHolderText').textContent = user ? '@' + user.name : 'ГОСТЬ';
+    document.getElementById('cardNumberText').textContent = user ? user.card : '5536 •••• •••• 0000';
+    const sub = document.getElementById('profCardSub'); if (sub) sub.textContent = `Баланс: ${b.toLocaleString('ru-RU')} ₽`;
+}
+
+function showProf() {
+    const tick = user.verified ? ' <span class="tick">✓</span>' : '';
+    const star = user.premium ? ' ⭐' : '';
+    document.getElementById('displayUser').innerHTML = (user.displayName || user.name) + tick + star;
+    document.getElementById('usernameVal').textContent = '@' + user.name;
+    document.getElementById('bioTextVal').textContent = user.bio || 'ZAVLERON Member';
+    document.getElementById('verifyStatusSub').textContent = user.verified ? 'Подтвержден ✓' : (user.verifyPending ? 'На проверке...' : 'Получить синюю галочку ✓');
+    document.getElementById('premStatusSub').textContent = user.premium ? 'Активна ⭐ (посты в News открыты)' : 'Подключить в один клик ⭐';
+    document.getElementById('toggleAdminPanelBtn').style.display = isAdmin(user) ? 'flex' : 'none';
+    const img = document.getElementById('userAvatarImg'), letEl = document.getElementById('userAvatarLetter');
+    if (user.ava) { img.src = user.ava; img.style.display = 'block'; letEl.style.display = 'none'; }
+    else { img.style.display = 'none'; letEl.style.display = 'block'; letEl.textContent = (user.displayName || user.name).charAt(0).toUpperCase(); }
+    document.getElementById('loginView').style.display = 'none'; document.getElementById('userView').style.display = 'block';
+}
+</script>
 </body>
 </html>
