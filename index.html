@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ZAVLERON</title>
-    <link rel="stylesheet" href="style.css?v=3000">
+    <link rel="stylesheet" href="style.css?v=4000">
 </head>
 <body>
     <header class="ios-header">
@@ -46,6 +46,9 @@
                         <option value="Minecraft">Minecraft</option>
                         <option value="Brawl Stars">Brawl Stars</option>
                         <option value="PUBG Mobile">PUBG Mobile</option>
+                        <option value="Steam">Steam</option>
+                        <option value="PlayStation">PlayStation</option>
+                        <option value="Valorant">Valorant</option>
                     </select>
                     <select id="pPresetItem" disabled>
                         <option value="" data-i18n="selItemFirst">2. Сначала выберите категорию...</option>
@@ -61,31 +64,9 @@
                     </div>
                 </div>
 
-                <div class="game-cats-bar" id="homeCategories">
-                    <button type="button" class="game-pill active" data-pickcat="all">
-                        <span class="g-ico" style="background:linear-gradient(135deg,#5e5ce6,#007aff);color:#fff;font-size:12px;">✦</span>
-                        <span data-i18n="catAll">Все</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Telegram">
-                        <span class="g-ico" style="background:#26a5e4;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></span>
-                        <span>Telegram</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Roblox">
-                        <span class="g-ico" style="background:#1c1c1e;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg></span>
-                        <span>Roblox</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Minecraft">
-                        <span class="g-ico" style="background:#52a535;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg></span>
-                        <span>Minecraft</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="Brawl Stars">
-                        <span class="g-ico" style="background:#f59e0b;"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2C7.58 2 4 5.36 4 9.5c0 2.38 1.19 4.5 3 5.87V19c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-3.63c1.81-1.37 3-3.49 3-5.87C20 5.36 16.42 2 12 2zm-3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></span>
-                        <span>Brawl Stars</span>
-                    </button>
-                    <button type="button" class="game-pill" data-pickcat="PUBG Mobile">
-                        <span class="g-ico" style="background:#eab308;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg></span>
-                        <span>PUBG Mobile</span>
-                    </button>
+                <div class="cats-sticky-wrap">
+                    <button type="button" class="all-float-btn active" id="floatAllBtn" data-pickcat="all">✦ <span data-i18n="catAll">Все</span></button>
+                    <div class="game-cats-bar" id="homeCategories"></div>
                 </div>
 
                 <div class="ios-search-box">
@@ -101,7 +82,7 @@
             <div class="ios-container">
                 <div class="ios-hero-title-row">
                     <h1 class="ios-h1">News</h1>
-                    <button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" data-i18n="newPostBtn">+ Пост</button>
+                    <button type="button" class="ios-btn-blue sm" id="togglePostFormBtn" style="display:none;" data-i18n="newPostBtn">+ Пост</button>
                 </div>
                 <div class="ios-wallpaper-banner wall-2">
                     <div class="wall-overlay">
@@ -121,6 +102,7 @@
                 <div id="newsFeedList"></div>
             </div>
         </section>
+
         <section id="tab-chats" class="tab">
             <div class="ios-container">
                 <div class="ios-hero-title-row"><h1 class="ios-h1" data-i18n="chatsTitle">Чаты</h1></div>
@@ -183,8 +165,8 @@
                 <div class="ios-card" id="loginView">
                     <h3 class="ios-h3">Safe ID.</h3>
                     <p class="ios-sub" data-i18n="safeDesc">Вход по @username и личному паролю.</p>
-                    <input type="text" id="userNameInput" placeholder="Telegram @username">
-                    <input type="password" id="userPassInput" data-i18n-ph="passPh" placeholder="Пароль (минимум 6 символов)">
+                    <input type="text" id="userNameInput" autocomplete="username" placeholder="Telegram @username">
+                    <input type="password" id="userPassInput" autocomplete="current-password" data-i18n-ph="passPh" placeholder="Пароль (минимум 6 символов)">
                     <button type="button" class="ios-btn-blue full" id="loginBtn" data-i18n="loginBtn">Войти</button>
                 </div>
                 <div id="userView" style="display:none;">
@@ -199,7 +181,6 @@
                             <button type="button" class="tg-tile-glass" id="togglePassBoxBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="settingsBtn">Security</span></button>
                         </div>
                     </div>
-
                     <div class="ios-card" id="editInfoBox" style="display:none;">
                         <h3 class="ios-h3" data-i18n="editInfo">Edit Info</h3>
                         <input type="text" id="editNameInput" data-i18n-ph="namePh" placeholder="Имя">
@@ -251,7 +232,6 @@
     </main>
 
     <div class="ios-modal-bg" id="reviewsModal" style="display:none;"><div class="ios-card ios-modal-box"><div class="modal-top"><h3 id="modalSellerTitle">Комментарии</h3><button type="button" class="ios-chip-btn icon" id="closeReviewsBtn">✕</button></div><div id="reviewsList"></div><div id="reviewFormBlock"><select id="reviewStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select><input type="text" id="reviewTextInput" data-i18n-ph="commPh" placeholder="Комментарий..."><button type="button" class="ios-btn-blue full" id="submitReviewBtn" data-i18n="sendBtn">Отправить</button></div></div></div>
-
     <div class="ios-modal-bg" id="peerProfileModal" style="display:none;"><div class="ios-card ios-modal-box" style="text-align:center;"><div class="modal-top"><h3 id="peerModalName">Участник</h3><button type="button" class="ios-chip-btn icon" id="closePeerModalBtn">✕</button></div><div class="tg-ava-circle" style="margin: 0 auto 10px;" id="peerModalAva">U</div><div class="info-lbl" id="peerModalUser" style="margin-bottom:8px;">@user</div><p class="ios-sub" id="peerModalBio">Участник ZAVLERON</p><div class="ios-row" style="margin-top:14px;"><button type="button" class="ios-btn-blue" style="flex:1;" id="peerWriteMsgBtn">Написать</button><button type="button" class="ios-btn-gray" id="peerReviewsBtn">Отзывы</button></div></div></div>
 
     <nav class="ios-tabbar">
@@ -262,6 +242,6 @@
         <button type="button" class="tab-btn" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="navProf">Profile</span></button>
     </nav>
 
-    <script src="app.js?v=3000"></script>
+    <script src="app.js?v=4000"></script>
 </body>
 </html>
