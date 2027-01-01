@@ -97,7 +97,7 @@ const defaultLots = [
     { id: 'd8', seller: 'ZAVLERON', time: 'Сегодня', cat: 'Steam', title: 'Пополнение Steam 500 ₽', img: '', qty: 50, price: 549, fake: false }
 ];
 
-const ADMINS = ['baldwin', 'more_gyd', 'zavleron'];
+const ADMINS = ['Baldwin_9', 'More_gyd', 'zavleron'];
 const STORE_KEYS = { user: 'ZAVLERON_CORE_USER', accs: 'ZAVLERON_CORE_ACCS', posts: 'ZAVLERON_CORE_POSTS', mkt: 'ZAVLERON_CORE_MKT', pop: 'ZAVLERON_CORE_POP' };
 
 let user = JSON.parse(localStorage.getItem(STORE_KEYS.user)) || null;
