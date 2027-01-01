@@ -16,9 +16,14 @@ async function sb(path, opts = {}) {
         if (!res.ok) return null;
         const txt = await res.text();
         return txt ? JSON.parse(txt) : null;
-    } catch {
-        return null;
-    }
+    } catch { return null; }
+}
+
+async function hashPass(str) {
+    try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('zav_' + str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    } catch { return 'plain_' + str; }
 }
 
 const dict = {
@@ -27,7 +32,7 @@ const dict = {
         newLotTitle: 'Новое объявление', selCat: '1. Выберите категорию...', selItemFirst: '2. Сначала выберите категорию...',
         descPh: 'Условия передачи', qtyPh: 'Количество (шт.)', pricePh: 'Цена за 1 шт. (₽)',
         confirmPubBtn: 'Разместить', cancelBtn: 'Отмена', catAll: 'Все', searchGamesPh: 'Поиск по товарам...',
-        newPostBtn: '+ Пост', newsBannerTitle: 'Новости проекта.', newsBannerSub: 'Анонсы и обновления ZAVLERON.',
+        newPostBtn: '+ Пост', newsBannerTitle: 'Новости проекта.', newsBannerSub: 'Официальные анонсы ZAVLERON.',
         pubNewsTitle: 'Новая запись в News', postTitlePh: 'Заголовок', postTextPh: 'Текст новости...',
         pubBtn: 'Опубликовать', chatsTitle: 'Чаты', backBtn: 'Назад', profBtn: 'Профиль',
         msgPh: 'Сообщение...', cart: 'Корзина', totalPay: 'Итого', payBtn: 'Оплатить',
@@ -47,7 +52,7 @@ const dict = {
         newLotTitle: 'New Listing', selCat: '1. Select category...', selItemFirst: '2. Select category first...',
         descPh: 'Delivery terms', qtyPh: 'Quantity (pcs)', pricePh: 'Price per 1 pc (₽)',
         confirmPubBtn: 'Publish', cancelBtn: 'Cancel', catAll: 'All', searchGamesPh: 'Search items...',
-        newPostBtn: '+ Post', newsBannerTitle: 'Project News.', newsBannerSub: 'ZAVLERON updates and announcements.',
+        newPostBtn: '+ Post', newsBannerTitle: 'Project News.', newsBannerSub: 'Official ZAVLERON updates.',
         pubNewsTitle: 'New Post in News', postTitlePh: 'Headline', postTextPh: 'News text...',
         pubBtn: 'Publish', chatsTitle: 'Chats', backBtn: 'Back', profBtn: 'Profile',
         msgPh: 'Message...', cart: 'Cart', totalPay: 'Total', payBtn: 'Pay Now',
@@ -63,20 +68,26 @@ const dict = {
         delLot: 'Remove', delItem: 'Delete', emptyCart: 'Cart is empty.', emptyMkt: 'No listings in this category yet.'
     }
 };
-const gTags = {
-    'Telegram': '<span class="g-ico" style="width:18px;height:18px;background:#26a5e4;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></span>',
-    'Roblox': '<span class="g-ico" style="width:18px;height:18px;background:#1c1c1e;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg></span>',
-    'Minecraft': '<span class="g-ico" style="width:18px;height:18px;background:#52a535;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg></span>',
-    'Brawl Stars': '<span class="g-ico" style="width:18px;height:18px;background:#f59e0b;"><svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M12 2C7.58 2 4 5.36 4 9.5c0 2.38 1.19 4.5 3 5.87V19c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-3.63c1.81-1.37 3-3.49 3-5.87C20 5.36 16.42 2 12 2z"/></svg></span>',
-    'PUBG Mobile': '<span class="g-ico" style="width:18px;height:18px;background:#eab308;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg></span>'
-};
 
+const gameIcons = {
+    'Telegram': { bg: '#26a5e4', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>' },
+    'Roblox': { bg: '#1c1c1e', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M5.164 0L.16 18.928 18.836 24 23.84 5.072 5.164 0zm8.747 15.354l-5.219-1.417 1.399-5.29 5.22 1.418-1.4 5.289z"/></svg>' },
+    'Minecraft': { bg: '#52a535', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M4 4h16v16H4V4zm3 3v3h3V7H7zm7 0v3h3V7h-3zm-4 4v3H8v3h8v-3h-2v-3h-4z"/></svg>' },
+    'Brawl Stars': { bg: '#f59e0b', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M12 2C7.58 2 4 5.36 4 9.5c0 2.38 1.19 4.5 3 5.87V19c0 .55.45 1 1 1h8c.55 0 1-.45 1-1v-3.63c1.81-1.37 3-3.49 3-5.87C20 5.36 16.42 2 12 2z"/></svg>' },
+    'PUBG Mobile': { bg: '#eab308', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/></svg>' },
+    'Steam': { bg: '#171a21', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><circle cx="15" cy="9" r="4"/><path d="M4 15l5 2a3 3 0 1 0 3-3l-2-5"/></svg>' },
+    'PlayStation': { bg: '#00439c', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M9 4v16l4-1.5V7.5l3 1v7.5l3-1V7L9 4z"/></svg>' },
+    'Valorant': { bg: '#ff4655', svg: '<svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M3 5l7 11h4L3 5zm18 0l-5 8h4l1-8z"/></svg>' }
+};
 const presets = {
-    'Telegram': ['50 Telegram Stars', '100 Telegram Stars', '250 Telegram Stars', '500 Telegram Stars', '1 000 Telegram Stars', 'Telegram Premium 3 мес.'],
-    'Roblox': ['400 Robux', '800 Robux', '1 700 Robux', '4 500 Robux', 'Roblox Premium 450'],
+    'Telegram': ['50 Telegram Stars', '100 Telegram Stars', '250 Telegram Stars', '500 Telegram Stars', 'Telegram Premium 3 мес.'],
+    'Roblox': ['400 Robux', '800 Robux', '1 700 Robux', '4 500 Robux'],
     'Minecraft': ['Minecraft Java & Bedrock', '1 720 Minecoins', '3 500 Minecoins'],
-    'Brawl Stars': ['80 Гемов / Gems', '170 Гемов / Gems', '360 Гемов / Gems', 'Brawl Pass Plus'],
-    'PUBG Mobile': ['325 UC', '660 UC', '1 800 UC', 'Royale Pass Pack']
+    'Brawl Stars': ['80 Гемов / Gems', '170 Гемов / Gems', 'Brawl Pass Plus'],
+    'PUBG Mobile': ['325 UC', '660 UC', '1 800 UC'],
+    'Steam': ['Пополнение Steam 500 ₽', 'Пополнение Steam 1 000 ₽', 'Пополнение Steam 2 500 ₽'],
+    'PlayStation': ['PSN Карта 1 000 ₽', 'PS Plus Essential 3 мес.'],
+    'Valorant': ['475 Valorant Points', '1 000 Valorant Points', '2 050 Valorant Points']
 };
 
 const defaultLots = [
@@ -89,41 +100,96 @@ const defaultLots = [
     { id: 'd7', seller: 'ZAVLERON', cat: 'Brawl Stars', title: '80 Гемов / Gems', desc: 'Пополнение по Supercell ID.', qty: 30, price: 479, fake: false },
     { id: 'd8', seller: 'ZAVLERON', cat: 'Brawl Stars', title: 'Brawl Pass Plus', desc: 'Активация через Supercell Store.', qty: 15, price: 1190, fake: false },
     { id: 'd9', seller: 'ZAVLERON', cat: 'PUBG Mobile', title: '325 UC', desc: 'Мгновенная доставка по Player ID.', qty: 40, price: 459, fake: false },
-    { id: 'd10', seller: 'ZAVLERON', cat: 'PUBG Mobile', title: '660 UC', desc: 'Моментальное зачисление по ID.', qty: 30, price: 899, fake: false }
+    { id: 'd10', seller: 'ZAVLERON', cat: 'PUBG Mobile', title: '660 UC', desc: 'Моментальное зачисление по ID.', qty: 30, price: 899, fake: false },
+    { id: 'd11', seller: 'ZAVLERON', cat: 'Steam', title: 'Пополнение Steam 500 ₽', desc: 'Автоматическое зачисление по логину.', qty: 80, price: 549, fake: false },
+    { id: 'd12', seller: 'ZAVLERON', cat: 'PlayStation', title: 'PS Plus Essential 3 мес.', desc: 'Код активации для аккаунта.', qty: 25, price: 1490, fake: false },
+    { id: 'd13', seller: 'ZAVLERON', cat: 'Valorant', title: '1 000 Valorant Points', desc: 'Моментальный ваучер Riot.', qty: 40, price: 890, fake: false }
 ];
 
 const ADMINS = ['baldwin', 'more_gyd', 'zavleron'];
-let user = JSON.parse(localStorage.getItem('zv_user')) || null;
-let accounts = JSON.parse(localStorage.getItem('zv_accs')) || {};
-let theme = localStorage.getItem('zv_theme') || 'light';
-let accent = localStorage.getItem('zv_accent') || '#0071e3';
-let newsStyle = localStorage.getItem('zv_nstyle') || 'large';
-let lang = localStorage.getItem('zv_lang') || 'ru';
-let market = JSON.parse(localStorage.getItem('zv_mkt')) || defaultLots;
-let reviews = JSON.parse(localStorage.getItem('zv_revs')) || {};
-let reacts = JSON.parse(localStorage.getItem('zv_reacts')) || {};
-let cart = JSON.parse(localStorage.getItem('zv_cart')) || [];
-let posts = JSON.parse(localStorage.getItem('zv_posts')) || [
-    { id: 'p1', author: 'ZAVLERON', date: 'Сегодня', title: 'Добро пожаловать в ZAVLERON', text: 'Покупайте игры и Telegram Stars, общайтесь с продавцами в чатах до оплаты и подключайте ZAVLERON Premium в один клик.', r: { fire: 15, heart: 9, like: 6 }, c: [] }
+const STORE_KEYS = { user: 'ZAVLERON_CORE_USER', accs: 'ZAVLERON_CORE_ACCS', posts: 'ZAVLERON_CORE_POSTS', mkt: 'ZAVLERON_CORE_MKT', pop: 'ZAVLERON_CORE_POP' };
+
+let user = JSON.parse(localStorage.getItem(STORE_KEYS.user)) || null;
+let accounts = JSON.parse(localStorage.getItem(STORE_KEYS.accs)) || {};
+let theme = localStorage.getItem('ZAVLERON_THEME') || 'light';
+let accent = localStorage.getItem('ZAVLERON_ACCENT') || '#0071e3';
+let newsStyle = localStorage.getItem('ZAVLERON_NSTYLE') || 'large';
+let lang = localStorage.getItem('ZAVLERON_LANG') || 'ru';
+let market = JSON.parse(localStorage.getItem(STORE_KEYS.mkt)) || defaultLots;
+let catPopularity = JSON.parse(localStorage.getItem(STORE_KEYS.pop)) || { 'Telegram': 12, 'Roblox': 10, 'Minecraft': 8, 'Brawl Stars': 6, 'PUBG Mobile': 5, 'Steam': 4, 'PlayStation': 3, 'Valorant': 2 };
+let reviews = JSON.parse(localStorage.getItem('ZAVLERON_REVS')) || {};
+let reacts = JSON.parse(localStorage.getItem('ZAVLERON_REACTS')) || {};
+let cart = JSON.parse(localStorage.getItem('ZAVLERON_CART')) || [];
+let posts = JSON.parse(localStorage.getItem(STORE_KEYS.posts)) || [
+    { id: 'p1', author: '@ZAVLERON', date: 'Сегодня', title: 'Добро пожаловать в ZAVLERON', text: 'Официальная лента обновлений проекта. Покупайте игры и Telegram Stars, общайтесь с продавцами в чатах до оплаты.', r: { fire: 15, heart: 9, like: 6 }, c: [] }
 ];
 
-let homeCat = 'all', activePeer = '', modalCtx = { type: '', id: '' }, pendingSbp = 0, chatPoll = null;
+let homeCat = 'all', activePeer = '', modalCtx = { type: '', id: '' }, pendingSbp = 0, chatPoll = null, scrollTimer = null;
 const tr = k => (dict[lang] && dict[lang][k]) || dict.ru[k] || k;
 const isAdmin = u => u && ADMINS.includes(u.name.toLowerCase());
-const canPostNews = u => u && (u.premium || isAdmin(u));
+const canPostNews = u => isAdmin(u);
 
 function saveUser() {
     if (!user) return;
     accounts[user.name.toLowerCase()].u = user;
     try {
-        localStorage.setItem('zv_accs', JSON.stringify(accounts));
-        localStorage.setItem('zv_user', JSON.stringify(user));
+        localStorage.setItem(STORE_KEYS.accs, JSON.stringify(accounts));
+        localStorage.setItem(STORE_KEYS.user, JSON.stringify(user));
     } catch {}
     sb('zav_users?username=eq.' + encodeURIComponent(user.name.toLowerCase()), {
         method: 'PATCH',
         body: JSON.stringify({ display_name: user.displayName, bio: user.bio, avatar: user.ava, balance: user.bal, premium: user.premium })
     });
 }
+function renderCategories() {
+    const bar = document.getElementById('homeCategories');
+    const floatAll = document.getElementById('floatAllBtn');
+    if (!bar) return;
+    bar.innerHTML = '';
+    if (floatAll) {
+        floatAll.classList.toggle('active', homeCat === 'all');
+        floatAll.onclick = () => { homeCat = 'all'; renderCategories(); drawShop(); };
+    }
+    const sorted = Object.keys(gameIcons).sort((a, b) => (catPopularity[b] || 0) - (catPopularity[a] || 0));
+    sorted.forEach((cat, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-pill' + (homeCat === cat ? ' active' : '');
+        const ic = gameIcons[cat];
+        const rank = idx < 3 ? `<span class="pop-tag">#${idx + 1}</span>` : '';
+        btn.innerHTML = `<span class="g-ico" style="background:${ic.bg};">${ic.svg}</span><span>${cat}</span>${rank}`;
+        btn.onclick = () => {
+            homeCat = cat;
+            catPopularity[cat] = (catPopularity[cat] || 0) + 1;
+            localStorage.setItem(STORE_KEYS.pop, JSON.stringify(catPopularity));
+            renderCategories();
+            drawShop();
+        };
+        bar.appendChild(btn);
+    });
+    bar.onscroll = () => {
+        if (!floatAll) return;
+        floatAll.classList.add('hidden');
+        if (scrollTimer) clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => floatAll.classList.remove('hidden'), 650);
+    };
+}
+
+async function syncCloudData() {
+    const remotePosts = await sb('zav_posts?order=created_at.desc&limit=50');
+    if (remotePosts && remotePosts.length) {
+        posts = remotePosts.map(p => ({
+            id: p.id, author: p.author,
+            date: p.created_at ? new Date(p.created_at).toLocaleDateString('ru-RU') : 'Сегодня',
+            title: p.title, text: p.body,
+            r: { fire: p.fire || 0, heart: p.heart || 0, like: p.likes || 0 },
+            c: Array.isArray(p.comments) ? p.comments : []
+        }));
+        localStorage.setItem(STORE_KEYS.posts, JSON.stringify(posts));
+        drawNews();
+    }
+}
+
 function updateThemeIcon() {
     const isDark = document.body.classList.contains('dark');
     document.getElementById('themeBtn').innerHTML = isDark
@@ -132,11 +198,11 @@ function updateThemeIcon() {
 }
 
 function setLang(l) {
-    lang = l; localStorage.setItem('zv_lang', l);
+    lang = l; localStorage.setItem('ZAVLERON_LANG', l);
     document.getElementById('langBtn').textContent = l.toUpperCase();
     document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = tr(el.dataset.i18n));
     document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tr(el.dataset.i18nPh));
-    drawShop(); drawNews(); drawChats(); drawCart(); drawCard();
+    renderCategories(); drawShop(); drawNews(); drawChats(); drawCart(); drawCard();
 }
 
 function goTab(name) {
@@ -149,31 +215,27 @@ function goTab(name) {
     if (name === 'chats') drawChats();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.style.setProperty('--accent', accent);
     if (theme === 'dark') document.body.classList.add('dark');
-    updateThemeIcon(); setLang(lang); if (user) showProf();
+    updateThemeIcon(); setLang(lang);
+    if (user) showProf();
+    syncCloudData();
 
     const flipTheme = () => {
         document.body.classList.toggle('dark');
-        localStorage.setItem('zv_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        localStorage.setItem('ZAVLERON_THEME', document.body.classList.contains('dark') ? 'dark' : 'light');
         updateThemeIcon();
     };
     document.getElementById('themeBtn').onclick = flipTheme;
     document.getElementById('lookModeBtn').onclick = flipTheme;
 
     document.querySelectorAll('.sw').forEach(b => b.onclick = () => {
-        accent = b.dataset.accent; localStorage.setItem('zv_accent', accent);
+        accent = b.dataset.accent; localStorage.setItem('ZAVLERON_ACCENT', accent);
         document.documentElement.style.setProperty('--accent', accent);
     });
     document.getElementById('langBtn').onclick = () => setLang(lang === 'ru' ? 'en' : 'ru');
     document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => goTab(b.dataset.tab));
-
-    document.querySelectorAll('.game-pill').forEach(btn => btn.onclick = () => {
-        document.querySelectorAll('.game-pill').forEach(x => x.classList.remove('active'));
-        btn.classList.add('active'); homeCat = btn.dataset.pickcat; drawShop();
-    });
     document.getElementById('homeSearchInput').oninput = drawShop;
 
     const catSel = document.getElementById('pCat'), itemSel = document.getElementById('pPresetItem');
@@ -194,23 +256,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const qty = Number(document.getElementById('pQty').value) || 1, price = Number(document.getElementById('pPrice').value);
         if (!cat || !title || desc.length < 4 || !price) return alert('Заполните все поля');
         market.unshift({ id: 'm' + Date.now(), seller: user.name, cat, title, desc, qty, price, fake: false });
-        localStorage.setItem('zv_mkt', JSON.stringify(market));
+        catPopularity[cat] = (catPopularity[cat] || 0) + 2;
+        localStorage.setItem(STORE_KEYS.mkt, JSON.stringify(market));
+        localStorage.setItem(STORE_KEYS.pop, JSON.stringify(catPopularity));
         document.getElementById('sellFormBox').style.display = 'none';
-        drawShop(); renderAdmin();
+        renderCategories(); drawShop(); renderAdmin();
     };
 
     document.getElementById('togglePostFormBtn').onclick = () => {
-        if (!user) return alert('Войдите в профиль');
-        if (!canPostNews(user)) return alert('Подключите ZAVLERON Premium в профиле (в 1 клик)!');
+        if (!canPostNews(user)) return;
         const b = document.getElementById('newPostBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
     };
     document.getElementById('cancelNewsBtn').onclick = () => document.getElementById('newPostBox').style.display = 'none';
-    document.getElementById('publishNewsBtn').onclick = () => {
+    document.getElementById('publishNewsBtn').onclick = async () => {
         if (!canPostNews(user)) return;
         const title = document.getElementById('postTitleInput').value.trim(), text = document.getElementById('postTextInput').value.trim();
         if (title.length < 3 || text.length < 5) return;
-        posts.unshift({ id: 'p' + Date.now(), author: '@' + user.name, date: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }), title, text, r: { fire: 0, heart: 0, like: 0 }, c: [] });
-        localStorage.setItem('zv_posts', JSON.stringify(posts));
+        const pid = 'p' + Date.now();
+        posts.unshift({ id: pid, author: '@' + user.name, date: 'Сегодня', title, text, r: { fire: 0, heart: 0, like: 0 }, c: [] });
+        localStorage.setItem(STORE_KEYS.posts, JSON.stringify(posts));
+        await sb('zav_posts', { method: 'POST', body: JSON.stringify({ id: pid, author: '@' + user.name, title, body: text, fire: 0, heart: 0, likes: 0, comments: [] }) });
         document.getElementById('postTitleInput').value = ''; document.getElementById('postTextInput').value = '';
         document.getElementById('newPostBox').style.display = 'none'; drawNews();
     };
@@ -259,9 +324,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!user) return alert('Войдите в профиль');
         const tot = cart.reduce((s, x) => s + x.price, 0);
         if ((user.bal || 0) < tot) return alert('Недостаточно средств на Pay');
-        user.bal -= tot; saveUser(); cart = []; localStorage.setItem('zv_cart', '[]');
+        user.bal -= tot; saveUser(); cart = []; localStorage.setItem('ZAVLERON_CART', '[]');
         drawCard(); drawCart(); alert('Заказ оплачен!');
     };
+
     const fIn = document.getElementById('avatarFileInput');
     document.getElementById('avatarClickBox').onclick = () => fIn.click();
     document.getElementById('changeAvatarBtn').onclick = () => fIn.click();
@@ -296,15 +362,17 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.getElementById('togglePassBoxBtn').onclick = () => { const b = document.getElementById('passChangeBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
-    document.getElementById('changePassBtn').onclick = () => {
+    document.getElementById('changePassBtn').onclick = async () => {
         const oldP = document.getElementById('oldPassInput').value.trim(), newP = document.getElementById('newPassInput').value.trim(), k = user.name.toLowerCase();
-        if (!accounts[k] || accounts[k].p !== oldP) return alert('Неверный текущий пароль!');
+        const oldH = await hashPass(oldP);
+        if (!accounts[k] || (accounts[k].p !== oldH && accounts[k].p !== oldP)) return alert('Неверный текущий пароль!');
         if (newP.length < 6) return alert('Минимум 6 символов');
-        accounts[k].p = newP; localStorage.setItem('zv_accs', JSON.stringify(accounts));
+        const newH = await hashPass(newP);
+        accounts[k].p = newH; localStorage.setItem(STORE_KEYS.accs, JSON.stringify(accounts));
+        await sb('zav_users?username=eq.' + encodeURIComponent(k), { method: 'PATCH', body: JSON.stringify({ password: newH }) });
         document.getElementById('oldPassInput').value = ''; document.getElementById('newPassInput').value = '';
-        document.getElementById('passChangeBox').style.display = 'none'; alert('Пароль изменен!');
+        document.getElementById('passChangeBox').style.display = 'none'; alert('Пароль успешно изменен и защищен!');
     };
-
     document.getElementById('toggleVerifyPanelBtn').onclick = () => {
         const b = document.getElementById('verifyPortalBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
         if (user) {
@@ -322,28 +390,31 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     document.getElementById('toggleLookPanelBtn').onclick = () => { const b = document.getElementById('lookSettingsPanel'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; };
-    document.getElementById('newsStyleCompactBtn').onclick = () => { newsStyle = 'compact'; localStorage.setItem('zv_nstyle', 'compact'); drawNews(); };
-    document.getElementById('newsStyleLargeBtn').onclick = () => { newsStyle = 'large'; localStorage.setItem('zv_nstyle', 'large'); drawNews(); };
+    document.getElementById('newsStyleCompactBtn').onclick = () => { newsStyle = 'compact'; localStorage.setItem('ZAVLERON_NSTYLE', 'compact'); drawNews(); };
+    document.getElementById('newsStyleLargeBtn').onclick = () => { newsStyle = 'large'; localStorage.setItem('ZAVLERON_NSTYLE', 'large'); drawNews(); };
 
     document.getElementById('buyPremiumBtn').onclick = () => {
         if (!user) return;
         if (user.premium) return alert('ZAVLERON Premium уже активен ⭐');
-        user.premium = true; saveUser(); showProf(); alert('ZAVLERON Premium подключен ⭐ Теперь вы можете публиковать посты в News!');
+        user.premium = true; saveUser(); showProf(); alert('ZAVLERON Premium подключен ⭐');
     };
     document.getElementById('toggleAdminPanelBtn').onclick = () => { const b = document.getElementById('adminPanelBox'); b.style.display = b.style.display === 'none' ? 'block' : 'none'; renderAdmin(); };
+
     document.getElementById('openMyReviewsBtn').onclick = () => openModal('seller', user.name);
     document.getElementById('closeReviewsBtn').onclick = () => document.getElementById('reviewsModal').style.display = 'none';
-    document.getElementById('submitReviewBtn').onclick = () => {
+    document.getElementById('submitReviewBtn').onclick = async () => {
         if (!user) return alert('Войдите в профиль');
         const txt = document.getElementById('reviewTextInput').value.trim(); if (!txt) return;
         if (modalCtx.type === 'news') {
             const p = posts.find(x => x.id === modalCtx.id);
-            p.c.push({ a: '@' + user.name, t: txt }); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews(); openModal('news', p.id);
+            p.c.push({ a: '@' + user.name, t: txt }); localStorage.setItem(STORE_KEYS.posts, JSON.stringify(posts));
+            await sb('zav_posts?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify({ comments: p.c }) });
+            drawNews(); openModal('news', p.id);
         } else {
             if (modalCtx.id.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя оставить отзыв самому себе');
             const k = modalCtx.id.toLowerCase(); if (!reviews[k]) reviews[k] = [];
             reviews[k].unshift({ a: user.name, s: Number(document.getElementById('reviewStars').value), t: txt });
-            localStorage.setItem('zv_revs', JSON.stringify(reviews)); drawShop(); openModal('seller', modalCtx.id);
+            localStorage.setItem('ZAVLERON_REVS', JSON.stringify(reviews)); drawShop(); openModal('seller', modalCtx.id);
         }
         document.getElementById('reviewTextInput').value = '';
     };
@@ -351,23 +422,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('closePeerModalBtn').onclick = () => document.getElementById('peerProfileModal').style.display = 'none';
     document.getElementById('peerWriteMsgBtn').onclick = () => { document.getElementById('peerProfileModal').style.display = 'none'; if (activePeer) { goTab('chats'); openDialog(activePeer); } };
     document.getElementById('peerReviewsBtn').onclick = () => { document.getElementById('peerProfileModal').style.display = 'none'; if (activePeer) openModal('seller', activePeer); };
-
     document.getElementById('loginBtn').onclick = async () => {
         const n = document.getElementById('userNameInput').value.trim().replace(/^@/, ''), p = document.getElementById('userPassInput').value.trim();
         if (n.length < 3 || p.length < 6) return alert('Логин от 3 символов, пароль от 6 символов');
-        const k = n.toLowerCase();
+        const k = n.toLowerCase(), h = await hashPass(p);
         const remote = await sb('zav_users?username=eq.' + encodeURIComponent(k));
         if (remote && remote.length) {
-            if (remote[0].password !== p) return alert('Неверный пароль от этого аккаунта!');
+            if (remote[0].password !== h && remote[0].password !== p) return alert('Неверный пароль от этого аккаунта!');
             user = { name: remote[0].username, displayName: remote[0].display_name || n, bio: remote[0].bio || 'ZAVLERON Member', bal: Number(remote[0].balance) || 0, ava: remote[0].avatar || '', premium: !!remote[0].premium, verified: false, verifyPending: false, card: remote[0].card_num || ('5536 •••• •••• ' + Math.floor(1000 + Math.random() * 9000)) };
-            accounts[k] = { p, u: user };
+            accounts[k] = { p: h, u: user };
         } else if (accounts[k]) {
-            if (accounts[k].p !== p) return alert('Неверный пароль от этого аккаунта!');
+            if (accounts[k].p !== h && accounts[k].p !== p) return alert('Неверный пароль от этого аккаунта!');
             user = accounts[k].u;
         } else {
             user = { name: n, displayName: n, bio: 'ZAVLERON Member', bal: 0, ava: '', premium: false, verified: false, verifyPending: false, card: '5536 •••• •••• ' + Math.floor(1000 + Math.random() * 9000) };
-            accounts[k] = { p, u: user };
-            await sb('zav_users', { method: 'POST', body: JSON.stringify({ username: k, password: p, display_name: n, bio: user.bio, avatar: '', balance: 0, premium: false, card_num: user.card }) });
+            accounts[k] = { p: h, u: user };
+            await sb('zav_users', { method: 'POST', body: JSON.stringify({ username: k, password: h, display_name: n, bio: user.bio, avatar: '', balance: 0, premium: false, card_num: user.card }) });
         }
         saveUser(); document.getElementById('userPassInput').value = '';
         showProf(); drawCard(); drawShop(); drawNews(); drawChats();
@@ -375,11 +445,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('logoutBtn').onclick = () => {
         if (chatPoll) clearInterval(chatPoll);
-        localStorage.removeItem('zv_user'); user = null;
+        localStorage.removeItem(STORE_KEYS.user); user = null;
         document.getElementById('loginView').style.display = 'block'; document.getElementById('userView').style.display = 'none';
         drawCard(); drawNews(); drawShop();
     };
 });
+
 function drawShop() {
     const c = document.getElementById('shopCatalog'); c.innerHTML = '';
     const q = document.getElementById('homeSearchInput').value.toLowerCase().trim();
@@ -391,19 +462,21 @@ function drawShop() {
         const sAcc = accounts[i.seller.toLowerCase()]?.u;
         const tick = (i.seller === 'ZAVLERON' || sAcc?.verified) ? ' <span class="verif-tick">✓</span>' : '';
         const fakeTag = i.fake ? `<span class="fake-badge">FAKE</span>` : '';
+        const ic = gameIcons[i.cat] ? `<span class="g-ico" style="width:18px;height:18px;background:${gameIcons[i.cat].bg};">${gameIcons[i.cat].svg}</span>` : '';
         const btns = own ? `<button type="button" class="btn-del">${tr('delLot')}</button>` : `<button type="button" class="ios-btn-blue sm buy-b">${tr('buyBtn')}</button><button type="button" class="ios-btn-gray sm chat-b">${tr('chatBtn')}</button>`;
-        d.innerHTML = `${fakeTag}<div><div class="cat-r">${gTags[i.cat] || ''}<span>${i.cat} • ${i.qty} шт.</span></div><div class="title">${i.title}</div><div class="desc">${i.desc}</div></div><div><span class="seller-link" data-p="${i.seller}">@${i.seller}${tick}</span><div class="bot-row"><span class="price">${i.price} ₽</span><div class="card-btns">${btns}</div></div></div>`;
+        d.innerHTML = `${fakeTag}<div><div class="cat-r">${ic}<span>${i.cat} • ${i.qty} шт.</span></div><div class="title">${i.title}</div><div class="desc">${i.desc}</div></div><div><span class="seller-link" data-p="${i.seller}">@${i.seller}${tick}</span><div class="bot-row"><span class="price">${i.price} ₽</span><div class="card-btns">${btns}</div></div></div>`;
         d.querySelector('[data-p]').onclick = () => openPeerModal(i.seller);
-        if (own) d.querySelector('.btn-del').onclick = () => { market = market.filter(x => x.id !== i.id); localStorage.setItem('zv_mkt', JSON.stringify(market)); drawShop(); };
+        if (own) d.querySelector('.btn-del').onclick = () => { market = market.filter(x => x.id !== i.id); localStorage.setItem(STORE_KEYS.mkt, JSON.stringify(market)); drawShop(); };
         else {
-            d.querySelector('.buy-b').onclick = () => { cart.push(i); localStorage.setItem('zv_cart', JSON.stringify(cart)); drawCart(); };
+            d.querySelector('.buy-b').onclick = () => { cart.push(i); localStorage.setItem('ZAVLERON_CART', JSON.stringify(cart)); drawCart(); };
             d.querySelector('.chat-b').onclick = () => { if (!user) return alert('Войдите в профиль'); if (i.seller.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя писать самому себе'); goTab('chats'); openDialog(i.seller, `Здравствуйте! По поводу лота «${i.title}» (${i.price} ₽)`); };
         }
         c.appendChild(d);
     });
 }
-
 function drawNews() {
+    const postBtn = document.getElementById('togglePostFormBtn');
+    if (postBtn) postBtn.style.display = canPostNews(user) ? 'inline-flex' : 'none';
     const c = document.getElementById('newsFeedList'); c.innerHTML = '';
     const commSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
     const ic = { fire: '🔥', heart: '❤️', like: '👍' };
@@ -415,15 +488,18 @@ function drawNews() {
         const btns = ['fire', 'heart', 'like'].map(k => `<button type="button" class="r-btn ${cur === k ? 'on' : ''}" data-k="${k}">${ic[k]} ${p.r[k] || 0}</button>`).join('');
         d.innerHTML = `<div class="news-top-row"><div class="news-author-row" data-p="${p.author.replace('@','')}"><div class="news-ava">${p.author.replace('@','')[0].toUpperCase()}</div><div><b>${p.author}</b><div class="ios-sub" style="margin:0">${p.date}</div></div></div>${delBtn}</div><div class="title">${p.title}</div><div class="desc" style="margin:0">${p.text}</div>${cover}<div class="react-row">${btns}<button type="button" class="r-btn" style="margin-left:auto" data-cm="1">${commSvg} ${p.c.length}</button></div>`;
         d.querySelector('[data-p]').onclick = () => openPeerModal(p.author.replace('@', ''));
-        if (canDel) d.querySelector('.del-p').onclick = () => { posts = posts.filter(x => x.id !== p.id); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews(); };
-        d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+        if (canDel) d.querySelector('.del-p').onclick = async () => { posts = posts.filter(x => x.id !== p.id); localStorage.setItem(STORE_KEYS.posts, JSON.stringify(posts)); await sb('zav_posts?id=eq.' + encodeURIComponent(p.id), { method: 'DELETE' }); drawNews(); };
+        d.querySelectorAll('[data-k]').forEach(b => b.onclick = async () => {
             const k = b.dataset.k;
             if (cur === k) { p.r[k]--; delete reacts[p.id]; } else { if (cur) p.r[cur]--; p.r[k] = (p.r[k] || 0) + 1; reacts[p.id] = k; }
-            localStorage.setItem('zv_reacts', JSON.stringify(reacts)); localStorage.setItem('zv_posts', JSON.stringify(posts)); drawNews();
+            localStorage.setItem('ZAVLERON_REACTS', JSON.stringify(reacts)); localStorage.setItem(STORE_KEYS.posts, JSON.stringify(posts));
+            await sb('zav_posts?id=eq.' + encodeURIComponent(p.id), { method: 'PATCH', body: JSON.stringify({ fire: p.r.fire || 0, heart: p.r.heart || 0, likes: p.r.like || 0 }) });
+            drawNews();
         });
         d.querySelector('[data-cm]').onclick = () => openModal('news', p.id); c.appendChild(d);
     });
 }
+
 async function drawChats() {
     const list = document.getElementById('chatThreadsList'); if (!list) return; list.innerHTML = '';
     const peers = new Set(['Support']);
@@ -442,7 +518,6 @@ async function drawChats() {
         row.onclick = () => openDialog(peer); list.appendChild(row);
     });
 }
-
 async function openDialog(peer, prefill = '') {
     if (user && peer.toLowerCase() === user.name.toLowerCase()) return alert('Нельзя открыть чат с самим собой');
     activePeer = peer; document.getElementById('chatsListView').style.display = 'none'; document.getElementById('chatDialogView').style.display = 'block';
@@ -486,14 +561,14 @@ function renderAdmin() {
         const u = entry.u; if (!u || !u.verifyPending || u.verified) return;
         const r = document.createElement('div'); r.className = 'admin-lot-row';
         r.innerHTML = `<div><b>✓ @${u.name}</b> (${u.verifyType || ''})</div><button type="button" class="ios-btn-blue sm ok">Одобрить</button>`;
-        r.querySelector('.ok').onclick = () => { u.verified = true; u.verifyPending = false; localStorage.setItem('zv_accs', JSON.stringify(accounts)); if (user && user.name.toLowerCase() === u.name.toLowerCase()) { user = u; saveUser(); showProf(); } renderAdmin(); drawShop(); };
+        r.querySelector('.ok').onclick = () => { u.verified = true; u.verifyPending = false; localStorage.setItem(STORE_KEYS.accs, JSON.stringify(accounts)); if (user && user.name.toLowerCase() === u.name.toLowerCase()) { user = u; saveUser(); showProf(); } renderAdmin(); drawShop(); };
         vBox.appendChild(r);
     });
     market.forEach(item => {
         const r = document.createElement('div'); r.className = 'admin-lot-row';
         r.innerHTML = `<div><b>${item.title}</b> (@${item.seller})</div><div class="ios-row"><button type="button" class="ios-btn-gray sm fk">${item.fake ? 'Снять FAKE' : 'FAKE'}</button><button type="button" class="btn-del dl">✕</button></div>`;
-        r.querySelector('.fk').onclick = () => { item.fake = !item.fake; localStorage.setItem('zv_mkt', JSON.stringify(market)); renderAdmin(); drawShop(); };
-        r.querySelector('.dl').onclick = () => { market = market.filter(x => x.id !== item.id); localStorage.setItem('zv_mkt', JSON.stringify(market)); renderAdmin(); drawShop(); };
+        r.querySelector('.fk').onclick = () => { item.fake = !item.fake; localStorage.setItem(STORE_KEYS.mkt, JSON.stringify(market)); renderAdmin(); drawShop(); };
+        r.querySelector('.dl').onclick = () => { market = market.filter(x => x.id !== item.id); localStorage.setItem(STORE_KEYS.mkt, JSON.stringify(market)); renderAdmin(); drawShop(); };
         lBox.appendChild(r);
     });
 }
@@ -506,7 +581,7 @@ function openModal(type, id) {
         const r = document.createElement('div'); r.className = 'rev-item';
         const canDel = user && (x.a.replace('@', '').toLowerCase() === user.name.toLowerCase() || isAdmin(user));
         r.innerHTML = `<span><b>${x.a}</b>: ${x.t}</span>${canDel ? '<button type="button" class="ios-chip-btn icon">✕</button>' : ''}`;
-        if (canDel) r.querySelector('button').onclick = () => { arr.splice(idx, 1); localStorage.setItem(type === 'news' ? 'zv_posts' : 'zv_revs', JSON.stringify(type === 'news' ? posts : reviews)); openModal(type, id); if (type === 'news') drawNews(); };
+        if (canDel) r.querySelector('button').onclick = async () => { arr.splice(idx, 1); localStorage.setItem(type === 'news' ? STORE_KEYS.posts : 'ZAVLERON_REVS', JSON.stringify(type === 'news' ? posts : reviews)); if (type === 'news') await sb('zav_posts?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ comments: arr }) }); openModal(type, id); if (type === 'news') drawNews(); };
         list.appendChild(r);
     });
     document.getElementById('reviewsModal').style.display = 'flex';
@@ -517,7 +592,7 @@ function drawCart() {
     const l = document.getElementById('cartList'), s = document.getElementById('cartSummary'); l.innerHTML = '';
     if (!cart.length) { l.innerHTML = `<div class="ios-card"><p class="ios-sub" style="margin:0">${tr('emptyCart')}</p></div>`; s.style.display = 'none'; return; }
     let tot = 0;
-    cart.forEach((x, idx) => { tot += x.price; const r = document.createElement('div'); r.className = 'cart-item'; r.innerHTML = `<div><b>${x.title}</b><div class="ios-sub" style="margin:0">${x.price} ₽</div></div><button type="button" class="ios-btn-gray sm">${tr('delItem')}</button>`; r.querySelector('button').onclick = () => { cart.splice(idx, 1); localStorage.setItem('zv_cart', JSON.stringify(cart)); drawCart(); }; l.appendChild(r); });
+    cart.forEach((x, idx) => { tot += x.price; const r = document.createElement('div'); r.className = 'cart-item'; r.innerHTML = `<div><b>${x.title}</b><div class="ios-sub" style="margin:0">${x.price} ₽</div></div><button type="button" class="ios-btn-gray sm">${tr('delItem')}</button>`; r.querySelector('button').onclick = () => { cart.splice(idx, 1); localStorage.setItem('ZAVLERON_CART', JSON.stringify(cart)); drawCart(); }; l.appendChild(r); });
     document.getElementById('cartTotal').textContent = tot + ' ₽'; s.style.display = 'block';
 }
 
@@ -529,15 +604,6 @@ function drawCard() {
     const sub = document.getElementById('profCardSub'); if (sub) sub.textContent = `Баланс: ${b.toLocaleString('ru-RU')} ₽`;
 }
 
-function drawCard() {
-    const b = user ? (user.bal || 0) : 0;
-    document.getElementById('balanceText').textContent = b.toLocaleString('ru-RU') + ' ₽';
-    document.getElementById('cardHolderText').textContent = user ? '@' + user.name : 'ГОСТЬ';
-    document.getElementById('cardNumberText').textContent = user ? user.card : '5536 •••• •••• 0000';
-    const sub = document.getElementById('profCardSub');
-    if (sub) sub.textContent = `Баланс: ${b.toLocaleString('ru-RU')} ₽`;
-}
-
 function showProf() {
     const tick = user.verified ? ' <span class="verif-tick">✓</span>' : '';
     const star = user.premium ? ' ⭐' : '';
@@ -545,11 +611,10 @@ function showProf() {
     document.getElementById('usernameVal').textContent = '@' + user.name;
     document.getElementById('bioTextVal').textContent = user.bio || 'ZAVLERON Member';
     document.getElementById('verifyStatusSub').textContent = user.verified ? 'Подтвержден ✓' : (user.verifyPending ? 'На проверке...' : 'Получить синюю галочку ✓');
-    document.getElementById('premStatusSub').textContent = user.premium ? 'Активна ⭐ (посты в News открыты)' : 'Подключить в один клик ⭐';
+    document.getElementById('premStatusSub').textContent = user.premium ? 'Активна ⭐' : 'Подключить в один клик ⭐';
     document.getElementById('toggleAdminPanelBtn').style.display = isAdmin(user) ? 'flex' : 'none';
     const img = document.getElementById('userAvatarImg'), letEl = document.getElementById('userAvatarLetter');
     if (user.ava) { img.src = user.ava; img.style.display = 'block'; letEl.style.display = 'none'; }
     else { img.style.display = 'none'; letEl.style.display = 'block'; letEl.textContent = (user.displayName || user.name).charAt(0).toUpperCase(); }
-    document.getElementById('loginView').style.display = 'none';
-    document.getElementById('userView').style.display = 'block';
+    document.getElementById('loginView').style.display = 'none'; document.getElementById('userView').style.display = 'block';
 }
