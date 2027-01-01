@@ -40,24 +40,17 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .ios-chip-btn.icon { padding: 7px 10px; }
 .ios-badge { background: var(--accent); color: #fff; padding: 1px 6px; border-radius: 99px; font-size: 11px; }
 
-.ios-container { max-width: 860px; margin: 0 auto; padding: 14px 16px 110px; }
+.ios-container { max-width: 860px; margin: 0 auto; padding: 14px 14px 110px; }
 .tab { display: none; }
 .tab.active { display: block; animation: iosFade 0.2s ease; }
 @keyframes iosFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-.ios-hero-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.ios-h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; }
+.ios-hero-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.ios-h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; }
 .ios-h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
 .ios-sub { color: var(--sub); font-size: 13px; margin-bottom: 10px; }
 
-.ios-wallpaper-banner { border-radius: 24px; overflow: hidden; margin-bottom: 16px; background-size: cover; background-position: center; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08); }
-.wall-1 { background-image: url('bg-store.jpg'), linear-gradient(135deg, #2c5364 0%, #203a43 50%, #0f2027 100%); }
-.wall-2 { background-image: url('bg-news.jpg'), linear-gradient(135deg, #3a6186 0%, #89253e 100%); }
-.wall-overlay { background: rgba(0, 0, 0, 0.28); padding: 26px 22px; color: #ffffff; }
-.wall-overlay h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
-.wall-overlay p { font-size: 14px; opacity: 0.9; }
-
-.cats-sticky-wrap { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+.cats-sticky-wrap { position: relative; display: flex; align-items: center; margin-bottom: 10px; }
 .all-float-btn {
     position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 10;
     background: linear-gradient(135deg, #5e5ce6, #007aff); color: #fff; border: none;
@@ -80,19 +73,48 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
     cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
 }
 .game-pill.active { background: var(--accent); color: #ffffff; border-color: transparent; }
-.g-ico { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.g-ico { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pop-tag { font-size: 10px; opacity: 0.75; margin-left: 2px; }
-.apple-store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.product { background: var(--card); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 0.5px solid var(--line); }
-.fake-badge { position: absolute; top: 12px; right: 12px; background: #ff3b30; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
-.cat-r { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; font-weight: 600; color: var(--accent); }
-.title { font-size: 17px; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
-.desc { font-size: 13px; color: var(--sub); margin-bottom: 12px; line-height: 1.35; }
-.seller-link { font-size: 12px; color: var(--sub); margin-bottom: 10px; cursor: pointer; display: inline-flex; align-items: center; }
-.bot-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 0.5px solid var(--line); }
-.price { font-size: 16px; font-weight: 700; }
-.card-btns { display: flex; gap: 6px; }
+.market-grid-2col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.m-card {
+    background: var(--card); border-radius: 20px; padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; border: 0.5px solid var(--line); overflow: hidden;
+}
+.fake-badge { position: absolute; top: 8px; right: 8px; z-index: 5; background: #ff3b30; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 6px; }
+.m-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+.m-seller-box { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: pointer; }
+.m-seller-ava { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.m-seller-meta { display: flex; flex-direction: column; min-width: 0; }
+.m-seller-name { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 2px; }
+.m-seller-time { font-size: 10px; color: var(--sub); }
+.m-chat-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--card2); border: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
+.m-cover {
+    position: relative; width: 100%; height: 118px; border-radius: 14px;
+    overflow: hidden; margin-bottom: 9px; display: flex; align-items: flex-end;
+    background-size: cover; background-position: center;
+}
+.m-cover-shade {
+    width: 100%; padding: 22px 9px 8px;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.78) 100%);
+    color: #ffffff;
+}
+.m-cover-title { font-size: 12px; font-weight: 700; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.m-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.m-price { font-size: 14px; font-weight: 800; white-space: nowrap; }
+.m-game-pill {
+    display: inline-flex; align-items: center; gap: 4px; background: var(--card2);
+    padding: 3px 7px 3px 4px; border-radius: 99px; font-size: 10px; font-weight: 600;
+    max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.m-cart-btn {
+    width: 30px; height: 30px; border-radius: 10px; background: #5e5ce6; color: #fff;
+    border: none; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+}
+.m-del-btn { width: 30px; height: 30px; border-radius: 10px; background: rgba(255,59,48,0.15); color: #ff3b30; border: none; font-weight: 700; cursor: pointer; flex-shrink: 0; }
 .ios-card, .cart-item { background: var(--card); border-radius: 20px; padding: 16px; margin-bottom: 12px; border: 0.5px solid var(--line); }
 .ios-btn-blue { background: var(--accent); color: #ffffff; border: none; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
 .ios-btn-blue.sm { padding: 6px 12px; font-size: 12px; }
@@ -101,9 +123,12 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .ios-btn-gray.sm { padding: 6px 10px; font-size: 12px; }
 .btn-del { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border: none; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; }
 .ios-row, .ios-two { display: flex; gap: 8px; }
+.cat-r { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; font-weight: 600; color: var(--accent); }
+.title { font-size: 17px; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
+.desc { font-size: 13px; color: var(--sub); margin-bottom: 12px; line-height: 1.35; }
 
-.ios-search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 0 12px; margin-bottom: 14px; color: var(--sub); border: 0.5px solid var(--line); }
-.ios-search-box input { border: none; background: transparent; margin: 0; padding: 11px 0; }
+.ios-search-box { display: flex; align-items: center; gap: 8px; background: var(--card); border-radius: 14px; padding: 0 12px; margin-bottom: 12px; color: var(--sub); border: 0.5px solid var(--line); }
+.ios-search-box input { border: none; background: transparent; margin: 0; padding: 10px 0; }
 .news-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .news-author-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .news-ava { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
@@ -157,7 +182,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .menu-texts b { font-size: 15px; font-weight: 500; } .menu-texts span { font-size: 12px; color: var(--sub); }
 .chev { color: var(--sub); font-size: 18px; }
 
-.verif-tick { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #007aff; color: #fff; font-size: 10px; font-weight: 800; margin-left: 4px; vertical-align: middle; }
+.verif-tick { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: #007aff; color: #fff; font-size: 9px; font-weight: 800; margin-left: 3px; vertical-align: middle; }
 .verif-badge-lg { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #007aff; color: #fff; font-size: 14px; font-weight: 800; }
 
 .swatches { display: flex; align-items: center; gap: 8px; }
