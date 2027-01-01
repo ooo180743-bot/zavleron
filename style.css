@@ -22,7 +22,7 @@ body.dark {
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
 button { font-family: inherit; -webkit-appearance: none; appearance: none; }
-button:active, .ios-menu-row:active, .tg-tile-glass:active, .game-pill:active { transform: scale(0.96); transition: transform 0.14s ease; }
+button:active, .ios-menu-row:active, .tg-tile-glass:active, .game-pill:active, .all-float-btn:active { transform: scale(0.96); transition: transform 0.14s ease; }
 
 input, select, textarea {
     user-select: text; width: 100%; padding: 12px 14px; margin-bottom: 10px;
@@ -57,11 +57,31 @@ body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Di
 .wall-overlay h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
 .wall-overlay p { font-size: 14px; opacity: 0.9; }
 
-.game-cats-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+.cats-sticky-wrap { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+.all-float-btn {
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 10;
+    background: linear-gradient(135deg, #5e5ce6, #007aff); color: #fff; border: none;
+    padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35); cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.all-float-btn.hidden { opacity: 0; pointer-events: none; transform: translate(-12px, -50%); }
+.all-float-btn.active { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--accent); }
+
+.game-cats-bar {
+    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    gap: 8px; overflow-x: auto; padding: 4px 4px 6px 76px;
+    scrollbar-width: none; width: 100%;
+}
 .game-cats-bar::-webkit-scrollbar { display: none; }
-.game-pill { background: var(--card); border: 0.5px solid var(--line); color: var(--text); padding: 6px 14px 6px 7px; border-radius: 99px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+.game-pill {
+    background: var(--card); border: 0.5px solid var(--line); color: var(--text);
+    padding: 6px 14px 6px 7px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+}
 .game-pill.active { background: var(--accent); color: #ffffff; border-color: transparent; }
 .g-ico { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pop-tag { font-size: 10px; opacity: 0.75; margin-left: 2px; }
 .apple-store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .product { background: var(--card); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 0.5px solid var(--line); }
 .fake-badge { position: absolute; top: 12px; right: 12px; background: #ff3b30; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
