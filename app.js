@@ -529,6 +529,15 @@ function drawCard() {
     const sub = document.getElementById('profCardSub'); if (sub) sub.textContent = `Баланс: ${b.toLocaleString('ru-RU')} ₽`;
 }
 
+function drawCard() {
+    const b = user ? (user.bal || 0) : 0;
+    document.getElementById('balanceText').textContent = b.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('cardHolderText').textContent = user ? '@' + user.name : 'ГОСТЬ';
+    document.getElementById('cardNumberText').textContent = user ? user.card : '5536 •••• •••• 0000';
+    const sub = document.getElementById('profCardSub');
+    if (sub) sub.textContent = `Баланс: ${b.toLocaleString('ru-RU')} ₽`;
+}
+
 function showProf() {
     const tick = user.verified ? ' <span class="verif-tick">✓</span>' : '';
     const star = user.premium ? ' ⭐' : '';
@@ -541,5 +550,6 @@ function showProf() {
     const img = document.getElementById('userAvatarImg'), letEl = document.getElementById('userAvatarLetter');
     if (user.ava) { img.src = user.ava; img.style.display = 'block'; letEl.style.display = 'none'; }
     else { img.style.display = 'none'; letEl.style.display = 'block'; letEl.textContent = (user.displayName || user.name).charAt(0).toUpperCase(); }
-    document.getElementById('loginView').style.display = 'none'; document.getElementById('userView').style.display = 'block';
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('userView').style.display = 'block';
 }
