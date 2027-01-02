@@ -87,14 +87,20 @@ const presets = {
 };
 
 const defaultLots = [
-    { id: 'd1', seller: 'FrostyShop', time: '2 мин. назад', cat: 'Roblox', title: 'Roblox Gift Card на 10$', img: '', qty: 25, price: 599, fake: false },
-    { id: 'd2', seller: 'AnimeStore', time: '12 мин. назад', cat: 'Genshin', title: '6480 кристаллов Genshin Impact', img: '', qty: 14, price: 4999, fake: false },
-    { id: 'd3', seller: 'SoundMarket', time: '1 ч. назад', cat: 'Spotify', title: 'Spotify Premium на 3 месяца', img: '', qty: 40, price: 499, fake: false },
-    { id: 'd4', seller: 'PixelWorld', time: '1 ч. назад', cat: 'Minecraft', title: 'Minecraft Java Edition (Лицензия)', img: '', qty: 18, price: 1199, fake: false },
-    { id: 'd5', seller: 'ZAVLERON', time: 'Сегодня', cat: 'Telegram', title: '500 Telegram Stars', img: '', qty: 99, price: 779, fake: false },
-    { id: 'd6', seller: 'ZAVLERON', time: 'Сегодня', cat: 'Brawl Stars', title: 'Brawl Pass Plus', img: '', qty: 20, price: 1190, fake: false },
-    { id: 'd7', seller: 'ZAVLERON', time: 'Сегодня', cat: 'PUBG Mobile', title: '660 UC', img: '', qty: 35, price: 899, fake: false },
-    { id: 'd8', seller: 'ZAVLERON', time: 'Сегодня', cat: 'Steam', title: 'Пополнение Steam 500 ₽', img: '', qty: 50, price: 549, fake: false }
+    { id: 'd1', seller: 'ZAVLERON', time: '2 мин. назад', cat: 'Telegram', title: '100 Telegram Stars', img: 'https://unsplash.com', qty: 99, price: 155, fake: false },
+    { id: 'd2', seller: 'ZAVLERON', time: '5 мин. назад', cat: 'Telegram', title: '500 Telegram Stars', img: 'https://unsplash.com', qty: 99, price: 779, fake: false },
+    { id: 'd3', seller: 'ZAVLERON', time: '10 мин. назад', cat: 'Roblox', title: '400 Robux', img: 'https://unsplash.com', qty: 50, price: 499, fake: false },
+    { id: 'd4', seller: 'ZAVLERON', time: '15 мин. назад', cat: 'Roblox', title: 'Roblox Gift Card на 10$', img: 'https://unsplash.com', qty: 25, price: 599, fake: false },
+    { id: 'd5', seller: 'ZAVLERON', time: '20 мин. назад', cat: 'Minecraft', title: 'Minecraft Java Edition (Лицензия)', img: 'https://unsplash.com', qty: 18, price: 1199, fake: false },
+    { id: 'd6', seller: 'ZAVLERON', time: '30 мин. назад', cat: 'Minecraft', title: '1 720 Minecoins', img: 'https://unsplash.com', qty: 45, price: 790, fake: false },
+    { id: 'd7', seller: 'ZAVLERON', time: '40 мин. назад', cat: 'Brawl Stars', title: '170 Гемов / Gems', img: 'https://unsplash.com', qty: 30, price: 949, fake: false },
+    { id: 'd8', seller: 'ZAVLERON', time: '45 мин. назад', cat: 'Brawl Stars', title: 'Brawl Pass Plus', img: 'https://unsplash.com', qty: 20, price: 1190, fake: false },
+    { id: 'd9', seller: 'ZAVLERON', time: '1 ч. назад', cat:: 'PUBG Mobile', title: '660 UC', img: 'https://unsplash.com', qty: 35, price: 899, fake: false },
+    { id: 'd10', seller: 'ZAVLERON', time: '1 ч. назад', cat: 'PUBG Mobile', title: '1 800 UC', img: 'https://unsplash.com', qty: 20, price: 2290, fake: false },
+    { id: 'd11', seller: 'ZAVLERON', time: '2 ч. назад', cat: 'Genshin', title: '6480 кристаллов Genshin Impact', img: 'https://unsplash.com', qty: 14, price: 4999, fake: false },
+    { id: 'd12', seller: 'ZAVLERON', time: '2 ч. назад', cat: 'Spotify', title: 'Spotify Premium на 3 месяца', img: 'https://unsplash.com', qty: 40, price: 499, fake: false },
+    { id: 'd13', seller: 'ZAVLERON', time: '3 ч. назад', cat: 'Steam', title: 'Пополнение Steam 500 ₽', img: 'https://unsplash.com', qty: 50, price: 549, fake: false },
+    { id: 'd14', seller: 'ZAVLERON', time: '3 ч. назад', cat: 'Steam', title: 'Пополнение Steam 1 000 ₽', img: 'https://unsplash.com', qty: 40, price: 1089, fake: false }
 ];
 
 const ADMINS = ['Baldwin_9', 'More_gyd', 'zavleron'];
@@ -616,6 +622,7 @@ function drawCard() {
 }
 
 function showProf() {
+    if (!user) return;
     const tick = user.verified ? ' <span class="verif-tick">✓</span>' : '';
     const star = user.premium ? ' ⭐' : '';
     document.getElementById('displayUser').innerHTML = (user.displayName || user.name) + tick + star;
@@ -627,5 +634,6 @@ function showProf() {
     const img = document.getElementById('userAvatarImg'), letEl = document.getElementById('userAvatarLetter');
     if (user.ava) { img.src = user.ava; img.style.display = 'block'; letEl.style.display = 'none'; }
     else { img.style.display = 'none'; letEl.style.display = 'block'; letEl.textContent = (user.displayName || user.name).charAt(0).toUpperCase(); }
-    document.getElementById('loginView').style.display = 'none'; document.getElementById('userView').style.display = 'block';
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('userView').style.display = 'block';
 }
